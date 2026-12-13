@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Calculadora de Nómina · ELA DHL</title>
+<style>
+  :root {
+    --ela: #019893;
+    --ela-dark: #017571;
+    --ela-soft: #e6f5f4;
+    --ink: #1a2622;
+    --muted: #52635d;
+    --border: #d5e0dc;
+    --bg: #f3f7f6;
+    --card: #ffffff;
+    --ok-bg: #e7f6ee;
+    --ok-ink: #0f6b3a;
+    --warn-bg: #fff6e5;
+    --warn-ink: #8a5300;
+    --err-bg: #fdecec;
+    --err-ink: #b42318;
+    --info-bg: #eaf3fb;
+    --info-ink: #175cd3;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    padding-bottom: 36px;
+  }
+
+  /* Header con logo oficial de ELA */
+  .topbar {
+    background: var(--ela);
+    color: #fff;
+    padding: 14px 16px;
+    border-bottom: 4px solid var(--ela-dark);
+  }
+  .topbar-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-box {
+    flex: 0 0 auto;
+    background: var(--ela);
+    border-radius: 8px;
+    overflow: hidden;
+    line-height: 0;
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+  .logo-box img {
+    display: block;
+    height: 54px;
+    width: auto;
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .brand-text p {
+    margin: 3px 0 0;
+    font-size: 0.82rem;
+    opacity: 0.92;
+  }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 14px 12px 0;
+  }
+
+  /* Tarjeta principal de resultado */
+  .result-card {
+    background: var(--card);
+    border: 1.5px solid var(--ela);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(1, 152, 147, 0.08);
+  }
+  .result-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .res-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .res-big {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--ela-dark);
+    line-height: 1.1;
+    margin-top: 2px;
+  }
+  .res-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .diff-banner {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .diff-ok   { background: var(--ok-bg);   color: var(--ok-ink); }
+  .diff-err  { background: var(--err-bg);  color: var(--err-ink); }
+  .diff-info { background: var(--info-bg); color: var(--info-ink); }
+  .diff-idle { background: var(--ela-soft); color: var(--ela-dark); font-weight: 600; }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .kpi {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 8px 9px;
+  }
+  .kpi span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .kpi strong {
+    display: block;
+    font-size: 0.94rem;
+    margin-top: 2px;
+    color: var(--ink);
+  }
+
+  .alerts {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .alert {
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .alert-warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .alert-err  { background: var(--err-bg);  color: var(--err-ink); }
+
+  /* Secciones de preguntas */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
+  }
+  .sec-title {
+    margin: 0 0 12px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--ela-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--ela);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    flex: 0 0 auto;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .field {
+    margin-bottom: 10px;
+  }
+  .field:last-child { margin-bottom: 0; }
+  .grid-2 .field { margin-bottom: 0; }
+  .grid-2 + .field, .field + .grid-2, .grid-2 + .grid-2 { margin-top: 10px; }
+
+  label {
+    display: block;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .hint {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  select {
+    width: 100%;
+    padding: 10px 11px;
+    font-size: 1rem; /* >=16px evita zoom automatico en iOS */
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2352635d' d='M1.4 0L6 4.6 10.6 0 12 1.4l-6 6-6-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 34px;
+  }
+  input:focus, select:focus {
+    border-color: var(--ela);
+    box-shadow: 0 0 0 3px rgba(1, 152, 147, 0.14);
+  }
+
+  /* Selector binario Si / No */
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .seg button {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--ela);
+    border-color: var(--ela);
+    color: #fff;
+  }
+
+  .sub-panel {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .hidden { display: none !important; }
+
+  /* Desglose desplegable */
+  details.breakdown {
+    margin-top: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+  details.breakdown summary {
+    cursor: pointer;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ela-dark);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+  }
+  details.breakdown summary::-webkit-details-marker { display: none; }
+  details.breakdown summary::after {
+    content: "▾";
+    font-size: 1rem;
+  }
+  details.breakdown[open] summary::after {
+    content: "▴";
+  }
+
+  .bd-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.84rem;
+  }
+  .bd-table th {
+    text-align: left;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding: 8px 4px 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .bd-table td {
+    padding: 5px 4px;
+    border-bottom: 1px solid #eef3f1;
+    vertical-align: top;
+  }
+  .bd-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .bd-table tr.tot td {
+    font-weight: 800;
+    border-top: 1.5px solid var(--border);
+    border-bottom: 1.5px solid var(--border);
+    background: var(--bg);
+    padding: 7px 4px;
+  }
+  .bd-table tr.neg td.num { color: var(--err-ink); }
+  .bd-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    display: block;
+    font-weight: 400;
+  }
+
+  /* Desplegable de ajustes */
+  details.extra-opt {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  details.extra-opt summary {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 4px 0;
+  }
+
+  /* Botones de accion */
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .btn {
+    padding: 12px 14px;
+    border-radius: 11px;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-primary {
+    grid-column: 1 / -1;
+    background: var(--ela);
+    color: #fff;
+  }
+  .btn-primary:active { background: var(--ela-dark); }
+  .btn-secondary {
+    background: #fff;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+  }
+  .btn-danger {
+    background: #fff;
+    color: var(--err-ink);
+    border: 1.5px solid #f5c2c0;
+  }
+
+  .toast {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ok-ink);
+    min-height: 18px;
+  }
+
+  footer {
+    max-width: 640px;
+    margin: 14px auto 0;
+    padding: 0 14px;
+    text-align: center;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 420px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .kpis .kpi:last-child { grid-column: 1 / -1; }
+    .logo-box img { height: 46px; }
+    .brand-text h1 { font-size: 1.05rem; }
+  }
+
+  @media print {
+    body { background: #fff; padding-bottom: 0; }
+    .actions, .toast, .no-print { display: none !important; }
+    .card, .result-card { box-shadow: none; break-inside: avoid; }
+    details.breakdown { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo-box">
+      <img src="data:image/png;base64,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" alt="ELA Euskal Sindikatua">
+    </div>
+    <div class="brand-text">
+      <h1>Revisión de Nómina · DHL</h1>
+      <p>Sección sindical ELA · Cálculo privado en tu móvil</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. MES Y AÑO -->
+  <section class="card">
+    <h2 class="sec-title"><span class="sec-num">1</span> Mes de la nómina</h2>
+    <div class="grid-2">
+      <div class="field">
+        <label for="mes">Mes</label>
+        <select id="mes">
+          <option value="">Elige el mes…</option>
+          <option value="1">Enero</option>
+          <option value="2">Febrero</option>
+          <option value="3">Marzo</option>
+          <option value="4">Abril</option>
+          <option value="5">Mayo</option>
+          <option value="6">Junio</option>
+          <option value="7">Julio</option>
+          <option value="8">Agosto</option>
+          <option value="9">Septiembre</option>
+          <option value="10">Octubre</option>
+          <option value="11">Noviembre</option>
+          <option value="12">Diciembre</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="anio">Año</label>
+        <select id="anio">
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+          <option value="2027">2027</option>
+          <option value="2028">2028</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BAJA MEDICA -->
+  <section class="card">
+    <h2 class="sec-title"><span class="sec-num">2</span> ¿Has tenido baja médica este mes?</h2>
+    <div class="seg" role="group" aria-label="¿Has tenido baja médica?">
+      <button type="button" id="bajaNo" class="active">No</button>
+      <button type="button" id="bajaSi">Sí, he estado de baja</button>
+    </div>
+
+    <div id="bajaPanel" class="sub-panel hidden">
+      <div class="grid-2">
+        <div class="field">
+          <label for="fBaja">Fecha de baja</label>
+          <input type="date" id="fBaja">
+          <span class="hint">Día 1 de la baja médica.</span>
+        </div>
+        <div class="field">
+          <label for="fAlta">Fecha de alta (opcional)</label>
+          <input type="date" id="fAlta">
+          <span class="hint">Déjala vacía si sigues de baja.</span>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:10px;">
+        <label for="bloque">Bloque del convenio (art. 11.2)</label>
+        <select id="bloque">
+          <option value="3">Bloque 1 · completo (3 días al 70 %)</option>
+          <option value="2">Bloque 1 · quedan 2 días</option>
+          <option value="1">Bloque 1 · queda 1 día</option>
+          <option value="0">Bloque 2 y siguientes (días 1-3 al 60 %)</option>
+        </select>
+        <span class="hint">Primera baja del año = Bloque 1 completo.</span>
+      </div>
+
+      <div class="field">
+        <label for="brMensual">Base reguladora del mes anterior (€)</label>
+        <input type="text" inputmode="decimal" id="brMensual" placeholder="Ej. 2877,56">
+        <span class="hint">Es la «Base de cotización C.C.» de tu nómina del mes anterior a la baja.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SALARIO Y ANTIGUEDAD -->
+  <section class="card">
+    <h2 class="sec-title"><span class="sec-num">3</span> Salario y antigüedad</h2>
+    <div class="grid-2">
+      <div class="field">
+        <label for="salBase">Salario base mensual (€)</label>
+        <input type="text" inputmode="decimal" id="salBase" value="2564,09">
+      </div>
+      <div class="field">
+        <label for="nivelAntig">Nivel de antigüedad</label>
+        <select id="nivelAntig">
+          <option value="0" selected>Nivel 0 (0,00 €/mes)</option>
+          <option value="1">Nivel 1 (29,20 €/mes)</option>
+          <option value="2">Nivel 2 (56,24 €/mes)</option>
+          <option value="3">Nivel 3 (83,28 €/mes)</option>
+          <option value="4">Nivel 4 (110,32 €/mes)</option>
+          <option value="5">Nivel 5 (137,36 €/mes)</option>
+          <option value="6">Nivel 6 (164,40 €/mes)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. COMPLEMENTOS Y EXTRAS -->
+  <section class="card">
+    <h2 class="sec-title"><span class="sec-num">4</span> Complementos, pluses y extras</h2>
+    <div class="grid-2">
+      <div class="field">
+        <label for="sabados">Sábados trabajados</label>
+        <select id="sabados">
+          <option value="0" selected>0 sábados</option>
+          <option value="1">1 sábado (80 €)</option>
+          <option value="2">2 sábados (160 €)</option>
+          <option value="3">3 sábados (240 €)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bolsa">Bolsa entre semana (días)</label>
+        <input type="text" inputmode="numeric" id="bolsa" placeholder="0">
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:10px;">
+      <div class="field">
+        <label for="noct">Horas de nocturnidad</label>
+        <input type="text" inputmode="decimal" id="noct" placeholder="Ej. 9">
+      </div>
+      <div class="field">
+        <label for="extrasCC">Otros extras que cotizan (€)</label>
+        <input type="text" inputmode="decimal" id="extrasCC" placeholder="Ej. 19,80 (bus)">
+        <span class="hint">Autobús (R.E.), etc. No pongas sábados ni bolsa.</span>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:10px;">
+      <label>¿Llevas Complemento IT este mes (82,61 €)?</label>
+      <div class="seg" role="group" aria-label="Complemento IT">
+        <button type="button" id="itNo" class="active">No</button>
+        <button type="button" id="itSi">Sí (+82,61 €)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AUSENCIAS Y HUELGA -->
+  <section class="card">
+    <h2 class="sec-title"><span class="sec-num">5</span> Descuentos por horas (si los hay)</h2>
+    <div class="grid-2">
+      <div class="field">
+        <label for="hAus">Ausencias injustificadas (h)</label>
+        <input type="text" inputmode="decimal" id="hAus" placeholder="0">
+        <span class="hint">Retrasos o faltas sin justificar.</span>
+      </div>
+      <div class="field">
+        <label for="hHuelga">Horas de huelga (h)</label>
+        <input type="text" inputmode="decimal" id="hHuelga" placeholder="0">
+        <span class="hint">Aplica convenio art. 9.4.5 y 9.5.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. IRPF Y COBRADO -->
+  <section class="card">
+    <h2 class="sec-title"><span class="sec-num">6</span> IRPF y lo que has cobrado</h2>
+    <div class="grid-2">
+      <div class="field">
+        <label for="irpf">% de IRPF en tu nómina</label>
+        <input type="text" inputmode="decimal" id="irpf" placeholder="Ej. 16">
+      </div>
+      <div class="field">
+        <label for="cobrado">Líquido cobrado (€)</label>
+        <input type="text" inputmode="decimal" id="cobrado" placeholder="Opcional · Ej. 2058,86">
+      </div>
+    </div>
+
+    <details class="extra-opt">
+      <summary>¿Hay ajuste o pendiente de meses anteriores?</summary>
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="field">
+          <label for="ajusteIncl">Ajuste incluido en este cobro (€)</label>
+          <input type="text" inputmode="decimal" id="ajusteIncl" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="pendAnt">Pendiente de meses anteriores (€)</label>
+          <input type="text" inputmode="decimal" id="pendAnt" placeholder="0">
+          <span class="hint">+ te deben · – debes tú</span>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- RESULTADO -->
+  <section class="result-card" id="resultadoCard" aria-live="polite">
+    <div class="result-top">
+      <div>
+        <div class="res-label">Líquido calculado</div>
+        <div class="res-big" id="outLiquido">—</div>
+        <div class="res-sub" id="outDias">Elige el mes arriba para calcular tu nómina.</div>
+      </div>
+    </div>
+
+    <div id="diffBanner" class="diff-banner diff-idle">
+      <span>Escribe tu «Líquido cobrado» para comprobar si hay descuadre.</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <span>Total devengos</span>
+        <strong id="outDevengos">0,00 €</strong>
+      </div>
+      <div class="kpi">
+        <span>IRPF</span>
+        <strong id="outIrpf">0,00 €</strong>
+      </div>
+      <div class="kpi">
+        <span>Seg. Social</span>
+        <strong id="outSS">0,00 €</strong>
+      </div>
+    </div>
+
+    <div id="alertsBox" class="alerts hidden"></div>
+
+    <details class="breakdown" id="breakdownDetails">
+      <summary>Ver desglose detallado de la nómina</summary>
+      <table class="bd-table">
+        <tbody id="bdBody"></tbody>
+      </table>
+    </details>
+  </section>
+
+  <!-- ACCIONES -->
+  <div class="actions no-print">
+    <button type="button" class="btn btn-primary" id="btnCopyWa">Copiar resumen para WhatsApp</button>
+    <button type="button" class="btn btn-secondary" id="btnPrint">Imprimir / PDF</button>
+    <button type="button" class="btn btn-danger" id="btnReset">Limpiar datos</button>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+</main>
+
+<footer>
+  Todos los cálculos se hacen en tu propio dispositivo: no se envía ni guarda ningún dato.
+  <br>Basado en convenio DHL · Revisión orientativa ELA.
+</footer>
+
+<script>
+(function () {
+  // === CONSTANTES INTERNAS DEL CONVENIO (exactas de Calculo_de_nominas_PRO_v9_Gemini.xlsm) ===
+  const P = {
+    TIPO_SS: 0.065,
+    DIV_BR: 30,
+    DIV_ANTIG: 30,
+    PAGA_EXTRA: 1600,
+    DIV_PAGA_DIAS: 30,
+    DIV_PRORRATA: 6,
+    IMP_SABADO: 80,
+    IMP_BOLSA: 20,
+    IMP_NOCT: 3,
+    TABLA_ANTIG: [0, 29.20, 56.24, 83.28, 110.32, 137.36, 164.40],
+    PCT_T1: 0.70,
+    PCT_T2: 0.60,
+    PCT_T3: 0.70,
+    PCT_T4: 0.80,
+    LIM_T1: 3,
+    LIM_T2: 15,
+    IMP_COMPL_IT: 82.61,
+    COMPL_IT_COTIZA: false,
+    SAL_ANUAL: 33969.08,
+    JORNADA_ANUAL: 1712,
+    DESC_REDUCE_BASE: true
+  };
+
+  const MESES = [
+    '', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+    'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+  ];
+
+  // Estado de los toggles
+  let tieneBaja = false;
+  let tieneComplIT = false;
+  let ultimoResumen = null;
+
+  const $ = id => document.getElementById(id);
+
+  // Redondeos identicos a Excel
+  function roundup2(x) {
+    if (!isFinite(x) || x === 0) return 0;
+    const sign = x < 0 ? -1 : 1;
+    const absVal = Math.abs(x);
+    const scaled = Math.round(absVal * 1e9) / 1e7; // evita 427.79000000000002 -> 427.80
+    return sign * (Math.ceil(scaled) / 100);
+  }
+  function round2(x) {
+    if (!isFinite(x) || x === 0) return 0;
+    return Math.round((x + Number.EPSILON) * 100) / 100;
+  }
+
+  function parseNum(str) {
+    if (str == null) return null;
+    const clean = String(str).trim().replace(/\s+/g, '').replace(',', '.');
+    if (clean === '') return null;
+    const n = Number(clean);
+    return isFinite(n) ? n : null;
+  }
+
+  function parseDateISO(str) {
+    if (!str) return null;
+    const parts = str.split('-');
+    if (parts.length !== 3) return null;
+    const y = Number(parts[0]), m = Number(parts[1]), d = Number(parts[2]);
+    if (!y || !m || !d) return null;
+    return new Date(Date.UTC(y, m - 1, d));
+  }
+
+  function diffDaysUTC(a, b) {
+    return Math.round((a.getTime() - b.getTime()) / 86400000);
+  }
+
+  function fmtEur(n, withPlus) {
+    if (n == null || !isFinite(n)) return '—';
+    const abs = Math.abs(n).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (Math.abs(n) < 0.005) return '0,00 €';
+    if (n < 0) return '−' + abs + ' €';
+    return (withPlus ? '+' : '') + abs + ' €';
+  }
+
+  function fmtNum(n, dec) {
+    return n.toLocaleString('es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+
+  function setToggle(btnOn, btnOff, state) {
+    btnOn.classList.toggle('active', state);
+    btnOff.classList.toggle('active', !state);
+  }
+
+  // Eventos de toggles
+  $('bajaNo').addEventListener('click', () => {
+    tieneBaja = false;
+    setToggle($('bajaSi'), $('bajaNo'), false);
+    $('bajaPanel').classList.add('hidden');
+    calcular();
+  });
+  $('bajaSi').addEventListener('click', () => {
+    tieneBaja = true;
+    setToggle($('bajaSi'), $('bajaNo'), true);
+    $('bajaPanel').classList.remove('hidden');
+    calcular();
+  });
+  $('itNo').addEventListener('click', () => {
+    tieneComplIT = false;
+    setToggle($('itSi'), $('itNo'), false);
+    calcular();
+  });
+  $('itSi').addEventListener('click', () => {
+    tieneComplIT = true;
+    setToggle($('itSi'), $('itNo'), true);
+    calcular();
+  });
+
+  // Auto-rellenar mes y año al elegir fecha de baja si el mes esta vacio
+  $('fBaja').addEventListener('change', () => {
+    const d = parseDateISO($('fBaja').value);
+    if (d && !$('mes').value) {
+      $('mes').value = String(d.getUTCMonth() + 1);
+      const y = String(d.getUTCFullYear());
+      if ([...$('anio').options].some(o => o.value === y)) $('anio').value = y;
+    }
+    calcular();
+  });
+
+  // Escuchar todos los inputs
+  [
+    'mes', 'anio', 'fBaja', 'fAlta', 'bloque', 'brMensual',
+    'salBase', 'nivelAntig', 'sabados', 'bolsa', 'noct', 'extrasCC',
+    'hAus', 'hHuelga', 'irpf', 'cobrado', 'ajusteIncl', 'pendAnt'
+  ].forEach(id => {
+    $(id).addEventListener('input', calcular);
+    $(id).addEventListener('change', calcular);
+  });
+
+  function calcular() {
+    const mes = Number($('mes').value);
+    const anio = Number($('anio').value);
+    const alerts = [];
+
+    if (!mes || !anio) {
+      ultimoResumen = null;
+      $('outLiquido').textContent = '—';
+      $('outDias').textContent = 'Elige el mes arriba para calcular tu nómina.';
+      $('outDevengos').textContent = '0,00 €';
+      $('outIrpf').textContent = '0,00 €';
+      $('outSS').textContent = '0,00 €';
+      $('diffBanner').className = 'diff-banner diff-idle';
+      $('diffBanner').innerHTML = '<span>Selecciona el mes de la nómina para empezar.</span>';
+      $('alertsBox').classList.add('hidden');
+      $('bdBody').innerHTML = '<tr><td colspan="2" style="color:#52635d;">Sin mes seleccionado todavía.</td></tr>';
+      return;
+    }
+
+    const diasMes = new Date(Date.UTC(anio, mes, 0)).getUTCDate();
+    const inicioMes = new Date(Date.UTC(anio, mes - 1, 1));
+    const finMes = new Date(Date.UTC(anio, mes - 1, diasMes));
+
+    // Lectura de entradas
+    const fBaja = tieneBaja ? parseDateISO($('fBaja').value) : null;
+    const fAlta = tieneBaja ? parseDateISO($('fAlta').value) : null;
+    const bloquePend = Number($('bloque').value);
+    const brMensual = tieneBaja ? (parseNum($('brMensual').value) || 0) : 0;
+
+    const salBase = Math.max(0, parseNum($('salBase').value) || 0);
+    const nivelAntig = Number($('nivelAntig').value);
+    const antMensual = P.TABLA_ANTIG[nivelAntig] || 0;
+
+    const nSabados = Math.max(0, Number($('sabados').value) || 0);
+    const nBolsa = Math.max(0, Math.floor(parseNum($('bolsa').value) || 0));
+    const hNoct = Math.max(0, parseNum($('noct').value) || 0);
+    const extrasCC = Math.max(0, parseNum($('extrasCC').value) || 0);
+    const hAus = Math.max(0, parseNum($('hAus').value) || 0);
+    const hHuelga = Math.max(0, parseNum($('hHuelga').value) || 0);
+
+    const irpfRaw = parseNum($('irpf').value);
+    const pctIrpf = irpfRaw != null ? Math.max(0, irpfRaw) / 100 : 0;
+
+    const cobrado = parseNum($('cobrado').value);
+    const ajusteIncl = parseNum($('ajusteIncl').value) || 0;
+    const pendAnt = parseNum($('pendAnt').value) || 0;
+
+    // Validaciones de fechas de baja
+    if (tieneBaja && !fBaja && fAlta) {
+      alerts.push({ type: 'err', msg: 'Has puesto fecha de alta pero falta la fecha de baja.' });
+    }
+    if (tieneBaja && !fBaja && !fAlta) {
+      alerts.push({ type: 'warn', msg: 'Indica la fecha de inicio de la baja médica.' });
+    }
+    if (fBaja && fAlta && fAlta < fBaja) {
+      alerts.push({ type: 'err', msg: 'La fecha de alta no puede ser anterior a la de baja.' });
+    }
+
+    // Recorrido dia a dia del mes (identico a la hoja Calendario)
+    let diasTrab = 0, diasBaja = 0, sabLibres = 0;
+    let dT1 = 0, dT2 = 0, dT3 = 0, dT4 = 0;
+    let minDiaBaja = null, maxDiaBaja = null;
+
+    const itIni = fBaja;
+    const itFin = fAlta ? fAlta : new Date(Date.UTC(2199, 11, 31));
+    const bajaValida = itIni && (!fAlta || fAlta >= fBaja);
+
+    for (let d = 1; d <= diasMes; d++) {
+      const dt = new Date(Date.UTC(anio, mes - 1, d));
+      const esBaja = bajaValida && dt >= itIni && dt <= itFin;
+      if (esBaja) {
+        diasBaja++;
+        const nDia = diffDaysUTC(dt, itIni) + 1;
+        if (minDiaBaja === null || nDia < minDiaBaja) minDiaBaja = nDia;
+        if (maxDiaBaja === null || nDia > maxDiaBaja) maxDiaBaja = nDia;
+        if (nDia <= P.LIM_T1) {
+          if (bloquePend > 0) dT1++; else dT2++;
+        } else if (nDia <= P.LIM_T2) {
+          dT3++;
+        } else {
+          dT4++;
+        }
+      } else {
+        diasTrab++;
+        if (dt.getUTCDay() === 6) sabLibres++;
+      }
+    }
+
+    // Avisos de control
+    if (diasBaja > 0 && brMensual <= 0) {
+      alerts.push({ type: 'warn', msg: 'Falta la base reguladora del mes anterior para calcular los días de baja.' });
+    }
+    if (bajaValida && diasBaja === 0) {
+      if (fBaja > finMes) alerts.push({ type: 'warn', msg: 'La fecha de baja empieza después de ' + MESES[mes] + ' de ' + anio + '.' });
+      else if (fAlta && fAlta < inicioMes) alerts.push({ type: 'warn', msg: 'La baja terminó antes de ' + MESES[mes] + ' de ' + anio + '.' });
+    }
+    if (bajaValida) {
+      const d3 = new Date(itIni.getTime() + (P.LIM_T1 - 1) * 86400000);
+      if (itIni.getUTCFullYear() !== d3.getUTCFullYear()) {
+        alerts.push({ type: 'warn', msg: 'Los 3 primeros días de la baja cruzan el 1 de enero (el bloque se reinicia cada año).' });
+      }
+    }
+    if (nSabados > sabLibres) {
+      alerts.push({ type: 'warn', msg: 'Has puesto ' + nSabados + ' sábados trabajados, pero solo hay ' + sabLibres + ' fuera de la baja.' });
+    }
+    if (irpfRaw === null) {
+      alerts.push({ type: 'warn', msg: 'Aún no has escrito tu % de IRPF (se calcula con 0 % hasta que lo pongas).' });
+    }
+
+    // 1. Base reguladora diaria
+    const brDiaria = roundup2(brMensual / P.DIV_BR);
+
+    // 2. Salario base y complementos de jornada
+    const salDev = roundup2((salBase / diasMes) * diasTrab);
+    const impSab = nSabados * P.IMP_SABADO;
+    const impBolsa = nBolsa * P.IMP_BOLSA;
+    const sabBolsa = impSab + impBolsa;
+
+    // 3. Antigüedad (v9: mes completo sin baja = 100 % mensual; con baja = diasTrab / 30)
+    const mesCompletoSinBaja = (diasMes > 0 && diasBaja === 0 && diasTrab === diasMes);
+    const antigRaw = mesCompletoSinBaja ? antMensual : (antMensual * diasTrab / P.DIV_ANTIG);
+    const antiguedad = roundup2(antigRaw);
+
+    // 4. Pluses y Complemento IT
+    const plusNoct = hNoct * P.IMP_NOCT;
+    const complIT = tieneComplIT ? P.IMP_COMPL_IT : 0;
+
+    // 5. Complementos de baja
+    const complBajaRaw =
+      brDiaria * P.PCT_T1 * dT1 +
+      brDiaria * P.PCT_T2 * dT2 +
+      brDiaria * P.PCT_T3 * dT3 +
+      brDiaria * P.PCT_T4 * dT4;
+    const complBaja = roundup2(complBajaRaw);
+
+    // 6. Descuentos por horas (art. 9.4.1, 9.4.5 y 9.5)
+    const salAnualEff = P.SAL_ANUAL + antMensual * 14;
+    const vhAus = salAnualEff / P.JORNADA_ANUAL;
+    const vhHuelga = (11 / 12 * salAnualEff) / P.JORNADA_ANUAL;
+    const descAus = roundup2(hAus * vhAus);
+    const descHuelga = roundup2(hHuelga * vhHuelga);
+
+    // 7. Total devengos
+    const totalDevengos = round2(
+      salDev + complIT + sabBolsa + antiguedad + plusNoct + complBaja - descAus - descHuelga
+    );
+
+    // 8. Prorrata pagas extra y Base de cotización C.C.
+    const diasPaga = mesCompletoSinBaja ? P.DIV_PAGA_DIAS : diasTrab;
+    const prorrata = roundup2(((P.PAGA_EXTRA * diasPaga / P.DIV_PAGA_DIAS) + antiguedad) / P.DIV_PRORRATA);
+    const baseComplIT = P.COMPL_IT_COTIZA ? complIT : 0;
+    const baseDescHoras = P.DESC_REDUCE_BASE ? -(descAus + descHuelga) : 0;
+    const baseBaja = brDiaria * diasBaja;
+    const baseCC = round2(
+      salDev + prorrata + plusNoct + antiguedad + sabBolsa + baseComplIT + extrasCC + baseDescHoras + baseBaja
+    );
+
+    // 9. Retenciones (con suelo en 0 €)
+    const irpfImp = totalDevengos > 0 ? roundup2(totalDevengos * pctIrpf) : 0;
+    const ssImp = baseCC > 0 ? roundup2(baseCC * P.TIPO_SS) : 0;
+
+    // 10. Líquido y diferencias
+    const liquido = round2(totalDevengos - irpfImp - ssImp);
+    let cobradoMes = null, dif = null, pendTras = null;
+    if (cobrado !== null) {
+      cobradoMes = round2(cobrado - ajusteIncl);
+      dif = round2(liquido - cobradoMes);
+      pendTras = round2(pendAnt + dif - ajusteIncl);
+    }
+
+    // === RENDER RESULTADO ===
+    $('outLiquido').textContent = fmtEur(liquido);
+    let subTxt = MESES[mes].charAt(0).toUpperCase() + MESES[mes].slice(1) + ' ' + anio + ' (' + diasMes + ' días) · ';
+    if (diasBaja === 0) {
+      subTxt += 'mes trabajado completo';
+    } else {
+      subTxt += diasTrab + ' trabajados y ' + diasBaja + ' de baja (días ' + minDiaBaja + ' a ' + maxDiaBaja + ')';
+    }
+    $('outDias').textContent = subTxt;
+    $('outDevengos').textContent = fmtEur(totalDevengos);
+    $('outIrpf').textContent = fmtEur(-irpfImp);
+    $('outSS').textContent = fmtEur(-ssImp);
+
+    // Banner diferencia
+    const banner = $('diffBanner');
+    if (cobrado === null) {
+      banner.className = 'diff-banner diff-idle';
+      banner.innerHTML = '<span>Escribe tu «Líquido cobrado» arriba para comprobar si hay descuadre.</span>';
+    } else if (Math.abs(dif) < 0.005) {
+      banner.className = 'diff-banner diff-ok';
+      banner.innerHTML = '<span>✔ ¡Nómina cuadrada al céntimo!</span><span>0,00 €</span>';
+    } else if (dif > 0) {
+      banner.className = 'diff-banner diff-err';
+      banner.innerHTML = '<span>⚠ Te han pagado de menos</span><span>' + fmtEur(dif, true) + '</span>';
+    } else {
+      banner.className = 'diff-banner diff-info';
+      banner.innerHTML = '<span>ℹ Te han pagado de más (ojo posible ajuste)</span><span>' + fmtEur(dif, true) + '</span>';
+    }
+
+    // Alertas
+    const alertsBox = $('alertsBox');
+    if (alerts.length) {
+      alertsBox.classList.remove('hidden');
+      alertsBox.innerHTML = alerts.map(a =>
+        '<div class="alert ' + (a.type === 'err' ? 'alert-err' : 'alert-warn') + '">' +
+        (a.type === 'err' ? '⛔ ' : '⚠ ') + a.msg + '</div>'
+      ).join('');
+    } else {
+      alertsBox.classList.add('hidden');
+      alertsBox.innerHTML = '';
+    }
+
+    // Tabla de desglose
+    const rows = [];
+    rows.push('<tr><th colspan="2">Devengos</th></tr>');
+    rows.push(`<tr><td>Salario base <span class="bd-note">${diasTrab} de ${diasMes} días</span></td><td class="num">${fmtEur(salDev)}</td></tr>`);
+    if (antiguedad > 0) {
+      const antNote = mesCompletoSinBaja ? `Nivel ${nivelAntig} · mes completo` : `Nivel ${nivelAntig} · ${diasTrab}/30 días`;
+      rows.push(`<tr><td>Antigüedad <span class="bd-note">${antNote}</span></td><td class="num">${fmtEur(antiguedad)}</td></tr>`);
+    }
+    if (impSab > 0) rows.push(`<tr><td>Sábados trabajados <span class="bd-note">${nSabados} × 80 €</span></td><td class="num">${fmtEur(impSab)}</td></tr>`);
+    if (impBolsa > 0) rows.push(`<tr><td>Bolsa entre semana <span class="bd-note">${nBolsa} × 20 €</span></td><td class="num">${fmtEur(impBolsa)}</td></tr>`);
+    if (plusNoct > 0) rows.push(`<tr><td>Nocturnidad <span class="bd-note">${fmtNum(hNoct, 2)} h × 3,00 €</span></td><td class="num">${fmtEur(plusNoct)}</td></tr>`);
+    if (complIT > 0) rows.push(`<tr><td>Complemento IT <span class="bd-note">Importe fijo · no cotiza</span></td><td class="num">${fmtEur(complIT)}</td></tr>`);
+    if (complBaja > 0) {
+      const trs = [];
+      if (dT1) trs.push(`${dT1}d al 70%`);
+      if (dT2) trs.push(`${dT2}d al 60%`);
+      if (dT3) trs.push(`${dT3}d al 70%`);
+      if (dT4) trs.push(`${dT4}d al 80%`);
+      rows.push(`<tr><td>Complementos de baja (IT) <span class="bd-note">BR ${fmtEur(brDiaria)}/día · ${trs.join(', ')}</span></td><td class="num">${fmtEur(complBaja)}</td></tr>`);
+    }
+    if (descAus > 0) rows.push(`<tr class="neg"><td>(–) Ausencias injustificadas <span class="bd-note">${fmtNum(hAus, 2)} h × ${fmtNum(vhAus, 4)} €/h</span></td><td class="num">${fmtEur(-descAus)}</td></tr>`);
+    if (descHuelga > 0) rows.push(`<tr class="neg"><td>(–) Huelga <span class="bd-note">${fmtNum(hHuelga, 2)} h × ${fmtNum(vhHuelga, 4)} €/h</span></td><td class="num">${fmtEur(-descHuelga)}</td></tr>`);
+    rows.push(`<tr class="tot"><td>Total devengos</td><td class="num">${fmtEur(totalDevengos)}</td></tr>`);
+
+    rows.push('<tr><th colspan="2">Cotización y retenciones</th></tr>');
+    rows.push(`<tr><td>Prorrata de pagas extra <span class="bd-note">Cotiza en base C.C.</span></td><td class="num">${fmtEur(prorrata)}</td></tr>`);
+    if (extrasCC > 0) rows.push(`<tr><td>Otros extras que cotizan (bus, etc.) <span class="bd-note">Suma a base C.C.</span></td><td class="num">${fmtEur(extrasCC)}</td></tr>`);
+    if (diasBaja > 0) rows.push(`<tr><td>Base de cotización en baja <span class="bd-note">${diasBaja} días × ${fmtEur(brDiaria)}</span></td><td class="num">${fmtEur(round2(baseBaja))}</td></tr>`);
+    rows.push(`<tr><td><strong>Base de cotización C.C.</strong></td><td class="num"><strong>${fmtEur(baseCC)}</strong></td></tr>`);
+    rows.push(`<tr class="neg"><td>(–) IRPF (${fmtNum(pctIrpf * 100, 2)} %)</td><td class="num">${fmtEur(-irpfImp)}</td></tr>`);
+    rows.push(`<tr class="neg"><td>(–) Seguridad Social (6,50 %)</td><td class="num">${fmtEur(-ssImp)}</td></tr>`);
+    rows.push(`<tr class="tot"><td>LÍQUIDO CALCULADO</td><td class="num">${fmtEur(liquido)}</td></tr>`);
+
+    if (cobrado !== null) {
+      rows.push('<tr><th colspan="2">Comparación con lo cobrado</th></tr>');
+      rows.push(`<tr><td>Cobrado en nómina</td><td class="num">${fmtEur(cobrado)}</td></tr>`);
+      if (ajusteIncl !== 0) {
+        rows.push(`<tr><td>Ajuste incluido en este cobro</td><td class="num">${fmtEur(ajusteIncl, true)}</td></tr>`);
+        rows.push(`<tr><td>Cobrado que corresponde a este mes</td><td class="num">${fmtEur(cobradoMes)}</td></tr>`);
+      }
+      rows.push(`<tr class="tot"><td>Diferencia de este mes</td><td class="num">${fmtEur(dif, true)}</td></tr>`);
+      if (pendAnt !== 0 || ajusteIncl !== 0) {
+        rows.push(`<tr><td>Pendiente tras este mes</td><td class="num">${fmtEur(pendTras, true)}</td></tr>`);
+      }
+    }
+
+    $('bdBody').innerHTML = rows.join('');
+
+    // Guardar resumen para copiar a WhatsApp
+    ultimoResumen = {
+      mesNom: MESES[mes].charAt(0).toUpperCase() + MESES[mes].slice(1) + ' ' + anio,
+      diasTrab, diasBaja, diasMes,
+      totalDevengos, baseCC, irpfImp, pctIrpf, ssImp, liquido,
+      cobrado, cobradoMes, dif, pendTras, ajusteIncl, pendAnt
+    };
+  }
+
+  // Boton copiar resumen para WhatsApp
+  $('btnCopyWa').addEventListener('click', () => {
+    if (!ultimoResumen) {
+      showToast('Elige primero el mes de la nómina.');
+      return;
+    }
+    const r = ultimoResumen;
+    const lines = [
+      `*Revisión nómina DHL · ${r.mesNom}* (ELA)`,
+      `• Días: ${r.diasTrab} trabajados` + (r.diasBaja > 0 ? ` / ${r.diasBaja} de baja` : ' (mes completo)'),
+      `• Total devengos: ${fmtEur(r.totalDevengos)}`,
+      `• Base cotización C.C.: ${fmtEur(r.baseCC)}`,
+      `• IRPF (${fmtNum(r.pctIrpf * 100, 1)}%): ${fmtEur(-r.irpfImp)} | SS (6,5%): ${fmtEur(-r.ssImp)}`,
+      `• *Líquido calculado: ${fmtEur(r.liquido)}*`
+    ];
+    if (r.cobrado !== null) {
+      lines.push(`• Cobrado: ${fmtEur(r.cobrado)}`);
+      const estado = Math.abs(r.dif) < 0.005
+        ? 'Cuadrada (0,00 €)'
+        : (r.dif > 0 ? `Faltan ${fmtEur(r.dif)}` : `Cobrado de más (${fmtEur(Math.abs(r.dif))})`);
+      lines.push(`• *Diferencia: ${fmtEur(r.dif, true)}* (${estado})`);
+    }
+    const text = lines.join('\n');
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast('✔ Resumen copiado. Ya puedes pegarlo en WhatsApp.'),
+        () => fallbackCopy(text)
+      );
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('✔ Resumen copiado. Ya puedes pegarlo en WhatsApp.');
+    } catch (e) {
+      showToast('No se pudo copiar automáticamente.');
+    }
+    document.body.removeChild(ta);
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    $('toast').textContent = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 3500);
+  }
+
+  // Boton imprimir / PDF
+  $('btnPrint').addEventListener('click', () => {
+    $('breakdownDetails').open = true;
+    window.print();
+  });
+
+  // Boton limpiar (conserva salario base 2564,09 y año 2026, igual que ReiniciarDatos)
+  $('btnReset').addEventListener('click', () => {
+    $('mes').value = '';
+    $('anio').value = '2026';
+    tieneBaja = false;
+    setToggle($('bajaSi'), $('bajaNo'), false);
+    $('bajaPanel').classList.add('hidden');
+    $('fBaja').value = '';
+    $('fAlta').value = '';
+    $('bloque').value = '3';
+    $('brMensual').value = '';
+    $('salBase').value = '2564,09';
+    $('nivelAntig').value = '0';
+    $('sabados').value = '0';
+    $('bolsa').value = '';
+    $('noct').value = '';
+    $('extrasCC').value = '';
+    tieneComplIT = false;
+    setToggle($('itSi'), $('itNo'), false);
+    $('hAus').value = '';
+    $('hHuelga').value = '';
+    $('irpf').value = '';
+    $('cobrado').value = '';
+    $('ajusteIncl').value = '';
+    $('pendAnt').value = '';
+    $('breakdownDetails').open = false;
+    calcular();
+    showToast('Datos limpiados.');
+  });
+
+  calcular();
+})();
+</script>
+</body>
+</html>
