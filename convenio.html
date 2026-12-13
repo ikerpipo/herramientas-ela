@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#006978">
+  <meta name="description" content="Texto íntegro e interactivo del Convenio Colectivo DHL Exel Supply Chain Vitoria (2021-2026) · Sección Sindical ELA.">
+  <title>Convenio Colectivo DHL Vitoria (2021–2026) · ELA</title>
+  <style>
+    /* ==========================================================================
+       PALETA CORPORATIVA AZUL TURQUESA · CAJA DE HERRAMIENTAS ELA DHL VITORIA
+       100 % OFFLINE · MOBILE-FIRST · SIN LIBRERÍAS EXTERNAS
+       ========================================================================== */
+    :root {
+      --primary: #0097a7;
+      --primary-dark: #006978;
+      --primary-light: #e0f7fa;
+      --border-soft: #b2ebf2;
+      --bg-page: #f3f7f8;
+      --text-main: #172b30;
+      --text-muted: #4e656b;
+      --white: #ffffff;
+
+      --mark-bg: #fef08a;
+      --mark-tx: #1e293b;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 2px 6px rgba(23, 43, 48, 0.05);
+      --shadow-md: 0 8px 22px rgba(0, 105, 120, 0.12);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --doc-font-size: 15px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       CABECERA Y BARRA DE ACCIONES
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: var(--white);
+      padding: 18px 16px 16px;
+      box-shadow: 0 4px 14px rgba(0, 105, 120, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .union-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.65px;
+      text-transform: uppercase;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.22;
+    }
+
+    .app-header p {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      opacity: 0.92;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .hdr-btn:active {
+      transform: scale(0.98);
+    }
+
+    .hdr-btn-back {
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .hdr-btn-back:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .font-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .font-btn {
+      min-width: 36px;
+      min-height: 32px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .font-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* ==========================================================================
+       BARRA DE BÚSQUEDA PEGAJOSA Y CHIPS
+       ========================================================================== */
+    .search-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: rgba(243, 247, 248, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 14px;
+    }
+
+    .search-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-height: 44px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--white);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 151, 167, 0.18);
+    }
+
+    .btn-clear-search {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-soft);
+      background: var(--white);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-clear-search:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .search-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0 2px;
+      scrollbar-width: none;
+    }
+
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--white);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn:hover,
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+
+    /* ==========================================================================
+       LAYOUT PRINCIPAL (SIDEBAR EN ESCRITORIO + CONTENIDO)
+       ========================================================================== */
+    .layout-container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 14px 86px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      flex: 1;
+    }
+
+    /* Índice desplegable en móvil */
+    .mobile-toc {
+      background: var(--white);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .mobile-toc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .mobile-toc summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mobile-toc-list {
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+
+    /* Barra lateral fija en escritorio (>= 960px) */
+    .desktop-sidebar {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .app-header h1 {
+        font-size: 27px;
+      }
+
+      .mobile-toc {
+        display: none;
+      }
+
+      .layout-container {
+        grid-template-columns: 290px minmax(0, 1fr);
+        align-items: start;
+        gap: 24px;
+        padding: 20px 20px 60px;
+      }
+
+      .desktop-sidebar {
+        display: block;
+        position: sticky;
+        top: 122px;
+        max-height: calc(100vh - 140px);
+        overflow-y: auto;
+        background: var(--white);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-lg);
+        padding: 14px 10px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .sidebar-title {
+        margin: 0 8px 10px;
+        font-size: 11.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--primary-dark);
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .toc-link.active {
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .toc-num {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 34px;
+      color: var(--primary-dark);
+    }
+
+    .toc-link.active .toc-num {
+      color: var(--primary-light);
+    }
+
+    /* ==========================================================================
+       TARJETAS DE ARTÍCULOS
+       ========================================================================== */
+    .articles-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .art-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 138px;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      .art-card {
+        padding: 22px 24px;
+      }
+    }
+
+    .art-card.highlight-jump {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0, 151, 167, 0.22);
+    }
+
+    .art-card.hidden {
+      display: none !important;
+    }
+
+    .art-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .art-title-wrap {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .art-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--white);
+      background: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .art-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.25;
+    }
+
+    .btn-copy-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .btn-copy-wa:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+
+    /* Contenido tipográfico del artículo */
+    .art-content {
+      font-size: var(--doc-font-size);
+      color: var(--text-main);
+      line-height: 1.62;
+    }
+
+    .art-content p {
+      margin: 0 0 11px;
+    }
+
+    .art-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .art-content h3 {
+      margin: 16px 0 7px;
+      font-size: 1.04em;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-left: 3.5px solid var(--primary);
+      padding-left: 9px;
+    }
+
+    .art-content h4 {
+      margin: 12px 0 5px;
+      font-size: 0.98em;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .art-content ul,
+    .art-content ol {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+
+    .art-content li {
+      margin-bottom: 6px;
+    }
+
+    .art-content li:last-child {
+      margin-bottom: 0;
+    }
+
+    .formula-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--primary-dark);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      margin: 10px 0 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      color: var(--text-main);
+      overflow-x: auto;
+    }
+
+    /* Tablas responsivas */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+    }
+
+    .conv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92em;
+      background: var(--white);
+    }
+
+    .conv-table th,
+    .conv-table td {
+      padding: 9px 11px;
+      border: 1px solid var(--border-soft);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .conv-table th {
+      background: var(--primary-dark);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.88em;
+      letter-spacing: 0.2px;
+    }
+
+    .conv-table tr:nth-child(even) td {
+      background: #f8fcfd;
+    }
+
+    /* Enlace discreto a herramienta relacionada */
+    .tool-link-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-tool-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-tool-link:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Resaltado de búsqueda */
+    mark.hl {
+      background: var(--mark-bg);
+      color: var(--mark-tx);
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      background: var(--white);
+      border: 1.5px dashed var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    /* ==========================================================================
+       BOTONES FLOTANTES Y MODAL DE ÍNDICE EN MÓVIL
+       ========================================================================== */
+    .fab-group {
+      position: fixed;
+      right: 14px;
+      bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 50;
+    }
+
+    .fab-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--primary-dark);
+      background: var(--primary-dark);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 105, 120, 0.34);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .fab-btn-light {
+      background: var(--white);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    @media (min-width: 960px) {
+      #btnFabToc {
+        display: none;
+      }
+    }
+
+    /* Modal / Cajón del índice en móvil */
+    .toc-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .toc-modal-backdrop.open {
+      display: flex;
+    }
+
+    .toc-modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 82vh;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .toc-modal-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--primary-dark);
+      color: var(--white);
+    }
+
+    .toc-modal-hdr h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .btn-close-modal {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      min-width: 36px;
+      min-height: 36px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toc-modal-body {
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* Pie y Toast */
+    footer {
+      text-align: center;
+      padding: 16px 16px 32px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--primary-dark);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 105, 120, 0.35);
+      opacity: 0;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      pointer-events: none;
+      z-index: 120;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA PRINCIPAL -->
+  <header class="app-header" id="top">
+    <div class="header-inner">
+      <div class="union-badge">SECCIÓN SINDICAL ELA · DHL VITORIA</div>
+      <h1>Convenio Colectivo DHL Vitoria (2021–2026)</h1>
+      <p>BOTHA Núm. 22 · 21 de febrero de 2024 · Código 01100010012013</p>
+
+      <div class="header-actions">
+        <a class="hdr-btn hdr-btn-back" href="index.html">← Menú principal</a>
+        <div class="font-controls" role="group" aria-label="Tamaño de letra">
+          <button type="button" class="font-btn" id="btnFontDec" title="Reducir tamaño de letra">A-</button>
+          <button type="button" class="font-btn" id="btnFontReset" title="Tamaño normal">A</button>
+          <button type="button" class="font-btn" id="btnFontInc" title="Aumentar tamaño de letra">A+</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BUSCADOR INSTANTÁNEO Y CHIPS -->
+  <div class="search-bar-wrap">
+    <div class="search-inner">
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="Buscar en el convenio: hospitalización, 9ª hora, bolsa, 86 %..." aria-label="Buscar en el convenio">
+        <button type="button" id="btnClearSearch" class="btn-clear-search">Limpiar</button>
+      </div>
+      <div class="search-meta">
+        <span id="searchCount">Mostrando los 23 apartados del convenio</span>
+      </div>
+      <div class="chips-scroll" id="chipsContainer" aria-label="Búsquedas frecuentes">
+        <button type="button" class="chip-btn" data-q="Hospitalización">Hospitalización</button>
+        <button type="button" class="chip-btn" data-q="Nocturnidad">Nocturnidad</button>
+        <button type="button" class="chip-btn" data-q="Bolsa">Bolsa</button>
+        <button type="button" class="chip-btn" data-q="Sábados">Sábados</button>
+        <button type="button" class="chip-btn" data-q="9ª hora">9ª hora</button>
+        <button type="button" class="chip-btn" data-q="Antigüedad">Antigüedad</button>
+        <button type="button" class="chip-btn" data-q="incapacidad temporal">Baja IT</button>
+        <button type="button" class="chip-btn" data-q="Asuntos propios">Asuntos propios</button>
+        <button type="button" class="chip-btn" data-q="Vacaciones">Vacaciones</button>
+        <button type="button" class="chip-btn" data-q="Finiquito">Finiquito</button>
+        <button type="button" class="chip-btn" data-q="Parentesco">Parentesco</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="layout-container">
+
+    <!-- Índice desplegable en móvil -->
+    <details class="mobile-toc" id="mobileTocDetails">
+      <summary>
+        <span>📑 Índice rápido del Convenio — Toca para ir a un artículo</span>
+        <span>▾</span>
+      </summary>
+      <nav class="mobile-toc-list" id="mobileTocList" aria-label="Índice móvil"></nav>
+    </details>
+
+    <!-- Índice lateral fijo en escritorio -->
+    <aside class="desktop-sidebar" aria-label="Índice del Convenio">
+      <h2 class="sidebar-title">Índice del Convenio</h2>
+      <nav id="desktopTocList"></nav>
+    </aside>
+
+    <!-- Columna de artículos -->
+    <main class="articles-col" id="articlesCol">
+
+      <!-- SECCIÓN 0 -->
+      <article class="art-card" id="art-0" data-short="0" data-label="Resolución BOTHA y Preámbulo">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Resolución y Preámbulo</span>
+            <h2 class="art-title">Resolución BOTHA, Preámbulo y Ámbitos</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-0">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p><strong>Publicación oficial:</strong> BOTHA (Boletín Oficial del Territorio Histórico de Álava), miércoles 21 de febrero de 2024, Núm. 22. Departamento de Trabajo y Empleo, Delegación Territorial de Álava.</p>
+          <p><strong>Resolución:</strong> Resolución de la delegada territorial de Trabajo y Seguridad Social de Álava (María Victoria Portugal Llorente, 6 de febrero de 2024), por la que se dispone el registro, publicación y depósito del convenio colectivo 2021-2022-2023-2024-2025-2026 para la empresa DHL Exel Supply Chain, SLU. Código convenio número <strong>01100010012013</strong>.</p>
+
+          <h3>Preámbulo</h3>
+          <p>En Vitoria-Gasteiz, a 17 de mayo del 2023. Reunidos: De una parte, la dirección de DHL Exel Supply Chain (Spain), SLU y de la otra, los miembros del comité de empresa.</p>
+
+          <h3>Ámbito territorial</h3>
+          <p>El presente convenio será de aplicación exclusivamente en el centro de Mercedes Benz Vitoria, Las Arenas, 1-3 (Vitoria-Gasteiz).</p>
+
+          <h3>Ámbito personal</h3>
+          <p>El presente convenio será de aplicación a todo el personal de la plantilla que preste sus servicios en la empresa.</p>
+
+          <h3>Ámbito temporal</h3>
+          <p>El presente convenio desplegará sus efectos económicos a partir del 1 enero de 2021 en lo que a revisión salarial, nocturnidades y sábados se refiere, y entrará completamente en vigor el día de su firma, siendo su duración de 6 años, por lo que su vigencia finalizará el día 31 de diciembre del 2026.</p>
+
+          <h3>Prórroga y denuncia</h3>
+          <p>El presente convenio se considerará denunciado automáticamente el 31 de diciembre del 2026 y se acuerda expresamente, a los efectos de lo dispuesto en el artículo 86.3 Estatuto de los Trabajadores, que una vez denunciado y concluida la duración pactada, se mantendrá la vigencia del convenio durante 60 meses, periodo de tiempo en el que las partes negociarán otro que lo sustituya.</p>
+          <p>La comisión negociadora quedará válidamente constituida como máximo 30 días antes de la fecha de finalización de la vigencia del presente convenio. En ningún caso, el inicio de la negociación se realizará con posterioridad al transcurso del mes de la finalización de la vigencia del convenio.</p>
+
+          <h3>Prelación normativa</h3>
+          <p>Las normas de este convenio se aplicarán con carácter prioritario y preferente respecto de cualquier otra norma o disposición legal. En lo no previsto será de aplicación el Estatuto de los Trabajadores, el convenio colectivo para la industria del transporte de mercancías por carretera y Agencias de Transporte de Álava publicado en el BOTHA con fecha 8 de septiembre de 2017 o futuras renovaciones y número de registro 01001295011981 y cualquier otra norma de rango superior, así como jurisprudencia consolidada.</p>
+
+          <h3>Condiciones obligacionales</h3>
+          <p>Para todo aquello derivado de la aplicación del presente convenio, se establece una comisión paritaria compuesta por 3 miembros del comité de empresa y 3 miembros en representación de la dirección. A su vez, cada una de las partes podrá acudir con el asesoramiento que estime oportuno. Obligatoriamente habrá que acudir a la comisión paritaria previamente a someterse a cualquier otra instancia judicial o extrajudicial en caso de conflicto relativo a la interpretación de este convenio.</p>
+          <p>En caso de discrepancia entre ambas partes, se establece la obligatoriedad de acudir a los mecanismos previstos en el Acuerdo Interprofesional sobre Procedimiento Voluntarios para resolución de Conflictos Laborales (PRECO).</p>
+          <p>Ambas partes acuerdan expresamente que, en todo caso, los procesos a los que cabrá someterse para solventar las discrepancias serán los de conciliación y de mediación del acuerdo interprofesional PRECO. El procedimiento de arbitraje se aplicará únicamente mediante acuerdo de sometimiento al mismo por ambas partes.</p>
+          <p>Durante la vigencia del presente convenio, las partes firmantes se comprometen a mantener la paz laboral existente, sin que ello impida el ejercicio de los derechos que consideren oportunos.</p>
+
+          <h3>Inaplicación/descuelgue de las condiciones de trabajo pactadas en el presente convenio</h3>
+          <p>La empresa no podrá en ningún caso acogerse a la inaplicación del presente convenio, mediante el procedimiento al que se refiere el artículo 82.3 Estatuto de los Trabajadores, debiendo intentar en su caso la posibilidad de renegociar el mismo antes de su vencimiento, para lograr otro, o la posibilidad de revisión del mismo que prevé el artículo 86.1 Estatuto de los Trabajadores.</p>
+          <p>Ambas partes acuerdan expresamente que, en todo caso, los procesos a los que cabrá someterse para solventar las discrepancias serán los de conciliación y de mediación del acuerdo interprofesional PRECO. El procedimiento de arbitraje se aplicará únicamente mediante acuerdo de sometimiento al mismo por ambas partes.</p>
+          <p>En caso de que la empresa pretendiera la inaplicación temporal del presente convenio colectivo (por motivos económicos, técnicos, organizativos o de producción) y no se llegara a un acuerdo con la representación de los trabajadores, y los procedimientos para la resolución de conflictos no resolvieran la discrepancia, será necesario el acuerdo entre ambas partes (representación de la empresa y mayoría de la representación de los trabajadores) para someter el desacuerdo sobre la inaplicación al ORPRICCE.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 1 -->
+      <article class="art-card" id="art-1" data-short="Art. 1" data-label="Licencias y permisos">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 1</span>
+            <h2 class="art-title">Licencias y permisos</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-1">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>En lo referente a permisos se estará conforme a lo dispuesto en el redactado del presente convenio de aplicación. Cualquier cambio normativo del Estatuto de los Trabajadores o de jurisprudencia consolidada que mejore lo establecido en el presente convenio deberá incorporarse de manera inmediata.</p>
+          <p>Los permisos y licencias regulados en este artículo deberán disfrutarse en el momento en que ocurra el hecho causante. Si el hecho causante se produce en día festivo (o bien día no laborable como sábado o día activable no trabajado), el permiso ha de iniciarse en el primer día laborable. Esto no aplica en caso de coincidir el hecho causante con día de vacaciones, baja por incapacidad temporal (común o de accidente de trabajo), suspensión de contrato por nacimiento de menor, excedencia u otro permiso o licencia (artículo 2) de la persona trabajadora.</p>
+          <p>La persona, avisando con suficiente antelación, salvo acreditada urgencia y justificación posterior tendrá derecho a permisos retribuidos por las siguientes causas:</p>
+
+          <h3>1.1 Fallecimiento de padres, cónyuge de padres y hermanos o hermanas</h3>
+          <p>3 días laborables, pudiéndose ampliar en 2 días más no retribuidos.</p>
+
+          <h3>1.2 Fallecimiento de cónyuge, hijo o hija propio o del cónyuge</h3>
+          <p>5 días laborables, pudiéndose ampliar en 5 días más no retribuidos.</p>
+
+          <h3>1.3 Fallecimiento de hermanos o hermanas políticos e hijos o hijas políticos</h3>
+          <p>2 días laborales.</p>
+
+          <h3>1.4 Fallecimiento de padres políticos, abuelos o abuelas, abuelos o abuelas políticos, nietos o nietas</h3>
+          <p>3 días laborales, pudiéndose ampliar en 2 días más no retribuidos. Los permisos por fallecimiento se ampliarán 2 días laborales más cuando el trabajador tuviera que realizar desplazamientos fuera de la provincia. El desplazamiento tendrá que justificarse como realizado.</p>
+
+          <h3>1.5 Matrimonio del trabajador o trabajadora</h3>
+          <p>20 días naturales. Esta licencia no podrá ser absorbida por ninguna otra licencia ni por vacaciones. En caso de producirse en día no laboral el permiso empezará a computar el primer día laborable. Siempre que las circunstancias productivas y organizativas lo permitan este permiso podrá ampliarse hasta 10 días más que no serán retribuidos. En caso que este permiso adicional fuera denegado por la empresa, ésta deberá informar al comité o delegado de personal sobre las causas en las que ampara su negativa.</p>
+
+          <h3>1.6 Matrimonio de parientes de la persona o su cónyuge hasta segundo grado</h3>
+          <p>1 día natural.</p>
+
+          <h3>1.7 Renovación del DNI o carnet de conducir</h3>
+          <p>Tiempo indispensable.</p>
+
+          <h3>1.8 Traslado de domicilio</h3>
+          <p>1 día laboral.</p>
+
+          <h3>1.9 Trabajadores o trabajadoras que tengan hijos o hijas con discapacidad psicofísicamente</h3>
+          <p>2 días laborales para asistir a consultas médicas para dichos hijos o hijas siempre y cuando ello implique desplazamiento fuera de la provincia.</p>
+
+          <h3>1.10 Hospitalización</h3>
+          <p><strong>5 días laborales.</strong></p>
+          <p>Este permiso afectará a los parientes de hasta 2º grado de consanguinidad o afinidad (apartado 20). Para hospitalizaciones de mayor duración, dicho permiso se podrá disfrutar de forma continua o salteada, siempre que la persona hospitalizada pernocte al menos una noche en el hospital. Este permiso podrá ser utilizado una segunda vez en un mismo proceso de hospitalización siempre y cuando transcurran un mínimo de 10 días laborables desde el disfrute de este permiso por primera vez. Si el familiar permaneciese hospitalizado, se tendrá derecho a un permiso no retribuido de un máximo de 5 días laborales siempre y cuando se agote primero el disfrute.</p>
+          <p>En caso de hospitalización de día con intervención quirúrgica, la persona tendrá derecho a ese día laboral de permiso retribuido. Este permiso afectará a los parientes de hasta segundo grado de consanguinidad o afinidad.</p>
+          <p>A estos permisos se le añadirá un día laboral adicional para el caso en el que el pariente haya sido hospitalizado en un centro perteneciente a alguna de las provincias limítrofes, y 2 días laborales más adicionales para el resto de provincias. Se tomará como referencia la provincia de Álava. Quedan excluidas de este permiso las hospitalizaciones derivadas de cirugía estética, salvo las que se deriven de accidente o enfermedad.</p>
+          <p>El parto se incluye como supuesto de hospitalización a todos los efectos.</p>
+          <p>En los casos en que se produzcan procesos de recaída en el mismo familiar y dentro del mismo año, el trabajador tendrá derecho a 2 permisos retribuidos en los términos que se detallan en el párrafo anterior. Posteriores hospitalizaciones por la misma persona, misma causa y dentro del mismo año, se tendrá derecho a permisos no retribuidos pasados 30 días consecutivos desde la finalización del anterior permiso.</p>
+          <p>Mientras persista la hospitalización el permiso podrá distribuirse, por voluntad del trabajador o trabajadora, en medias jornadas siempre y cuando con ello no se ocasionaran perjuicios en la organización productiva de la empresa. Esta facultad no tendrá lugar cuando el permiso fuere ampliable por motivos de desplazamiento fuera de la provincia.</p>
+
+          <h3>1.11 Consultas médicas y acompañamiento</h3>
+          <p><strong>a)</strong> Tiempo necesario para los casos de asistencia a consulta médica general y de especialistas de la sanidad pública, cuando coincidiendo el horario de consulta con el de trabajo se prescriba dicha consulta por el facultativo, debiendo presentar previamente el trabajador o trabajadora al empresario el volante justificativo de la referida prescripción.</p>
+          <p><strong>b)</strong> Para los demás casos (incluida medicina privada) 16 horas al año. Estas 16 horas a criterio y gestión del trabajador las podrá utilizar para acompañamiento a consultas médicas a hijos e hijas de 0 a 18 años y para consultas médicas de especialistas al cónyuge, a los hijos e hijas y a los padres. Una vez agotado este crédito, el trabajador o trabajadora dispondrá de 6 horas más exclusivamente para acompañamiento. En el caso que ambos progenitores o hijos o hijas prestaran servicios en la empresa, sólo uno podrá acogerse al disfrute del derecho para acompañar al hijo o hija o padres, pudiendo alternarse este permiso entre ambos a criterio y gestión de las personas afectadas.</p>
+
+          <h3>Disposiciones comunes a las licencias</h3>
+          <p>A través de Recursos Humanos se podrán tramitar permisos no retribuidos de carácter especial, teniendo en cuenta las circunstancias personales en cada caso.</p>
+          <p>Todas las licencias se disfrutarán, exista o no vínculo matrimonial, aunque deberá acreditarse su carácter permanente mediante certificación de empadronamiento y convivencia real, así como la ruptura del vínculo anterior en su caso.</p>
+          <p>Los hijos o hijas adoptivos y de acogida (conforme a lo establecido en el Estatuto de los Trabajadores artículo 45.1.d), tendrán el mismo tratamiento que los hijos o hijas naturales.</p>
+          <p>A las parejas de hecho se les reconocen las mismas obligaciones y derechos que al matrimonio, siempre y cuando se acrediten legalmente y se inscriban como tal en el correspondiente registro de uniones de hecho, conforme a la normativa oficial que lo regule.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 2 -->
+      <article class="art-card" id="art-2" data-short="Art. 2" data-label="Conciliación de la vida familiar">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 2</span>
+            <h2 class="art-title">Conciliación de la vida familiar</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-2">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <h3>2.1 Situación de riesgo en el embarazo</h3>
+          <p>Las partes se remiten a la previsión legal vigente (actualmente artículos 186 y 187 de la Ley General de Seguridad Social).</p>
+
+          <h3>2.2 Suspensión del contrato por nacimiento y cuidado del menor</h3>
+          <p>La suspensión del contrato por nacimiento y cuidado del menor recogido en el artículo 48 del Estatuto de los Trabajadores se verá incrementada por un permiso retribuido de 7 días naturales, de tal manera que la duración total de dicho permiso quedará fijada en 17 semanas en la actualidad. Además de lo anterior, se podrá optar por disfrutar una semana adicional no retribuida, pero sí cotizada por parte de la empresa.</p>
+          <p>En caso de coincidir la suspensión del contrato por nacimiento y cuidado del menor con las vacaciones anuales, éstas podrán ser disfrutadas de forma acumulada, sin que dicha baja reduzca el tiempo de disfrute vacacional.</p>
+
+          <h3>2.3 Hijas o hijos prematuros u hospitalización después del parto</h3>
+          <p>En los casos de hijas o hijos prematuros o en aquellos casos que por cualquier otra circunstancia el recién nacido deba permanecer hospitalizado, el trabajador tendrá derecho a 2 horas diarias de permiso retribuido mientras se prolongue dicha circunstancia. Este permiso sólo podrá ser disfrutado por uno de los progenitores cuando ambos presten sus servicios en la Empresa, pudiendo alternarse el permiso a criterio de los progenitores. El horario para disfrutar este permiso deberá estar consensuado con la empresa.</p>
+
+          <h3>2.4 Permiso por cuidado del lactante</h3>
+          <p>La persona tendrá derecho a acumular todo el periodo de lactancia en jornadas completas por un total de 2 semanas.</p>
+
+          <h3>2.5 Excedencia por cuidado de hijos o hijas de 0 a 4 años</h3>
+          <p>La duración máxima de excedencia por cuidado de hijos o hijas prevista en el artículo 46.3 del Estatuto de los Trabajadores establecida en 3 años a computar desde la fecha de nacimiento o en caso de acogimiento desde la resolución judicial o administrativa, queda incrementada en un año, de tal manera que la excedencia por este motivo tendrá una duración no superior a 4 años.</p>
+          <p>El periodo en que la persona trabajadora permanezca en situación de excedencia conforme a lo establecido en este artículo será computable a efectos de antigüedad.</p>
+          <p>Durante el primer año tendrá derecho a la reserva de su puesto de trabajo. Transcurrido dicho plazo, la reserva quedará referida a un puesto de trabajo del mismo grupo profesional o categoría equivalente.</p>
+
+          <h3>2.6 Cuidado de familiares dependientes</h3>
+          <p><strong>a)</strong> Si la persona solicitase una excedencia por cuidado de familiares de hasta segundo grado de consanguinidad o afinidad, que por razones de edad, accidente, enfermedad o discapacidad no pueda valerse por sí mismo, y no desempeñe actividad retribuida, la duración sería hasta que finalice la dependencia.</p>
+          <p><strong>b)</strong> Si la persona solicitase una reducción por cuidado de familiares de hasta segundo grado de consanguinidad o afinidad que por razones de edad, accidente, enfermedad o discapacidad no pueda valerse por sí mismo, y no desempeñe actividad retribuida, dependientes o con discapacidad la duración sería de 3 años máximo.</p>
+          <p><strong>c)</strong> Las personas trabajadoras tendrán derecho a una reducción de su jornada laboral, por cuidado de hijos/as menores de hasta 14 años.</p>
+          <p><strong>d)</strong> Tanto para la concesión de la excedencia como para la reducción de jornada deberá justificarse la tutela y/o convivencia familiar.</p>
+          <p>El periodo en que la persona trabajadora permanezca en situación de excedencia conforme a lo establecido en este artículo será computable a efectos de antigüedad. Durante el primer año tendrá derecho a la reserva de su puesto de trabajo. Transcurrido dicho plazo, la reserva quedará referida a un puesto de trabajo del mismo grupo profesional o categoría equivalente.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 3 -->
+      <article class="art-card" id="art-3" data-short="Art. 3" data-label="Fondos y atenciones sociales">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 3</span>
+            <h2 class="art-title">Fondos y atenciones sociales</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-3">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <h3>3.1 Fundación Laboral San Prudencio</h3>
+          <p>La empresa continuará abonando las cuotas que fije la dirección de la Fundación Laboral. En caso de disolución de dicha fundación, y siempre que la misma no fuera sustituida por otra u organismo de iguales o similares características, la empresa se compromete a crear un fondo con las aportaciones, cuya prioridad será sufragar la ayuda escolar, destinándose las cantidades restantes a la creación de un fondo para su gestión por parte de una comisión que se crearía al efecto.</p>
+
+          <h3>3.2 Transporte</h3>
+          <p>La empresa abonará el precio del servicio de autobús de Mercedes Benz España Vitoria para todas las personas que presten servicio en la empresa.</p>
+
+          <h3>3.3 Excedencias</h3>
+          <p><strong>A) Excedencia voluntaria por estudios:</strong> Al margen de lo establecido en el artículo 46 del Estatuto de los Trabajadores, la empresa se compromete a conceder excedencia para cursar estudios de grado medio o superior desde el inicio hasta la finalización del curso, a las personas fijas de plantilla, que al menos cuenten con un año de antigüedad. El número de personas que coincidan en esta modalidad de excedencia no podrá superar una persona por cada turno de trabajo, caso contrario la excedencia será denegada. Para volver a solicitar la excedencia por este motivo deberá transcurrir al menos un año desde la finalización de la última excedencia voluntaria por estudios disfrutada por la persona. El tiempo de excedencia no computará a efectos de antigüedad. La persona excedente por este motivo tendrá un derecho preferente al reingreso en las vacantes de igual o similar categoría a la suya que haya o se produzcan en la empresa conforme a la regulación general prevista para las excedencias voluntarias. La persona acreditará dichos estudios mediante justificante del centro de estudios o matrícula.</p>
+          <p><strong>B) Excedencias voluntarias:</strong> En los términos establecidos en el artículo 46.2 del Estatuto de los Trabajadores, por un plazo no menor a 4 meses y no mayor a 5 años.</p>
+
+          <h3>3.4 Póliza de seguro por accidentes y/o enfermedades profesionales</h3>
+          <p>La empresa tendrá contratada en todo momento una póliza que cubre los riesgos de vida y accidente conforme a las siguientes estipulaciones:</p>
+          <ul>
+            <li>Fallecimiento por accidente laboral o enfermedad profesional: <strong>60.101,21 euros</strong>.</li>
+            <li>Invalidez permanente total, absoluta o gran invalidez a consecuencia de accidente de trabajo o enfermedad profesional: <strong>60.101,21 euros</strong>.</li>
+          </ul>
+
+          <h3>3.5 Formación profesional</h3>
+          <p>De mutuo acuerdo entre el comité de empresa y la dirección, se estudiará un plan anual de formación profesional, tendente a facilitar la formación profesional de los trabajadores. Los mandos intermedios, con el apoyo y bajo la dirección de la empresa, velarán por la formación profesional de los trabajadores y trabajadoras.</p>
+          <p>Los ascensos que se produzcan en las empresas se llevarán a cabo mediante el procedimiento establecido en las mismas. A falta de éste, los ascensos se producirán con atención a la formación, méritos, antigüedad de la persona y a las facultades organizativas del empresario, sin que se produzcan discriminaciones por razón de sexo o afiliación sindical.</p>
+          <p>Las personas inscritas en cursos organizados en centros oficiales reconocidos por el Ministerio de Educación y Ciencias para la obtención de un título académico a tenor de la Ley general de educación, así como los que concurran a oposiciones para ingresar en cuerpos de funcionarios públicos tendrán derecho:</p>
+          <ul>
+            <li><strong>a)</strong> Al disfrute de los permisos necesarios, que serán retribuidos para concurrir a exámenes, por un tiempo máximo de 10 días al año.</li>
+            <li><strong>b)</strong> Si en la empresa está instaurado un régimen de turnos de trabajo, gozará de preferencia para elegir el que más convenga con el horario de cursos.</li>
+            <li><strong>c)</strong> Cuando el curso pueda realizarse en régimen de plena dedicación y esta medida resulte más conveniente para la organización del trabajo, la empresa podrá concertar con el trabajador o trabajadora la concesión de un permiso de formación o perfeccionamiento profesional con reserva de puesto de trabajo.</li>
+          </ul>
+
+          <h3>3.6 Fomento del euskera</h3>
+          <p>Siempre que sea posible, todas las notas y avisos que se publiquen en los tablones de anuncios se redactarán en castellano y en euskera. Los problemas técnicos de aplicación de este artículo se resolverán de mutuo acuerdo entre las empresas y los trabajadores o trabajadoras.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 4 -->
+      <article class="art-card" id="art-4" data-short="Art. 4" data-label="Jornada laboral">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 4</span>
+            <h2 class="art-title">Jornada laboral</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-4">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>La duración de la jornada individual anual, incluyéndose en la misma un descanso de 15 minutos, será idéntica a la jornada individual anual del personal con jornada continua de Mercedes Benz España Vitoria en su sector de montaje final. Ajustándose de la forma siguiente:</p>
+          <ul>
+            <li>La jornada laboral anual actual será de <strong>214 jornadas</strong>, dando como resultado <strong>1.712 horas anuales</strong>.</li>
+          </ul>
+          <p>Si a lo largo de la vigencia del presente convenio, Mercedes Benz España Vitoria contratara los servicios de la empresa para su sector de montaje bruto, la jornada será idéntica a la jornada individual anual del personal con jornada continua de Mercedes Benz España Vitoria en dicho sector.</p>
+          <p>La empresa se compromete a entregar a la representación legal de los trabajadores y trabajadoras el calendario laboral correspondiente a cada ejercicio dentro del primer trimestre del año al que corresponda, calendario que podrá variar conforme al programa de producción de nuestro cliente Mercedes Benz España Vitoria. De acuerdo con este apartado se utilizará la bolsa estructural de días.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 5 -->
+      <article class="art-card" id="art-5" data-short="Art. 5" data-label="Flexibilidad y Bolsa">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 5</span>
+            <h2 class="art-title">Flexibilidad: bolsa estructural de días</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-5">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>Se podrá utilizar la bolsa estructural de días, aplicable única y exclusivamente con motivo de las variaciones provenientes del programa de producción de Mercedes Benz España Vitoria en su sector de montaje final, y sin que en ningún caso suponga un incremento en la jornada laboral anual. A los efectos de lo señalado en el artículo 34.2 Estatuto de los Trabajadores, se acuerda que sea lo aquí pactado el máximo de jornada irregular posible en la empresa.</p>
+
+          <h3>5.1 Concepto</h3>
+          <p>Con el único objetivo de absorber la flexibilidad de Mercedes Benz España Vitoria se introduce el concepto de bolsa estructural de días, cuya variabilidad puede oscilar entre los límites de <strong>-23/+5 jornadas</strong> sobre la base de la jornada individual existente en el convenio.</p>
+          <p>El signo negativo significa jornadas dejadas de trabajar por la suspensión de las mismas en Mercedes Benz España Vitoria, paliando los efectos de posibles EREs o ERTEs, o disminución de plantilla hasta los límites indicados (dichas jornadas irían a la cuenta del debe del trabajador o trabajadora). El saldo negativo se trasladará al año siguiente. Si se prevé alcanzar el límite de -23 ambas partes en comisión paritaria se comprometen a negociar la apertura de un ERTE.</p>
+          <p>Por el contrario, el signo positivo representaría las jornadas trabajadas en más (signo positivo) que también se habiliten en Mercedes Benz España Vitoria (dichas jornadas irían a la cuenta del haber del trabajador o trabajadora).</p>
+          <p>Todos los días que se trabajen en más (signo positivo), cuando el saldo esté en +5, no se mantendrán en la cuenta de la bolsa estructural de días, sino que pasarán obligatoriamente a considerarse días de producción extraordinaria.</p>
+          <p>La utilización de la bolsa estructural de días y su recuperación no podrá realizarse en sábados tarde, sábados noche, domingos, ni festivos.</p>
+          <p>La habilitación de estas jornadas tanto en positivo como en negativo vendrá exclusivamente marcada por la habilitación de las mismas para los trabajadores o trabajadoras de Mercedes Benz España Vitoria.</p>
+          <p>A una persona con contrato indefinido, como máximo se le podrán descontar en un finiquito 18 jornadas de bolsa y al personal temporal 16, aunque ambos superen en negativo dicho saldo.</p>
+
+          <h3>5.2 Suspensión de jornadas de trabajo</h3>
+          <p>Las jornadas dejadas de trabajar (signo negativo o debe en la cuenta del trabajador) son consecuencia de la necesidad de suspender la producción por los siguientes motivos:</p>
+
+          <h4>5.2.1 Suspensión de las jornadas de lunes a viernes</h4>
+          <p><strong>5.2.1.1.</strong> Debido a circunstancias excepcionales ajenas a la capacidad organizativa de Mercedes Benz España y que alteran imprevisiblemente la distribución del tiempo de trabajo asimilables a fuerza mayor:</p>
+          <ul>
+            <li><strong>Circunstancias:</strong> por imposibilidad de mantener su proceso productivo por problemas en las instalaciones, falta de fluidos o energía, causas climatológicas, falta de suministros u otras causas que justifiquen que Mercedes Benz España suspenda su actividad en montaje final alegando a este punto.</li>
+            <li><strong>Preaviso:</strong> con la mayor antelación posible y, en todo caso, el preaviso de suspensión de turno será como mínimo de <strong>18 horas</strong>.</li>
+          </ul>
+          <p><strong>5.2.1.2.</strong> Debido a variaciones de programa de producción por ajustes del mismo o recesión de mercados u otras causas que justifiquen que Mercedes Benz España suspenda su actividad en Montaje Final alegando a este punto. En este caso el preaviso será de una antelación mínima de <strong>7 días naturales</strong> para los turnos de trabajo afectados.</p>
+          <p><strong>5.2.1.3. Tareas en días de suspensión:</strong> En el supuesto que nuestro cliente Mercedes Benz España Vitoria habilite una jornada de bolsa negativa entre semana, la empresa estará facultada para no habilitar bolsa negativa a sus trabajadores para cubrir necesidades propias y en cuyo caso el preaviso será de <strong>24 horas</strong> para el personal afectado. De no cumplirse el preaviso se realizará con personal voluntario.</p>
+          <p>En el supuesto que nuestro cliente Mercedes Benz España Vitoria habilite una jornada de bolsa negativa entre semana, pero solicite a la empresa tareas no relacionadas con nuestra labor habitual, la empresa estará facultada para no habilitar bolsa negativa a sus trabajadores para cubrir dichas tareas y en cuyo caso el preaviso se hará <strong>antes de finalizar el turno anterior</strong> del personal afectado; de no ser así, se realizará con personal voluntario.</p>
+
+          <h4>5.2.2 Suspensión de las jornadas de sábados</h4>
+          <p>Debido a circunstancias excepcionales ajenas a la capacidad organizativa de nuestro cliente y que alteran imprevisiblemente la distribución del tiempo de trabajo asimilables a fuerza mayor:</p>
+          <ul>
+            <li><strong>Circunstancias:</strong> fenómenos meteorológicos adversos, cortes de suministro eléctrico no planificados, problemas en el suministro debido a casos fortuitos (roturas de troqueles, incendios, accidentes en el transporte, huelgas de transporte y/o de proveedores), pandemias, otros casos de excepcionalidades que nuestro cliente Mercedes Benz España trate en sus comisiones paritarias correspondientes.</li>
+            <li><strong>Preaviso:</strong> la comunicación deberá efectuarse con la mayor antelación posible y en todo caso, como máximo <strong>dos horas antes de la finalización del turno de mañana del jueves anterior</strong>.</li>
+          </ul>
+
+          <h4>5.2.3 Compensaciones por preavisos de suspensión inferiores a los definidos</h4>
+          <ul>
+            <li><strong>5.2.3.1. Suspensión de días de lunes a viernes:</strong> La bolsa estructural de los trabajadores ni restará ni sumará (según los tratamientos de incidencias correspondientes a como si la jornada hubiera sido trabajada). Se abonará un 25 por ciento plus del sábado: <strong>20,00 euros</strong>.</li>
+            <li><strong>5.2.3.2. Suspensión de días activados de lunes a viernes:</strong> Se contabilizará en la bolsa estructural de los trabajadores como <strong>+1</strong> (según los tratamientos de incidencias correspondientes a como si la jornada hubiera sido trabajada). Se abonará un 25 por ciento plus del sábado: <strong>20,00 euros</strong>.</li>
+            <li><strong>5.2.3.3. Suspensión de días activados en sábado:</strong> Se contabilizará en la bolsa estructural de los trabajadores como <strong>+1</strong> (según los tratamientos de incidencias correspondientes a como si la jornada hubiera sido trabajada). Se abonará un 25 por ciento plus del sábado: <strong>20 euros</strong>.</li>
+          </ul>
+
+          <h3>5.3 Habilitación de jornadas de lunes a viernes</h3>
+          <p>Las jornadas trabajadas en más (signo positivo en el haber de la cuenta del trabajador o trabajadora) son consecuencia de recuperar producciones perdidas o atender variaciones del programa de producción. La planificación de los días adicionales de actividad se realizará mensualmente, comunicándose a la plantilla <strong>10 días antes de la finalización del mes anterior</strong>. En el supuesto de habilitar una jornada con cargo a bolsa con un preaviso inferior a 6 días hasta el límite de 48 horas, la empresa abonará el 25 por ciento del plus económico pactado (5.5.1.a / 5.6.1.A) para cada trabajador o trabajadora.</p>
+          <p>Si nuestro cliente Mercedes Benz España Vitoria habilita la bolsa estructural de días para su sector de montaje final, la empresa estará obligada a habilitar bolsa para el 100 por ciento del turno afectado. Siempre y cuando nuestro cliente Mercedes Benz España Vitoria habilite la bolsa estructural de días para su sector de montaje final y por circunstancias excepcionales nuestro cliente no cumpliese sus propios preavisos para con sus trabajadores o trabajadoras, la empresa preavisará de inmediato cumpliendo el apartado 5.6 (5.7). Si esta circunstancia diese como resultado un preaviso inferior a 48 horas para el personal afectado (100 por ciento del turno), ambas partes se comprometen a reunirse para analizar dicha circunstancia excepcional.</p>
+          <p>En el supuesto excepcional que nuestro cliente Mercedes Benz España Vitoria habilite la bolsa estructural de días para sectores en concreto (finish, MPS y descarga convencional), la empresa estará obligada a habilitar bolsa para el 100 por ciento del personal que habitualmente trabaja en dichos sectores con la única excepción que a continuación se detalla:</p>
+          <ul>
+            <li><strong>Descarga convencional:</strong> la empresa estará obligada como mínimo a habilitar bolsa a un equipo de descarga convencional, el cual consta de 5 personas.</li>
+          </ul>
+
+          <h3>5.4 Habilitación jornadas planificadas en sábados</h3>
+          <p>Posibilidad de habilitar en régimen de turno de mañana de ocho horas. Hasta el límite de <strong>20 sábados mañana</strong> por trabajador y año.</p>
+          <p>La planificación de los días adicionales en fin de semana se realizará mensualmente comunicándose a la plantilla <strong>10 días antes de la finalización del mes anterior</strong>.</p>
+          <p>Por norma, los días adicionales de producción planificados no necesitarán ser confirmados semanalmente. Serán trabajados y no podrán ser desconvocados salvo por las circunstancias descritas en el apartado suspensión.</p>
+          <p>Además, se podrán convocar jornadas trabajadas en sábado por necesidades extraordinarias: circunstancias excepcionales como pérdidas de producción imprevistas y que, en caso de no recuperación inmediata, supongan un trastorno importante en el proceso productivo o en la entrega de vehículos de nuestro cliente.</p>
+          <p>La comunicación se dará con la mayor antelación posible y en todo caso, con un preaviso mínimo de <strong>48 horas</strong> de antelación previa. A la compensación propia de los sábados, independientemente de la situación en bolsa de la persona, la empresa sumará un 25 por ciento del plus recogido en el apartado 5.5.1.a (<strong>20 euros</strong>).</p>
+
+          <h3>5.5 Tratamiento de incidencias en jornadas de aplicación de flexibilidad</h3>
+          <p>Se efectuará de acuerdo a los siguientes criterios:</p>
+          <ul>
+            <li><strong>Procesos de incapacidad temporal común, vacaciones:</strong> en estos supuestos, no se restará ni se sumará al saldo individual de bolsa, tanto si la coincidencia de dichas incidencias es en jornada de suspensión como en jornadas habilitadas de trabajo con cargo a bolsa, no abonándose tampoco el plus. En el supuesto excepcional que un trabajador, estando trabajando en jornada de bolsa positiva, tuviera que ausentarse dando como resultado una situación de incapacidad temporal, percibirá el plus correspondiente de forma proporcional a la jornada trabajada en este caso.</li>
+            <li><strong>Accidente de trabajo, licencias y permisos, días concertados de disfrute y asuntos propios:</strong> en estos supuestos, si a la persona le coincide el día de licencia con jornadas de suspensión con cargo a bolsa, no se le restará la jornada en su cuenta. Si a la persona le coincide la incidencia con jornadas de habilitación con cargo a bolsa, sí se le sumará la jornada en su cuenta, no abonándose el plus. En relación con los días concertados de disfrute la persona deberá solicitar el disfrute de jornadas previamente a la confirmación de un sábado de bolsa. En el supuesto excepcional que una persona, estando trabajando en jornada de bolsa positiva, tuviera que ausentarse dando como resultado una situación de accidente de trabajo, percibirá el plus correspondiente al día completo de trabajo así como el día de bolsa.</li>
+            <li><strong>Reducción de jornada:</strong> a las personas que se encuentren en situación de reducción de jornada, se les computará siempre como saldo entero (más o menos uno) y la compensación será la proporcional a su jornada diaria de trabajo.</li>
+          </ul>
+
+          <h3>5.6 Compensación de la flexibilidad</h3>
+          <h4>5.6.1 Bolsa estructural de días</h4>
+          <p>Además de sumar +1 en el saldo de bolsa del trabajador o trabajadora (1x1), conllevará la siguiente compensación económica:</p>
+          <p><strong>A) Plus compensación para sábados:</strong></p>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Periodo</th>
+                  <th>Importe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2021 y siguientes</td>
+                  <td><strong>80 euros</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>El 100 por ciento de los sábados trabajados durante el año será de elección del trabajador o trabajadora cobrarlos o generar 8 horas de disfrute de acuerdo a lo recogido en el convenio referido a la bolsa individual de disfrute. Si la persona trabajadora no lo solicita de manera previa a la realización del sábado se compensará por defecto con el abono del plus.</p>
+
+          <p><strong>B) Plus compensación para días entre semana:</strong></p>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Situación de saldo individual*</th>
+                  <th>2021 y siguientes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Negativo</td>
+                  <td>0 €</td>
+                </tr>
+                <tr>
+                  <td>0 / +4</td>
+                  <td>25 % del plus del sábado: <strong>20 euros</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><em>*Saldo individual antes de trabajar dicha jornada.</em> Este plus compensación para días entre semana se abonará a todo el personal afectado con un periodo de antigüedad en la empresa de 6 meses (a estos efectos computará el periodo de ETT si lo hubiere).</p>
+
+          <h4>5.6.2 Días de producción extraordinaria</h4>
+          <p>Todos los días que se trabajen en signo positivo, cuando el saldo esté en +5 no sumarán en la cuenta de la bolsa estructural de días.</p>
+          <p><strong>a) Plus compensación para sábados extraordinarios:</strong></p>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Situación de saldo individual (antes de trabajar el sábado)</th>
+                  <th>Opciones a elegir (2021 y siguientes)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>+5</strong></td>
+                  <td>16 horas de disfrute &nbsp;|&nbsp; ó 80 euros + 8 h de disfrute &nbsp;|&nbsp; ó 160 euros</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Si la persona trabajadora no lo solicita de manera previa a la realización del sábado se compensará por defecto con el abono del plus completo.</p>
+
+          <p><strong>b) Plus compensación para días entre semana extraordinarios:</strong></p>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Situación de saldo individual*</th>
+                  <th>2021 y siguientes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>+5</strong></td>
+                  <td>100 % plus sábado: <strong>80 euros</strong> &nbsp;ó&nbsp; <strong>8 horas de disfrute</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><em>*Saldo individual antes de trabajar dicha jornada.</em> Este plus compensación para días entre semana extraordinarios se abonará a todo el personal afectado con un periodo de antigüedad en la empresa de 6 meses (a estos efectos computará el periodo de ETT si lo hubiere). Si la persona trabajadora no lo solicita de manera previa a la realización de la jornada extraordinaria entre semana se compensará por defecto con el abono del plus completo.</p>
+
+          <h3>5.7 Comunicación de los preavisos</h3>
+          <p>La comunicación de los preavisos de la bolsa estructural de días deberá ir dirigida por escrito en primer término al comité de empresa (siempre que fuese posible al presidente del comité) con las causas que lo motivan, sectores afectados, personal afectado, la fecha y la hora si fuera necesaria. En el supuesto excepcional de no encontrarse en la empresa ningún miembro del comité, se dará el preaviso a los delegados y delegadas de las secciones sindicales con representación. Si no fuera posible preavisar tanto al comité como a los delegados o delegadas, la empresa podrá enviar la notificación del preaviso vía email al sindicato mayoritario representado en la empresa. En el supuesto que la empresa no cumpla lo mencionado anteriormente, sea cual sea el preaviso que dé al personal afectado, no se dará por válido el preaviso. Una vez que el comité haya sido preavisado, la empresa inmediatamente preavisará a la plantilla afectada mediante un comunicado en los tablones de anuncios y vía e-mail.</p>
+
+          <div class="tool-link-bar">
+            <a class="btn-tool-link" href="preavisos_flexibilidad_ELA.html">⏱ Abrir Comprobador de Preavisos Art. 5</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 6 -->
+      <article class="art-card" id="art-6" data-short="Art. 6" data-label="Novena hora turno tarde">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 6</span>
+            <h2 class="art-title">Novena hora en el turno de tarde</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-6">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>Se establece como nuevo instrumento de flexibilidad la posibilidad de ampliación a 9 horas en el turno de tarde, de lunes a viernes. Esta modificación vendrá determinada única y exclusivamente por la aplicación de la misma por Mercedes Benz España SA a sus propios trabajadores o trabajadoras. La empresa estará obligada a convocar al 100 por ciento de la plantilla.</p>
+          <p>El personal de nueva incorporación contratado como causa de la implantación de este nuevo instrumento de flexibilidad no se hará mediante contratos de ETT sino que serán contratados a través de la propia empresa.</p>
+          <p>El disfrute generado por la 9ª hora se gestionará tal y como viene establecido en el artículo 12.2 de nuestro actual convenio colectivo, exceptuando que si la persona solicita el disfrute de jornadas previamente a la confirmación de un sábado de bolsa, y este coincide con el viernes previo, lunes posterior o con ambos solicitados como disfrute, será decisión de la persona trabajar ese sábado con cargo a bolsa positiva. La persona deberá comunicar su decisión con una semana de antelación.</p>
+          <p>Los picos de disfrute generados por la 9ª hora se podrán disfrutar una vez finalizada la aplicación de la 9ª hora. Cuando el pico de horas sea inferior a 8, han de disfrutarse en múltiplos de 2 horas; en caso de ser impares, esa hora se añadirá a uno de los múltiplos, exceptuando que este pico sea solo de 1 hora.</p>
+          <p>A estos efectos se establece una comisión, compuesta por los mismos miembros de comité de empresa y la representación de la dirección. Esta comisión será la encargada de controlar y gestionar las posibles incidencias que acontezcan.</p>
+
+          <h3>6.1 Compensación de la novena hora</h3>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Periodo</th>
+                  <th>Compensación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2021 y siguientes</td>
+                  <td><strong>1x1 hora disfrute + 6,61 euros + nocturnidad</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>6.2 Tratamiento de incidencias en jornadas de aplicación de 9ª</h3>
+          <p><strong>Ausencia de la persona en turno de 9ª hora por:</strong></p>
+          <ul>
+            <li><strong>Licencias y permisos:</strong> los artículos 2.1, 2.2, 2.3, 2.4 y 2.10 del vigente convenio sí generan hora y sí se cobra plus; en el resto de licencias y permisos, no se genera hora ni se cobra plus.</li>
+            <li><strong>Baja por accidente laboral:</strong> sí se genera hora, no se cobra plus.</li>
+            <li><strong>Baja por enfermedad común:</strong> no se genera hora, no se cobra plus.</li>
+            <li><strong>Horas de disfrute:</strong> siempre y cuando las horas de disfrute solicitadas finalicen a las 22:00, no se trabajará la novena hora.</li>
+            <li><strong>Asuntos propios:</strong> se disfrutan 8 horas o 6 horas o 4 horas o 2 horas, y no se trabaja la novena hora.</li>
+            <li><strong>Turnos de 9ª hora con cargo a bolsa negativa:</strong> sí genera hora, no se cobra plus y resta -1 (8 horas) en la cuenta individual de bolsa del trabajador o trabajadora.</li>
+            <li><strong>Turnos de 9ª hora con cargo a bolsa positiva:</strong> sí genera hora, sí se cobra plus, el cual se incrementará un 25 por ciento o un 100 por ciento si el saldo de bolsa es de 0-4 o +5 respectivamente antes de trabajar la jornada.</li>
+          </ul>
+          <p><strong>Si durante el permiso de disfrute generado por 9ª hora:</strong></p>
+          <ul>
+            <li><strong>Activan jornadas de bolsa negativa:</strong> La empresa no restará al trabajador esas jornadas en su cuenta individual de bolsa.</li>
+            <li><strong>Se está de baja por una incapacidad temporal:</strong> Se le volverá a añadir a su bolsa individual de disfrute el resto de las jornadas solicitadas, a partir de la jornada que se inicia la incapacidad temporal.</li>
+          </ul>
+          <ul>
+            <li><strong>Personas en reducción de jornada:</strong> No se les aplicará la 9ª hora.</li>
+            <li><strong>Personas con jornada de turno de tarde:</strong> A las personas que pertenecen a este colectivo les será asignado uno de los dos turnos para estar presente durante la 9ª hora.</li>
+            <li><strong>Personas con cambio de turno afectados por la 9ª hora:</strong> Las personas que soliciten un cambio de turno de manera voluntaria trabajarán la 9ª. Cuando existe un cambio de turno solicitado por la empresa al que la persona accede voluntariamente, no trabajarán ni generarán la 9ª hora, a no ser que la empresa lo solicite por necesidades operativas.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 7 -->
+      <article class="art-card" id="art-7" data-short="Art. 7" data-label="Novena hora turno mañana">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 7</span>
+            <h2 class="art-title">Novena hora en el turno de mañana</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-7">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>Se establece como nuevo instrumento de flexibilidad la posibilidad de ampliación a 9 horas en el turno de mañana en los siguientes horarios: de <strong>05:00 a 14:00 horas</strong> y de <strong>06:00 a 15:00 horas</strong>, de lunes a viernes.</p>
+          <p>Esta modificación vendrá determinada única y exclusivamente por la aplicación de la misma por Mercedes Benz a sus propios trabajadores y trabajadoras. La empresa estará obligada a convocar al 100 por ciento de la plantilla.</p>
+          <p>En ambas casuísticas de posible activación de novena hora en turno de mañana (05:00-14:00 y 06:00-15:00 horas), será de aplicación la misma regulación que hay en el artículo 6 novena hora del convenio colectivo.</p>
+
+          <h3>7.1 Compensación de la novena hora en el turno de mañana</h3>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Horario (2021 y siguientes)</th>
+                  <th>Compensación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>05:00 a 14:00 horas</td>
+                  <td><strong>1x1 hora disfrute + 6,61 euros + nocturnidad</strong></td>
+                </tr>
+                <tr>
+                  <td>06:00 a 15:00 horas</td>
+                  <td><strong>1x1 hora disfrute + 7 euros + nocturnidad</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>En ambos casos será de aplicación la misma regulación establecida en el artículo 6º del convenio colectivo del centro de trabajo.</p>
+
+          <h3>7.2 Tratamiento de incidencias en jornadas de aplicación de 9ª hora en turno de mañana</h3>
+          <p><strong>Ausencia de la persona en turno de 9ª hora por:</strong></p>
+          <ul>
+            <li><strong>Licencias y permisos:</strong> los artículos 2.1, 2.2, 2.3, 2.4 y 2.10 del vigente convenio sí generan hora y sí se cobra plus, en horario de 5:00 a 14:00. En el resto de licencias y permisos, no se genera hora ni se cobra plus.</li>
+            <li><strong>Baja por accidente laboral:</strong> sí se genera hora, no se cobra plus.</li>
+            <li><strong>Baja por enfermedad común:</strong> no se genera hora, no se cobra plus.</li>
+            <li><strong>Horas de disfrute:</strong> siempre y cuando las horas de disfrute solicitadas inicien a las 06:00 o finalicen a las 14:00, no se trabajará la novena hora.</li>
+            <li><strong>Asuntos Propios:</strong> (06:00-14:00, 06:00-12:00, 06:00-10:00 y 06:00-08:00 en activación de novena hora de 05:00-06:00 h) y (06:00 a 14:00, 08:00 a 14:00, 10:00-14:00 y 12:00-14:00 en activación de 9ª hora de 14:00 a 15:00): se disfrutan 8 horas o 6 horas o 4 horas o 2 horas, y no se trabaja la novena hora.</li>
+            <li><strong>Turnos de 9ª hora con cargo a bolsa negativa:</strong> sí genera hora, no se cobra plus y resta -1 (8 horas) en la cuenta individual de bolsa del trabajador o trabajadora.</li>
+            <li><strong>Turnos de 9ª hora con cargo a bolsa positiva:</strong> sí genera hora, sí se cobra plus, el cual se incrementará un 25 por ciento o un 100 por ciento tanto si el saldo de bolsa es de 0-4 o +5 respectivamente antes de trabajar la jornada.</li>
+          </ul>
+          <p><strong>Si durante el permiso de disfrute generado por 9ª hora:</strong></p>
+          <ul>
+            <li><strong>Activan jornadas de bolsa negativa:</strong> La empresa no restará al trabajador esas jornadas en su cuenta individual de bolsa.</li>
+            <li><strong>Se está de baja por una incapacidad temporal:</strong> Se le volverá a añadir a su bolsa individual de disfrute el resto de las jornadas solicitadas, a partir de la jornada que se inicia la incapacidad temporal.</li>
+          </ul>
+          <ul>
+            <li><strong>Personas embarazadas:</strong> Será potestad de la persona decidir trabajar la 9ª hora.</li>
+            <li><strong>Personas en reducción de jornada:</strong> No se les aplicará la 9ª hora.</li>
+            <li><strong>Personas con jornada de turno de mañana:</strong> A las personas que pertenecen a este colectivo les será asignado uno de los dos turnos para estar presente durante la 9ª hora.</li>
+            <li><strong>Personas con cambio de turno afectados por la 9ª hora:</strong> Las personas que soliciten un cambio de turno de manera voluntaria trabajarán la 9ª. Cuando existe un cambio de turno solicitado por la empresa al que la persona accede voluntariamente, no trabajarán ni generarán la 9ª hora, a no ser que la empresa lo solicite por necesidades operativas.</li>
+            <li><strong>Trabajadores y trabajadoras de empresas de trabajo temporal:</strong> Al personal con contrato de puesta a disposición (contrato por ETT) se les aplicará en su totalidad las condiciones sociolaborales presentes en este convenio de empresa.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 8 -->
+      <article class="art-card" id="art-8" data-short="Art. 8" data-label="Prolongación jornada 1 hora">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 8</span>
+            <h2 class="art-title">Prolongación de jornada en 1 hora</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-8">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>Toda vez que nuestro cliente Mercedes Benz prolongue la jornada en 1 hora en el turno de tarde en montaje final, en base a su modelo de trabajo prolongación de jornada en 1 hora, la empresa estará obligada a convocar al 100 por ciento de la plantilla.</p>
+
+          <h3>8.1 Compensación de la prolongación de jornada en 1 hora</h3>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Periodo</th>
+                  <th>Importe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2021 y siguientes</td>
+                  <td><strong>24,316 euros brutos/hora</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>8.2 Tratamiento de incidencias en jornadas con prolongación de jornada en 1 hora</h3>
+          <ul>
+            <li><strong>Personas embarazadas:</strong> Será potestad de la persona decidir trabajar la prolongación de jornada en 1 hora.</li>
+            <li><strong>Personas en reducción de jornada:</strong> No se les aplicará la prolongación de jornada en 1 hora.</li>
+            <li><strong>Personas con jornada de turno de mañana:</strong> A las personas que pertenecen a este colectivo les será asignado uno de los dos turnos para estar presente durante la prolongación de jornada en 1 hora.</li>
+            <li><strong>Personas con cambio de turno afectados por la 9ª hora:</strong> Las personas que soliciten un cambio de turno de manera voluntaria trabajarán la prolongación de jornada en 1 hora. Cuando existe un cambio de turno solicitado por la empresa al que la persona accede voluntariamente, no trabajarán la prolongación de jornada de 1 hora, a no ser que la empresa lo solicite por necesidades operativas.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 9 -->
+      <article class="art-card" id="art-9" data-short="Art. 9" data-label="Retribuciones económicas">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 9</span>
+            <h2 class="art-title">Retribuciones económicas</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-9">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <h3>9.1 Distribución del salario bruto anual</h3>
+          <ul>
+            <li>12 Mensualidades ordinarias que se abonarán a final de cada mes.</li>
+            <li>2 Pagas extraordinarias que se abonarán a mediados de julio y de diciembre de cada año.</li>
+          </ul>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Categoría</th>
+                  <th>2023</th>
+                  <th>2024</th>
+                  <th>2025</th>
+                  <th>2026</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Oficial de 2ª</strong></td>
+                  <td>1.450 €</td>
+                  <td>1.500 €</td>
+                  <td>1.550 €</td>
+                  <td>1.600 €</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Los períodos de incapacidad temporal motivados por enfermedad, maternidad, paternidad o accidente de trabajo se computarán como tiempo trabajado a efectos de percibo de las pagas extraordinarias pactadas en este convenio.</p>
+          <p>La empresa entregará los parámetros nominales (apartado 9.5) en el mes de enero de cada año.</p>
+
+          <h3>9.2 Estructura salarial</h3>
+          <h4>a) Retribuciones básicas</h4>
+          <ul>
+            <li><strong>Salario base:</strong> bajo este concepto se retribuirá la totalidad de las 12 mensualidades ordinarias.</li>
+            <li><strong>Plus antigüedad:</strong> toda persona a los 5 años de prestación de servicios en activo para la empresa, incluido el periodo de ETT si lo hubiere, consolidará un quinquenio de antigüedad. La cuantía fijada una vez consolidado el quinquenio será de <strong>29,20 euros</strong>, abonándose tanto en las mensualidades ordinarias como en las pagas extraordinarias correspondientes. Una vez consolidado un quinquenio, la persona consolidará la antigüedad en cuatrienios. La cuantía fijada para los cuatrienios será de <strong>27,04 euros</strong>, abonándose de la misma forma que el quinquenio.</li>
+          </ul>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Antigüedad</th>
+                  <th>2021 y siguientes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Quinquenio</td>
+                  <td><strong>29,20 euros</strong></td>
+                </tr>
+                <tr>
+                  <td>Cuatrienio</td>
+                  <td><strong>27,04 euros</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>b) Retribuciones complementarias</h4>
+          <ul>
+            <li><strong>Compensación de la flexibilidad:</strong> ver 5.5 / 5.6.</li>
+            <li><strong>Plus de nocturnidad:</strong> se considerará trabajo nocturno el comprendido entre las 22:00 horas y las 6:00 horas.</li>
+          </ul>
+          <p>El plus se abonará de igual manera en licencias y permisos, disfrutes, horas sindicales y vacaciones. El número diario de pluses de nocturnidad a percibir en el periodo vacacional será el mismo que los percibidos por el último turno que realice trabajo nocturno previo al inicio de dicho periodo. Cada persona cobrará los pluses en función de los días de trabajo nocturno que realizaría en este periodo conforme a la rotación habitual de su turno.</p>
+          <p>Para el trabajo nocturno en tercer turno con jornada de 6,5 horas, se establece una retribución específica (que incluye la nocturnidad) consistente en que la jornada nocturna de 6,5 horas tendrá una retribución total equivalente a 8 horas diurnas; o lo que es lo mismo cada hora de trabajo nocturno se retribuirá a razón de 1,23 horas de trabajo diurno. A efectos de cómputo de jornada se considerará dicho turno de noche de 6,5 horas como jornada de 8 horas. Empleados y empleadas con jornada a tiempo parcial se aplicará retribución proporcional a la regla anterior.</p>
+          <p>Para el trabajo nocturno con jornada superior a 6,5 horas, el sistema de retribución será diferente y se añadirá a la retribución de la hora diurna un plus de nocturnidad en los siguientes términos:</p>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Nocturnidad</th>
+                  <th>2021–2024</th>
+                  <th>2025–2026</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Precio/hora</td>
+                  <td>2,5 euros/hora</td>
+                  <td><strong>3 euros/hora</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>9.3 Evolución de las retribuciones</h3>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Categoría</th>
+                  <th>2021</th>
+                  <th>2022–2023</th>
+                  <th>2024–2025–2026</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Oficial 2ª</strong></td>
+                  <td>0 %</td>
+                  <td>6 %</td>
+                  <td>IPC % real del año anterior</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Independientemente de la fecha de su publicación en el BOTHA, todos los incrementos salariales tendrán carácter retroactivo a 1 enero de 2021.</p>
+          <p>En el caso de que en algún año (2023-2024-2025) el IPC resultase negativo no se modificarían los parámetros nominales.</p>
+
+          <h3>9.4 Devengos y deducciones</h3>
+          <ul>
+            <li><strong>9.4.1 Ausencias injustificadas:</strong> <code>(Salario bruto anual / jornada anual en horas) = euros / hora</code></li>
+            <li><strong>9.4.2 Saldo de bolsa, días de disfrute y asuntos propios:</strong> <code>(Salario bruto mensual / 30) = euros / día</code></li>
+            <li><strong>9.4.3 Permisos no retribuidos en convenio excepto permiso por matrimonio:</strong> <code>(Salario bruto mensual / 30) = euros / día</code></li>
+            <li><strong>9.4.4 Permiso no retribuido por matrimonio:</strong> <code>(Salario bruto anual / jornada anual en horas) = euros / hora</code></li>
+            <li><strong>9.4.5 Huelga:</strong> <code>[(11/12) x Salario bruto anual / Jornada anual en horas] = euros / hora</code></li>
+          </ul>
+
+          <h3>9.5 Parámetros nominales (Oficial de 2ª)</h3>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th>2021</th>
+                  <th>2022</th>
+                  <th>2023</th>
+                  <th>2024</th>
+                  <th>2025</th>
+                  <th>2026</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Salario base día</strong></td>
+                  <td>69,22 €</td>
+                  <td>73,84 €</td>
+                  <td>78,46 €</td>
+                  <td>Salario mensual ÷ 30</td>
+                  <td>Salario mensual ÷ 30</td>
+                  <td>Salario mensual ÷ 30</td>
+                </tr>
+                <tr>
+                  <td><strong>Paga extra julio</strong></td>
+                  <td>1.400,00 €</td>
+                  <td>1.400,00 €</td>
+                  <td>1.450,00 €</td>
+                  <td>1.500,00 €</td>
+                  <td>1.550,00 €</td>
+                  <td>1.600,00 €</td>
+                </tr>
+                <tr>
+                  <td><strong>Paga extra diciembre</strong></td>
+                  <td>1.400,00 €</td>
+                  <td>1.400,00 €</td>
+                  <td>1.450,00 €</td>
+                  <td>1.500,00 €</td>
+                  <td>1.550,00 €</td>
+                  <td>1.600,00 €</td>
+                </tr>
+                <tr>
+                  <td><strong>Salario anual</strong></td>
+                  <td>27.720,28 €</td>
+                  <td>29.383,50 €</td>
+                  <td>31.147,04 €</td>
+                  <td>31.147,04 € + IPC</td>
+                  <td>Salario anual 2024 + IPC</td>
+                  <td>Año 2025 + IPC</td>
+                </tr>
+                <tr>
+                  <td><strong>Salario mensual</strong></td>
+                  <td>2.076,69 €</td>
+                  <td>2.215,29 €</td>
+                  <td>2.353,92 €</td>
+                  <td>(Anual - Extras) ÷ 12</td>
+                  <td>(Anual - Extras) ÷ 12</td>
+                  <td>(Anual - Extras) ÷ 12</td>
+                </tr>
+                <tr>
+                  <td><strong>Prorrateo paga extra</strong></td>
+                  <td>233,33 €</td>
+                  <td>233,33 €</td>
+                  <td>241,67 €</td>
+                  <td>250,00 €</td>
+                  <td>258,33 €</td>
+                  <td>266,66 €</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>En el supuesto que a la persona le correspondiera por derecho el concepto de plus de antigüedad (9.2.a), el salario anual se incrementará y en consecuencia también el salario mensual.</p>
+
+          <h4>Parámetros nominales trasladados a contratos por circunstancias de la producción y contratos por sustitución de la persona trabajadora 2023 (1.712 horas anuales)</h4>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Concepto (2023)</th>
+                  <th>Importe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cobro íntegro hora (Hora convenio + parte proporcional paga extra + parte proporcional vacaciones)</td>
+                  <td><strong>18,19 euros/hora</strong></td>
+                </tr>
+                <tr>
+                  <td>Hora convenio + parte proporcional paga extra</td>
+                  <td><strong>16,81 euros/hora</strong></td>
+                </tr>
+                <tr>
+                  <td>Vacaciones (30 días naturales)</td>
+                  <td><strong>78,94 euros/día</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Los años 2024-2025-2026 se les aplicará la subida resultante del cálculo del IPC.</p>
+
+          <div class="tool-link-bar">
+            <a class="btn-tool-link" href="nominas.html">🧮 Abrir Calculadora de Nóminas</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 10 -->
+      <article class="art-card" id="art-10" data-short="Art. 10" data-label="Vacaciones">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 10</span>
+            <h2 class="art-title">Vacaciones</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-10">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>El calendario de vacaciones se fijará a través del calendario y será potestad de la empresa. La persona conocerá las fechas que le correspondan dos meses antes, al menos, del comienzo del disfrute.</p>
+          <p>Cuando el periodo de vacaciones fijado en el calendario de vacaciones de la empresa coincida en el tiempo con una incapacidad temporal derivada del embarazo, el parto o la lactancia natural o con el periodo de suspensión del contrato del trabajo previsto en el artículo 48.4, 48.5 y 48.6 del Estatuto de los Trabajadores, se tendrá derecho a disfrutar las vacaciones en fecha distinta a la de la incapacidad temporal o a la del disfrute del permiso que por aplicación de dicho precepto le correspondiera, al finalizar el periodo de suspensión, aunque haya terminado el año natural a que correspondan.</p>
+          <p>En el supuesto de que el periodo de vacaciones coincida con una incapacidad temporal por contingencias distintas a las señaladas en el párrafo anterior que imposibiliten al trabajador disfrutarlas, total o parcialmente, durante el año natural a que corresponden, la persona podrá hacerlo una vez finalice su incapacidad y siempre que no hayan transcurrido más de dieciocho meses a partir del final del año en que se hayan originado.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 11 -->
+      <article class="art-card" id="art-11" data-short="Art. 11" data-label="Prestación complementaria IT">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 11</span>
+            <h2 class="art-title">Prestación complementaria en situación de incapacidad temporal y accidente de trabajo o enfermedad profesional</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-11">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <h3>11.1 Prestación complementaria en caso de accidente de trabajo y enfermedad profesional</h3>
+          <p>En los casos de incapacidad temporal derivada de accidentes de trabajo o enfermedad profesional, la empresa garantizará a la persona el 100 por ciento del salario real el primer día de la baja. Del día 2 de baja al día 15 la empresa garantizará el 95 por ciento de la base reguladora, del día 16 al día 120 la empresa garantizará el 100 por ciento de la base reguladora, y del día 121 en adelante la empresa garantizará el 95 por ciento de la base reguladora.</p>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Periodo de accidente de trabajo</th>
+                  <th>Día 1</th>
+                  <th>Días 2–15</th>
+                  <th>Días 16–120</th>
+                  <th>Día 121 en adelante</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Prestación</strong></td>
+                  <td>100 % salario real</td>
+                  <td>95 % base reguladora</td>
+                  <td>100 % base reguladora</td>
+                  <td>95 % base reguladora</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Caso de que el diagnóstico médico emitido como consecuencia del accidente de trabajo o enfermedad profesional ocurrido fuera de grave o muy grave o el trabajador, por este motivo, requiriese hospitalización, la prestación complementaria será desde el comienzo de la baja el 100 por ciento del salario real.</p>
+          <p>En ningún caso una persona en situación de accidente de trabajo o enfermedad profesional podrá tener una prestación complementaria superior al 100 por ciento del salario real pactado en el presente convenio.</p>
+
+          <h3>11.2 Prestación complementaria en caso de enfermedad común y accidente no laboral</h3>
+          <p>Durante los 3 primeros días de cada año (bloque 1) en situación o situaciones de incapacidad temporal o accidente no laboral la persona percibirá un complemento del 70 por ciento de su base reguladora. Una vez finalizada la incapacidad temporal que ha consumido la totalidad del bloque 1, los 3 siguientes días de cada año (bloque 2) en situación o situaciones de incapacidad temporal o accidente no laboral la persona percibirá un complemento del 60 por ciento de su base reguladora. Una vez finalizada la incapacidad temporal que ha consumido la totalidad del bloque 2, en los siguientes procesos de incapacidad temporal el complemento será igual al del bloque 2.</p>
+          <p>Para todas las situaciones de incapacidad temporal o accidente no laboral, del día 4 al día 15 la empresa garantizará a la persona el 70 por ciento de la base reguladora, y del día 16 en adelante el 80 por ciento de la base reguladora.</p>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Bloque</th>
+                  <th>Día 1</th>
+                  <th>Día 2</th>
+                  <th>Día 3</th>
+                  <th>Días 4–15</th>
+                  <th>Día 16 en adelante</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Bloque 1 (*)</strong></td>
+                  <td>70 %</td>
+                  <td>70 %</td>
+                  <td>70 %</td>
+                  <td>70 %</td>
+                  <td>80 %</td>
+                </tr>
+                <tr>
+                  <td><strong>Bloque 2</strong></td>
+                  <td>60 %</td>
+                  <td>60 %</td>
+                  <td>60 %</td>
+                  <td>70 %</td>
+                  <td>80 %</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><em>(*) Bloque 1: podrá ser agotado en una, dos o tres situaciones de incapacidad temporal.</em></p>
+          <p>En el supuesto excepcional que una persona, estando trabajando, tuviera que ausentarse dando como resultado una situación de incapacidad temporal o accidente no laboral, percibirá de forma proporcional la fracción de jornada trabajada dentro del complemento por incapacidad temporal.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 12 -->
+      <article class="art-card" id="art-12" data-short="Art. 12" data-label="Gestión del disfrute">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 12</span>
+            <h2 class="art-title">Gestión del disfrute</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-12">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>En las diferentes bolsas se irán acumulando todas las horas/jornadas que la persona vaya generando. Existirán 5 tipos de bolsas:</p>
+          <ul>
+            <li><strong>Bolsa de disfrute:</strong> en esta bolsa se irán acumulando todas las horas que la persona vaya generando debido a la flexibilidad. Se sumarán a esta bolsa las horas generadas por la asistencia a los cursos de salud laboral y reconocimientos médicos.</li>
+            <li><strong>Bolsa de asuntos propios:</strong> 10 horas/año.</li>
+            <li><strong>Bolsa de vacaciones:</strong> serán las jornadas no disfrutadas por la realización de tareas en periodos vacacionales según calendario laboral. Su disfrute será en jornadas completas independientemente de la jornada que realizara en el momento de la generación o de lo que tenga en el momento de disfrute.</li>
+            <li><strong>Bolsa 9ª hora:</strong> las horas generadas por trabajar la 9ª hora cuando se trabaje a dos turnos.</li>
+            <li><strong>Bolsa horas normales:</strong> serán las horas generadas voluntariamente al margen de la jornada convencional. Su disfrute no ocupará hueco en la bolsa colectiva de disfrute.</li>
+          </ul>
+          <p>Excepto asuntos propios, para solicitar el disfrute de todo o parte de las bolsas de disfrute la persona realizará la solicitud en la aplicación informática con un mínimo de 7 días laborales de antelación. Todo lo que exceda de estos tiempos podrá ser rechazado. La empresa en un plazo máximo de 4 días laborales —excepto la primera semana de solicitud de disfrutes del año siguiente cuyo plazo será de 7 días laborales— deberá contestar a dicha solicitud en sentido afirmativo o negativo. En el supuesto que fuera denegado por la empresa, siempre y cuando se hayan cumplido todos los requisitos de fechas y cupo, deberá dirigir a la persona respuesta motivada y ofrecerle alternativas a su petición. La parte social tendrá derecho, en todo momento, a conocer las solicitudes realizadas y su estatus.</p>
+          <p>Se acepta el canjeo económico y voluntario de las horas de las bolsas, circunscribiéndolo a diciembre de cada año. El abono se realizará en la nómina de enero del año siguiente, en compensación de 1x1, y a precio del año anterior.</p>
+          <p>En caso de coincidir el día de disfrute entre varias personas, tendrá prioridad la solicitud de petición más antigua.</p>
+          <p>La empresa tendrá la potestad de ampliar el número de personas que disfruten cualquiera de las modalidades de disfrute.</p>
+          <p>Si la persona solicita el disfrute de jornadas previamente a la confirmación de un sábado de bolsa, y este coincide con el viernes previo, lunes posterior o con ambos solicitados como disfrute, será decisión de la persona trabajar ese sábado con cargo a bolsa positiva. La persona deberá comunicar su decisión con una semana de antelación.</p>
+          <p>Una persona con reducción y/o jornada adaptada, que solicite horas de disfrute, deberá solicitar tanto el número como la franja horaria exacta que corresponda a su ausencia.</p>
+          <p>La parte social tendrá derecho, en todo momento, a conocer las solicitudes realizadas y su estatus.</p>
+
+          <h3>12.1 Horas de asuntos propios</h3>
+          <p>La persona dispondrá de <strong>10 horas al año</strong> retribuidas como tiempo de trabajo para asuntos propios. La persona deberá preavisar a la empresa con <strong>24 horas de antelación</strong>. A criterio y gestión de la persona se podrán disfrutar en:</p>
+          <ul>
+            <li>Dos jornadas de 8 y 2 horas.</li>
+            <li>Dos jornadas de 6 y 4 horas.</li>
+            <li>Tres jornadas de 4, 4 y 2 horas.</li>
+          </ul>
+          <p>El número de personas que podrá disfrutar horas de asuntos propios será de 2 personas por turno. En el supuesto que fuera denegado por la empresa siempre y cuando se hayan cumplido todos los requisitos de fechas y cupo, deberá dirigir a la persona una respuesta motivada y ofrecerle alternativas a su petición. La parte social tendrá derecho, en todo momento, a conocer dicha información. Las horas de asuntos propios no disfrutadas en el año se abonarán en la nómina de enero del siguiente año.</p>
+          <p>Los trabajadores con contratos por circunstancias de la producción o por sustitución de la persona trabajadora dispondrán desde el primer contrato de esas 10 horas. En el plazo de tres meses se considerarán efectivamente generadas; si se consumen previamente y se extingue la relación laboral se descontará la parte proporcional correspondiente por el exceso de horas disfrutadas.</p>
+
+          <h3>12.2 Bolsa individual de disfrute - 9ª hora - vacaciones</h3>
+          <p>El número de personas que podrá disfrutar en esta modalidad será de <strong>5 personas por turno</strong>. La persona trabajadora se compromete a anular el permiso concedido en un plazo máximo de 48 horas. Si hubiese vacantes en alguna de estas dos modalidades de disfrute (12.1 y 12.2) se ampliará el número de personas que disfrute una de ellas, sin que supere la suma de ambas modalidades (<strong>7 personas por turno</strong>). El disfrute de vacaciones tras una incapacidad temporal no contará en ningún caso como disfrute.</p>
+
+          <h3>12.3 Cursos de salud laboral y reconocimientos médicos</h3>
+          <p>Las horas derivadas de curso de salud laboral y reconocimientos médicos realizadas fuera del horario de trabajo podrán ser disfrutadas por las personas de forma individualizada y bajo criterios de racionalidad y organización. La compensación para los cursos de salud laboral será a razón de 1 hora de disfrute por 1 hora de curso, no compensándose más horas si los cursos se realizan en el municipio de Vitoria-Gasteiz. La compensación para los reconocimientos médicos fuera de horario laboral se negociará cada año. La solicitud de disfrute de esta hora se hará por la persona mediante la aplicación informática con una antelación mínima de 7 días a la fecha de disfrute. En el supuesto que fuera denegado por la empresa siempre y cuando se hayan cumplido todos los requisitos de fechas y cupo, deberá dirigir al trabajador respuesta motivada y ofrecerle alternativas a su petición.</p>
+
+          <h3>12.4 Cursos de formación</h3>
+          <p>Los cursos de formación fuera de horas de trabajo tendrán carácter voluntario. La compensación para estos cursos será a razón de una hora de disfrute por una hora de curso, pudiéndose disfrutar por horas. La solicitud de disfrute de esta hora se hará por la persona mediante la aplicación informática con una antelación mínima de 7 días a la fecha de disfrute. En el supuesto que fuera denegado por la empresa, deberá dirigir al trabajador respuesta motivada y ofrecerle alternativas a su petición. Las horas de disfrute generadas en 12.3 y 12.4 se acumularán en la bolsa de disfrute. En el supuesto que el volumen de disfrute generado por esos cursos se incremente notablemente, ambas partes se comprometen a reunirse.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 13 -->
+      <article class="art-card" id="art-13" data-short="Art. 13" data-label="Contratación y temporalidad">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 13</span>
+            <h2 class="art-title">Contratación de duración determinada</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-13">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>La duración máxima de estos contratos será la máxima prevista por la legislación vigente de conformidad con el convenio de transporte de mercancías de Álava.</p>
+          <p>A una persona con contrato por circunstancias de la producción o por sustitución como máximo se le podrán descontar en un finiquito 16 jornadas de bolsa, aunque su saldo de bolsa sea superior a -16.</p>
+          <p>La empresa se compromete a no finiquitar a los trabajadores con contrato por circunstancias de la producción antes de un periodo vacacional para, una vez finalizado el mismo, volverlos a contratar.</p>
+
+          <h3>13.1 Categoría profesional</h3>
+          <p>Se establece como única categoría profesional la de oficial de 2ª, con carácter general.</p>
+
+          <h3>13.2 Control de la temporalidad</h3>
+          <p>La empresa se compromete a garantizar un porcentaje de contratos indefinidos con respecto al total de la plantilla existente en el centro de trabajo de DHL Mercedes incluyéndose el personal con contrato a disposición (ETT), siendo excluidos el personal de excedencia voluntaria, excepto por estudios.</p>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th>2021 y siguientes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Porcentaje con contrato indefinido</td>
+                  <td><strong>86 %</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Mecanismo de control del porcentaje de indefinidos</h4>
+          <p>Diariamente la empresa hará un recuento:</p>
+          <ul>
+            <li>Contratos indefinidos incluido el personal en excedencia por guarda legal y excedencia voluntaria por estudios.</li>
+            <li>Contratos por circunstancias de la producción: tanto contratación directa como contratación a través de empresa de trabajo temporal (excluido el personal con contrato de interinidad o sustitución de la persona trabajadora).</li>
+          </ul>
+          <p>Quedarán excluidos de la fórmula todos los contratos de circunstancias de la producción (o en su defecto como en cada momento los denomine la legislación laboral vigente) que se realicen para cubrir ausencias.</p>
+          <p>Mensualmente la empresa dará al comité los datos diarios para su control y análisis, dando como resultado una media mensual de contratos indefinidos y contratos por circunstancias de la producción al que se le excluirán los destinados a cubrir ausencias, así como los contratos realizados al amparo de la disposición transitoria segunda. Asimismo, la empresa informará mensualmente por escrito al comité de todos los servicios excepcionales que desarrolle, el número de personas necesarias y la duración prevista para dichos servicios, así como un listado donde se reflejen las ausencias sustituidas, sin que en ningún caso exima a la empresa del deber de informar al comité en lo previsto en el Estatuto de los Trabajadores, el convenio de transporte de mercancías de Álava y cualquier otra norma de rango superior en relación a esta materia.</p>
+          <p>Antes de cumplirse el semestre (diciembre y junio), ambas partes acordarán la fecha para realizar la revisión dentro de la primera quincena de enero o de julio. En dichas fechas se reunirá el comité y la empresa para hallar la media de los 6 meses anteriores y calcular el porcentaje de contratos indefinidos del último semestre.</p>
+          <div class="formula-box">
+            CI = media de los últimos 6 meses con contrato indefinido.<br>
+            PT = media de los últimos 6 meses del total de la plantilla (indefinido + eventual + ETT + excedencia guarda legal/estudios - interinos).<br>
+            <strong>Porcentaje de indefinidos = (CI / PT) × 100</strong>
+          </div>
+          <p>Si el porcentaje de indefinidos resultante fuese superior al porcentaje pactado para ese año (86 %), la empresa no estará obligada a realizar ningún contrato indefinido. Si fuese inferior o igual: <code>[PT × Porcentaje pactado] / 100 = número de contratos indefinidos</code>. A este resultado se le restará el número de contratos indefinidos existentes en la fecha de la revisión (enero y julio) y nos dará el número de contratos indefinidos a realizar por parte de la empresa. Redondeo: si el decimal es igual o mayor que 0,5 pasa a 1 (un contrato indefinido más); si es menor que 0,5 pasa a 0.</p>
+          <p>Se establece como condición indispensable para pasar a contrato indefinido estar prestando o haber prestado al menos 3 meses de servicio en el centro de trabajo, con cualquiera de los modelos contractuales existentes incluidos los realizados a través de la puesta a disposición.</p>
+          <p>La empresa tendrá 15 días de plazo máximo para realizar los nuevos contratos indefinidos. En el caso de la revisión del mes de julio, los nuevos contratos se formalizarán siempre antes del 31 de julio.</p>
+          <p>La empresa y el comité acuerdan que en el supuesto que haya entrado personal para realizar un servicio excepcional, ambas partes analizarán dicha situación en la reunión semestral.</p>
+
+          <h3>13.3 Empresas de trabajo temporal (ETT)</h3>
+          <p>La empresa y el comité establecen como periodo mínimo de contratación una jornada completa. Al personal con contrato de puesta a disposición (contrato por ETT) se les aplicará en su totalidad las condiciones sociolaborales presentes en este convenio de empresa. El tiempo de contratación será el máximo que permita la legislación en cada momento. Si una persona trabajadora de ETT pasa a formar parte de la plantilla de DHL deberá incorporarse con sus bolsas a 0.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 14 -->
+      <article class="art-card" id="art-14" data-short="Art. 14" data-label="Asambleas">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 14</span>
+            <h2 class="art-title">Asambleas</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-14">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <h3>14.1 Asambleas generales</h3>
+          <p>Las personas afectadas por el presente convenio dispondrán de <strong>6 horas cada año</strong> remuneradas como tiempo de trabajo para la celebración de asambleas generales.</p>
+
+          <h3>14.2 Asambleas de afiliados y afiliadas</h3>
+          <p>Las personas afectadas por el presente convenio dispondrán de <strong>4 horas cada año</strong> remuneradas como tiempo de trabajo para la celebración de asambleas de afiliados.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 15 -->
+      <article class="art-card" id="art-15" data-short="Art. 15" data-label="Delegados secciones sindicales">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 15</span>
+            <h2 class="art-title">Delegados y delegadas de secciones sindicales</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-15">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>El delegado o delegada de cada sección sindical en el seno de la empresa correspondiente a sindicatos que dispongan como mínimo de un número de afiliados o afiliadas equivalente al 10 % de la plantilla en empresas de 25 a 100 trabajadores/as, el 8 % en empresas de 101 a 250, el 6 % en empresas de 251 a 500 y el 5 % en empresas de 501 en adelante, podrá disponer de un plazo máximo retribuido de quince horas al mes para el ejercicio de sus funciones sindicales.</p>
+          <p>Serán funciones del delegado o delegada sindical, sin perjuicio de lo dispuesto en la Ley Orgánica de Libertad Sindical:</p>
+          <ul>
+            <li>La representación y defensa de los intereses de su sindicato y de las personas de la empresa afiliadas al mismo.</li>
+            <li>Difundir publicaciones y avisos de carácter sindical o laboral en los locales de la empresa a través de un tablón de anuncios, responsabilizándose cada sección sindical del uso correcto de este medio de comunicación.</li>
+            <li>Recaudar las cotizaciones de sus afiliados o afiliadas, no pudiendo ser obstaculizados en sus tareas de afiliación sindical.</li>
+            <li>Serán oídos por la empresa en el tratamiento de aquellos problemas de carácter colectivo que afecten a las personas en general y a los afiliados o afiliadas del sindicato.</li>
+            <li>Serán informados y oídos con carácter previo en materia de reestructuración de plantilla, regulaciones de empleo y, en general, sobre todo proyecto o acción empresarial que pueda afectar sustancialmente a las condiciones de trabajo de las personas, así como en la implantación o revisión de sistema de organización.</li>
+            <li>Asistir a las reuniones de los comités de empresa, tanto en las reuniones que solicite éste en solitario como cuando se reúna con la dirección de la empresa.</li>
+            <li>Ser oídos por la empresa con carácter previo a la adopción de medidas disciplinarias que afecten a los afiliados o afiliadas a su sindicato cuando las mismas revistan carácter grave o muy grave.</li>
+          </ul>
+          <p>El ejercicio de tales funciones en ningún momento podrá interferir la marcha general de la producción ni el trabajo de ninguno de los productores. El delegado o delegada sindical tendrá, además, las siguientes garantías:</p>
+          <ul>
+            <li>Tendrá preferencia para permanecer en la empresa en los casos de reestructuración de plantilla por expediente de regulación de empleo.</li>
+            <li>No podrá ser despedido ni sancionado como consecuencia del ejercicio de su actividad sindical.</li>
+          </ul>
+          <p>Se considerarán nulos cuantos actos o pactos tengan por objeto la discriminación sindical y en concreto:</p>
+          <ul>
+            <li>Condicionar el empleo de una persona a la afiliación o no afiliación a una central sindical.</li>
+            <li>La constitución o el apoyo por parte del empresario o empresaria a una central sindical mediante ayuda financiera de otro tipo.</li>
+            <li>Despedir a una persona, sancionar, discriminar o causarle cualquier tipo de perjuicio por razón de su afiliación a una central sindical o sección sindical de empresa o por su actividad sindical, siempre que esta se ajuste a la legislación vigente.</li>
+            <li>Las empresas facilitarán reuniones a los afiliados o afiliadas a una sección sindical en los locales de la empresa, fuera de las horas de trabajo.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 16 -->
+      <article class="art-card" id="art-16" data-short="Art. 16" data-label="Notificación de ERE">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 16</span>
+            <h2 class="art-title">Notificación de expedientes de regulación de empleo</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-16">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>La empresa estará obligada a notificar al comité de empresa y, en su caso, delegados o delegadas de secciones sindicales, la formulación unilateral de los expedientes de regulación de empleo en los plazos y condiciones previstas en la Ley del Estatuto de los Trabajadores y Decreto 1483/2012 de 29 octubre.</p>
+          <p>Con carácter excepcional los representantes legales de las personas que intervengan en la discusión y tramitación de un expediente de regulación de empleo y que hayan agotado el crédito de horas a que se refiere el artículo 68 e) del Estatuto de los Trabajadores, podrán disponer con derecho a retribución de hasta cinco horas más sobre las que mensualmente tuvieran reconocidas siempre y cuando acrediten ante el empresario que las mismas se invierten en el desempeño de sus funciones de representación.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 17 -->
+      <article class="art-card" id="art-17" data-short="Art. 17" data-label="Preaviso de la persona">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 17</span>
+            <h2 class="art-title">Preaviso de la persona</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-17">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>Las personas que deseen cesar voluntariamente en el servicio de la empresa lo pondrán en conocimiento de la misma cumpliendo los siguientes plazos de preaviso:</p>
+          <ul>
+            <li><strong>a) Oficial 2ª:</strong> quince días.</li>
+          </ul>
+          <p>El incumplimiento de la obligación de preavisar con la referida antelación dará derecho a la empresa a descontar de la liquidación de la persona una cuantía equivalente al importe de un salario diario por día de retraso en el aviso.</p>
+          <p>La empresa estará obligada a poner a disposición de las personas los impresos correspondientes por duplicado de los que, una vez firmados por las partes, un ejemplar quedará en poder de la empresa y otro en poder del productor.</p>
+          <p>Si la empresa no tiene a disposición de las personas citadas dichos impresos no podrán ejercitar el derecho al descuento en la liquidación por falta de preaviso.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 18 -->
+      <article class="art-card" id="art-18" data-short="Art. 18" data-label="Finiquito">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 18</span>
+            <h2 class="art-title">Finiquito</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-18">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>En los casos de baja en la empresa la persona podrá exigir copia del finiquito con <strong>48 horas de antelación</strong> al cese. Una vez firmado por la trabajadora, el recibo de finiquito surtirá efectos liberatorios que le son propios a los <strong>5 días laborables</strong>.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 19 -->
+      <article class="art-card" id="art-19" data-short="Art. 19" data-label="Faltas y sanciones">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 19</span>
+            <h2 class="art-title">Faltas y sanciones</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-19">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <h3>Principios ordenadores</h3>
+          <p>El presente acuerdo sobre código de conducta laboral tiene por objeto el mantenimiento de un ambiente laboral respetuoso con la normal convivencia, ordenación técnica y organización de la empresa, así como la garantía y defensa de los derechos y legítimos intereses de trabajadores o trabajadoras y empresarios o empresarias.</p>
+          <p>La dirección de la empresa podrá sancionar las acciones u omisiones culpables de los trabajadores o trabajadoras que supongan un incumplimiento contractual de sus deberes laborales, de acuerdo con la graduación de las faltas que se establece en los artículos siguientes.</p>
+          <p>Corresponde a la empresa en uso de la facultad de dirección imponer sanciones en los términos estipulados en el presente acuerdo.</p>
+          <p>La sanción de las faltas requerirá comunicación por escrito a la persona, haciendo constar la fecha y los hechos que la motivaron.</p>
+          <p>La empresa dará cuenta a los representantes legales de las personas de toda sanción por falta grave y muy grave que se imponga. Esta notificación se efectuará con una antelación mínima de veinticuatro horas de la adopción de la medida disciplinaria cuando la misma se aplique a un delegado de personal o miembro del comité de empresa. Asimismo, se notificará la medida disciplinaria por faltas graves con la citada antelación de veinticuatro horas al sindicato local o provincial al que pertenezca cuando las sanciones se apliquen al delegado de la sección sindical debidamente constituida con los requisitos anteriormente expresados.</p>
+          <p>Impuesta la sanción, el cumplimiento temporal de la misma se podrá dilatar hasta 60 días después de la fecha de su imposición.</p>
+
+          <h3>19.1 Graduación de las faltas</h3>
+          <p>Toda falta cometida por las personas se clasificará en atención a su trascendencia o intención en: leve, grave o muy grave.</p>
+
+          <h3>19.2 Faltas leves</h3>
+          <ul>
+            <li><strong>a)</strong> La impuntualidad no justificada en la entrada o en la salida del trabajo de hasta tres ocasiones en un período de un mes.</li>
+            <li><strong>b)</strong> La inasistencia injustificada de un día al trabajo en el período de un mes.</li>
+            <li><strong>c)</strong> No notificar con carácter previo, o en su caso, dentro de las 24 horas siguientes, la inasistencia al trabajo salvo que se pruebe la imposibilidad de haberlo podido hacer.</li>
+            <li><strong>d)</strong> El abandono del servicio o del puesto de trabajo sin causa justificada por períodos breves de tiempo, si como consecuencia de ello se ocasionase perjuicio de alguna consideración en las personas o en las cosas.</li>
+            <li><strong>e)</strong> Los deterioros leves en la conservación o en el mantenimiento de los equipos y material de trabajo de los que se fuera responsable.</li>
+            <li><strong>f)</strong> La desatención o falta de corrección en el trato con los clientes o proveedores de la empresa.</li>
+            <li><strong>g)</strong> No comunicar a la empresa los cambios de residencia o domicilio, siempre que éstos puedan ocasionar algún tipo de conflicto o perjuicio a sus compañeros o a la empresa.</li>
+            <li><strong>h)</strong> No comunicar con la puntualidad debida los cambios experimentados en la familia del trabajador/a que tengan incidencia en la Seguridad Social o en la Administración tributaria.</li>
+            <li><strong>i)</strong> Todas aquellas faltas que supongan incumplimiento de prescripciones, órdenes o mandatos de un superior en el ejercicio regular de sus funciones, que no comporten perjuicios o riesgos para las personas o las cosas.</li>
+            <li><strong>j)</strong> La inasistencia a los cursos de formación teórica o práctica, dentro de la jornada ordinaria de trabajo, sin la debida justificación.</li>
+            <li><strong>k)</strong> Discutir con los compañeros/as, con los clientes o proveedores dentro de la jornada de trabajo.</li>
+          </ul>
+
+          <h3>19.3 Faltas graves</h3>
+          <ul>
+            <li><strong>a)</strong> La impuntualidad no justificada en la entrada o en la salida del trabajo en más de tres ocasiones en el período de un mes.</li>
+            <li><strong>b)</strong> La inasistencia no justificada al trabajo de dos a cuatro días, durante el período de un mes. Bastará una sola falta al trabajo cuando ésta afectara al relevo de un compañero/a o si como consecuencia de la inasistencia se ocasionase perjuicio de alguna consideración a la empresa.</li>
+            <li><strong>c)</strong> El falseamiento u omisión maliciosa de los datos que tuvieran incidencia tributaria o en la Seguridad Social.</li>
+            <li><strong>d)</strong> Entregarse a juegos o distracciones de cualquier índole durante la jornada de trabajo de manera reiterada y causando, con ello, un perjuicio al desarrollo laboral.</li>
+            <li><strong>e)</strong> La desobediencia a las órdenes o mandatos de las personas de quienes se depende orgánicamente en el ejercicio regular de sus funciones, siempre que ello ocasione o tenga una trascendencia grave para las personas o las cosas.</li>
+            <li><strong>f)</strong> La falta de aseo y limpieza personal que produzca quejas justificadas de los compañeros de trabajo y siempre que previamente hubiera mediado la oportuna advertencia por parte de la empresa.</li>
+            <li><strong>g)</strong> Suplantar a otro trabajador/a, alterando los registros y controles de entrada o salida al trabajo.</li>
+            <li><strong>h)</strong> La negligencia o desidia en el trabajo que afecte a la buena marcha del mismo, siempre que de ello no se derive perjuicio grave para las personas o las cosas.</li>
+            <li><strong>i)</strong> La realización sin previo consentimiento de la empresa de trabajos particulares durante la jornada de trabajo, así como el empleo para usos propios o ajenos de los útiles, herramientas, maquinaria o vehículos de la empresa, incluso fuera de la jornada de trabajo.</li>
+            <li><strong>j)</strong> La reincidencia en la comisión de falta leve (excluida la falta de puntualidad) aunque sea de distinta naturaleza, dentro de un trimestre y habiendo mediado sanción.</li>
+            <li><strong>k)</strong> Cualquier atentado contra la libertad sexual de los trabajadores/as que se manifieste en ofensas verbales o físicas, falta de respeto a la intimidad o la dignidad de las personas.</li>
+          </ul>
+
+          <h3>19.4 Faltas muy graves</h3>
+          <ul>
+            <li><strong>a)</strong> La impuntualidad no justificada en la entrada o en la salida del trabajo en más de diez ocasiones durante el período de un mes, o bien más de veinte en un año.</li>
+            <li><strong>b)</strong> La inasistencia al trabajo durante tres días consecutivos o cinco alternos en un período de un mes.</li>
+            <li><strong>c)</strong> El fraude, deslealtad o abuso de confianza en las gestiones encomendadas y el hurto o robo, tanto a sus compañeros/as de trabajo como a la empresa o a cualquier otra persona dentro de las dependencias de la empresa, o durante el trabajo en cualquier otro lugar.</li>
+            <li><strong>d)</strong> La simulación de enfermedad o accidente. Se entenderá que existe infracción laboral cuando encontrándose en baja el trabajador/a por cualquiera de las causas señaladas, realice trabajos de cualquier índole por cuenta propia o ajena. También tendrá la consideración de falta muy grave toda manipulación efectuada para prolongar la baja por accidente o enfermedad.</li>
+            <li><strong>e)</strong> El abandono del servicio o puesto de trabajo sin causa justificada aún por breve tiempo, si a consecuencia del mismo se ocasionase un perjuicio considerable a la empresa o a los compañeros de trabajo, pusiese en peligro la seguridad o fuese causa de accidente.</li>
+            <li><strong>f)</strong> La embriaguez o el estado derivado del consumo de drogas, si supone alteración en las facultades físicas o psicológicas en el desempeño de las funciones.</li>
+            <li><strong>g)</strong> El quebrantamiento o violación de secretos de obligada confidencialidad de la empresa.</li>
+            <li><strong>h)</strong> La realización de actividades que implique competencia desleal a la empresa.</li>
+            <li><strong>i)</strong> La disminución voluntaria y continuada en el rendimiento del trabajo normal o pactado.</li>
+            <li><strong>j)</strong> Los malos tratos de palabra u obra, la falta de respeto y consideración a sus superiores o a los familiares de éstos, así como a sus compañeros/as de trabajo, proveedores y clientes de la empresa.</li>
+            <li><strong>k)</strong> La reincidencia en falta grave, aunque sea de distinta naturaleza, siempre que las faltas se cometan en el período de dos meses y hayan sido objeto de sanción.</li>
+            <li><strong>l)</strong> La desobediencia a las órdenes o mandatos de sus superiores en cualquier materia de trabajo, si implicase perjuicio notorio para la empresa o sus compañeros/as de trabajo, salvo que sean debidos al abuso de autoridad. Tendrán la consideración de abuso de autoridad los actos realizados por directivos, jefes o mandos intermedios, con infracción manifiesta y deliberada a los preceptos legales, y con perjuicio para el trabajador/a.</li>
+            <li><strong>m)</strong> Los atentados contra la libertad sexual que se produzcan aprovechándose de una posición de superioridad laboral, o se ejerzan sobre personas especialmente vulnerables por su situación personal o laboral.</li>
+          </ul>
+
+          <h3>19.5 Sanciones</h3>
+          <ul>
+            <li><strong>a) Por faltas leves:</strong> Amonestación por escrito.</li>
+            <li><strong>b) Por faltas graves:</strong> Amonestación por escrito. Suspensión de empleo y sueldo de dos a veinte días.</li>
+            <li><strong>c) Por faltas muy graves:</strong> Amonestación por escrito. Suspensión de empleo y sueldo de veintiún a sesenta días. Despido.</li>
+          </ul>
+
+          <h3>19.6 Prescripción</h3>
+          <p>Dependiendo de su graduación, las faltas prescriben a los siguientes días: <strong>Faltas leves:</strong> diez días. <strong>Faltas graves:</strong> veinte días. <strong>Faltas muy graves:</strong> sesenta días.</p>
+          <p>La prescripción de las faltas señaladas empezará a contar a partir de la fecha en que la empresa tuvo conocimiento de su comisión y, en todo caso, a los seis meses de haberse cometido.</p>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 20 -->
+      <article class="art-card" id="art-20" data-short="Art. 20" data-label="Grados de parentesco">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 20</span>
+            <h2 class="art-title">Relación de grados de parentesco</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-20">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <h3>Consanguinidad</h3>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Primer grado</th>
+                  <th>Segundo grado</th>
+                  <th>Tercer grado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Padres</td>
+                  <td>Abuelos</td>
+                  <td>Bisabuelos</td>
+                </tr>
+                <tr>
+                  <td>Hijos</td>
+                  <td>Nietos</td>
+                  <td>Biznietos</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>Hermanos</td>
+                  <td>Tíos</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td></td>
+                  <td>Sobrinos</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Afinidad</h3>
+          <div class="table-wrap">
+            <table class="conv-table">
+              <thead>
+                <tr>
+                  <th>Primer grado</th>
+                  <th>Segundo grado</th>
+                  <th>Tercer grado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cónyuge</td>
+                  <td>Abuelos del cónyuge</td>
+                  <td>Bisabuelos del cónyuge</td>
+                </tr>
+                <tr>
+                  <td>Yernos y nueras</td>
+                  <td>Cónyuges de los nietos</td>
+                  <td>Cónyuges de los bisnietos</td>
+                </tr>
+                <tr>
+                  <td>Padrastros</td>
+                  <td>Cuñados</td>
+                  <td>Tíos del cónyuge</td>
+                </tr>
+                <tr>
+                  <td>Hijastros</td>
+                  <td>Hermanastros</td>
+                  <td>Sobrinos del cónyuge</td>
+                </tr>
+                <tr>
+                  <td>Suegros</td>
+                  <td>Abuelastros</td>
+                  <td>Cónyuges de los tíos</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>Nietastros</td>
+                  <td>Cónyuges de los sobrinos</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 21 -->
+      <article class="art-card" id="art-21" data-short="Art. 21" data-label="Subrogación nuevas actividades">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Artículo 21</span>
+            <h2 class="art-title">Subrogación nuevas actividades</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-21">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <h3>21.1 Categoría mozo especialista 1</h3>
+          <p>Si la empresa adquiriera servicios o actividades ya existentes en la planta de Mercedes Benz España Vitoria-Gasteiz y/o nuevas actividades relacionadas directamente con dichos servicios ya existentes y realizadas por otra contrata, por los que la empresa se viera obligada a subrogar a todo el personal existente en dicha actividad o servicio, se les aplicará el convenio de empresa de DHL excepto en la cuestión salarial, sean mayores o menores dichos salarios, al no ser trabajos similares ni corresponderse con trabajos de igual valor.</p>
+          <p>Dicho personal solamente podrá realizar dichos servicios o actividades y tendrán la categoría de mozo especialista 1 respetándoseles las condiciones económicas pactadas y futuros incrementos pactados con su anterior empresa.</p>
+          <p>Si fuesen necesarias nuevas contrataciones para el desarrollo de los servicios o actividades a las que nos referimos en este articulado, se les aplicarán las condiciones sociolaborales expuestas en el párrafo anterior.</p>
+          <p>En caso de que el personal con categoría mozo especialista 1 realizara de manera puntual o continua actividades o servicios ya asignados con anterioridad a DHL o que se realicen de forma habitual por personal con categoría oficial de segunda, se abonará dicho tiempo en dicha actividad o servicio con el salario correspondiente a oficial de segunda por ser, en este caso, trabajos de igual valor.</p>
+
+          <h3>21.2 Categoría mozo especialista 2</h3>
+          <p>Si la empresa adquiriera servicios o actividades ya existentes en la planta de Mercedes Benz España Vitoria-Gasteiz y realizadas por el personal de Mercedes Benz España, u otros nuevos en planta que no realice ninguna contrata, es decir que Mercedes Benz España decide externalizar, y siempre y cuando suponga la creación de nuevos puestos de trabajo, que presten servicios distintos a las áreas y procesos de trabajo de los oficiales de 2ª, el personal contratado para dicho servicio o actividad adquirirá la categoría de mozo especialista 2, aplicándoseles el convenio de empresa de DHL excepto en la cuestión salarial. Dicha categoría tendrá el salario anual bruto que figure en las tablas anuales correspondientes en el convenio del transporte de mercancías de Álava para el mozo especialista y sus funciones.</p>
+          <p>Dicho personal solamente podrá realizar dichos servicios o actividades.</p>
+          <p>En caso de que el personal con categoría mozo especialista 2 realizara de manera puntual o continua actividades o servicios asignados a la categoría oficial de segunda o mozo especialista 1, se abonará dicho tiempo en dicha actividad o servicio con el salario correspondiente a la categoría de oficial de segunda o mozo especialista 1 por ser, en este caso, trabajos de igual valor.</p>
+        </div>
+      </article>
+
+      <!-- DISPOSICIÓN TRANSITORIA -->
+      <article class="art-card" id="art-dt" data-short="D.T." data-label="Disposición transitoria">
+        <div class="art-header">
+          <div class="art-title-wrap">
+            <span class="art-pill">Disposición Transitoria</span>
+            <h2 class="art-title">Suspensión artículo 13.2 · Obras fábrica Mercedes Benz</h2>
+          </div>
+          <button type="button" class="btn-copy-wa" data-copy="art-dt">📋 Copiar WA</button>
+        </div>
+        <div class="art-content">
+          <p>El comité y la empresa establecen de manera excepcional la exclusión temporal de la fórmula recogida en el artículo 13.2 para aquellas contrataciones realizadas al margen de la operativa actual destinadas a satisfacer la demanda generada por las obras. Si durante el periodo de obras Mercedes Benz España comunicara un aumento o desaparición de puestos internos no condicionados por las obras, esta cifra se sumaría o restaría a los de enero 2023 a razón de una plaza por puesto y turno afectados. Incluyendo en la suma/resta tantos como puestos por turno aumenten/disminuyan. En el marco de la revisión semestral de control del porcentaje de indefinidos se garantizará el porcentaje mínimo del 86 por ciento de contratos indefinidos de las plazas resultantes en el momento de la revisión.</p>
+          <p>Los nuevos contratos surgidos para hacer frente a las nuevas necesidades creadas por las obras tendrán una duración mínima de 6 meses. Esta disposición tendrá validez hasta julio de 2025, pudiéndose ampliar hasta diciembre de 2025 periodo en el que se estima que finalicen dichas obras.</p>
+          <p>Desde el fin de las obras hasta finalizar el convenio se aplicará el artículo 13.2 en su integridad.</p>
+        </div>
+      </article>
+
+      <!-- Estado vacío de búsqueda -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <strong>Sin coincidencias</strong>
+        No se ha encontrado ningún artículo con ese término. Prueba con otra palabra o pulsa «Limpiar».
+      </div>
+
+    </main>
+  </div>
+
+  <!-- BOTONES FLOTANTES -->
+  <div class="fab-group">
+    <button type="button" class="fab-btn" id="btnFabToc" aria-label="Abrir índice">📑 Índice</button>
+    <button type="button" class="fab-btn fab-btn-light" id="btnFabTop" aria-label="Subir arriba">↑ Subir</button>
+  </div>
+
+  <!-- MODAL DE ÍNDICE EN MÓVIL -->
+  <div class="toc-modal-backdrop" id="tocModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="tocModalTitle">
+    <div class="toc-modal">
+      <div class="toc-modal-hdr">
+        <h2 id="tocModalTitle">📑 Índice del Convenio</h2>
+        <button type="button" class="btn-close-modal" id="btnCloseModal" aria-label="Cerrar índice">✕</button>
+      </div>
+      <nav class="toc-modal-body" id="modalTocList"></nav>
+    </div>
+  </div>
+
+  <footer>
+    Sección Sindical ELA · DHL Supply Chain Vitoria · Convenio Colectivo 2021–2026 (BOTHA Núm. 22)
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var articles = Array.prototype.slice.call(document.querySelectorAll('.art-card'));
+      var searchInput = document.getElementById('searchInput');
+      var btnClearSearch = document.getElementById('btnClearSearch');
+      var searchCount = document.getElementById('searchCount');
+      var emptyState = document.getElementById('emptyState');
+      var chipsContainer = document.getElementById('chipsContainer');
+      var desktopTocList = document.getElementById('desktopTocList');
+      var mobileTocList = document.getElementById('mobileTocList');
+      var modalTocList = document.getElementById('modalTocList');
+      var mobileTocDetails = document.getElementById('mobileTocDetails');
+      var tocModalBackdrop = document.getElementById('tocModalBackdrop');
+      var btnFabToc = document.getElementById('btnFabToc');
+      var btnFabTop = document.getElementById('btnFabTop');
+      var btnCloseModal = document.getElementById('btnCloseModal');
+      var btnFontDec = document.getElementById('btnFontDec');
+      var btnFontReset = document.getElementById('btnFontReset');
+      var btnFontInc = document.getElementById('btnFontInc');
+      var toast = document.getElementById('toast');
+
+      var currentFontSize = 15;
+      var toastTimer = null;
+
+      // Guardar HTML original de cada artículo para restaurarlo antes de resaltar
+      var originalContents = {};
+      var normalizedTexts = {};
+
+      function normalizeStr(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      articles.forEach(function (art) {
+        var contentEl = art.querySelector('.art-content');
+        originalContents[art.id] = contentEl.innerHTML;
+        normalizedTexts[art.id] = normalizeStr(art.innerText);
+      });
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      // ========================================================================
+      // 1. CONSTRUCCIÓN DE LOS 3 ÍNDICES (DESKTOP, MÓVIL DESPLEGABLE Y MODAL)
+      // ========================================================================
+      function buildTocHtml() {
+        return articles.map(function (art) {
+          var shortNum = art.getAttribute('data-short') || '';
+          var label = art.getAttribute('data-label') || '';
+          return '<a class="toc-link" href="#' + art.id + '" data-target="' + art.id + '">' +
+            '<span class="toc-num">' + shortNum + '</span>' +
+            '<span>' + label + '</span>' +
+          '</a>';
+        }).join('');
+      }
+
+      var tocHtml = buildTocHtml();
+      desktopTocList.innerHTML = tocHtml;
+      mobileTocList.innerHTML = tocHtml;
+      modalTocList.innerHTML = tocHtml;
+
+      function jumpToArticle(targetId) {
+        var target = document.getElementById(targetId);
+        if (!target) return;
+
+        // Si el artículo estaba oculto por un filtro de búsqueda, limpiar filtro
+        if (target.classList.contains('hidden')) {
+          searchInput.value = '';
+          applySearch('');
+        }
+
+        // Cerrar desplegable y modal móvil
+        if (mobileTocDetails) mobileTocDetails.removeAttribute('open');
+        tocModalBackdrop.classList.remove('open');
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.classList.add('highlight-jump');
+        setTimeout(function () {
+          target.classList.remove('highlight-jump');
+        }, 1400);
+      }
+
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('.toc-link');
+        if (link) {
+          e.preventDefault();
+          jumpToArticle(link.getAttribute('data-target'));
+          return;
+        }
+
+        var copyBtn = e.target.closest('[data-copy]');
+        if (copyBtn) {
+          var artId = copyBtn.getAttribute('data-copy');
+          copyArticleForWA(artId);
+          return;
+        }
+
+        var chip = e.target.closest('.chip-btn');
+        if (chip) {
+          var q = chip.getAttribute('data-q') || '';
+          if (searchInput.value.trim().toLowerCase() === q.toLowerCase()) {
+            searchInput.value = '';
+            applySearch('');
+          } else {
+            searchInput.value = q;
+            applySearch(q);
+          }
+        }
+      });
+
+      // Resaltado activo en sidebar de escritorio al hacer scroll
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.id;
+              var links = desktopTocList.querySelectorAll('.toc-link');
+              links.forEach(function (l) {
+                l.classList.toggle('active', l.getAttribute('data-target') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-140px 0px -65% 0px', threshold: 0 });
+
+        articles.forEach(function (art) { observer.observe(art); });
+      }
+
+      // ========================================================================
+      // 2. BUSCADOR INSTANTÁNEO + RESALTADO SIN ROMPER HTML
+      // ========================================================================
+      function highlightElement(rootEl, rawQuery) {
+        var normQ = normalizeStr(rawQuery);
+        if (!normQ) return;
+
+        var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null, false);
+        var textNodes = [];
+        var node;
+        while ((node = walker.nextNode())) {
+          if (node.parentNode && node.parentNode.nodeName !== 'SCRIPT' && node.parentNode.nodeName !== 'STYLE' && node.nodeValue.trim()) {
+            textNodes.push(node);
+          }
+        }
+
+        textNodes.forEach(function (tNode) {
+          var orig = tNode.nodeValue;
+          var normOrig = normalizeStr(orig);
+          var idx = normOrig.indexOf(normQ);
+          if (idx === -1) return;
+
+          var frag = document.createDocumentFragment();
+          var cursor = 0;
+
+          while (idx !== -1) {
+            if (idx > cursor) {
+              frag.appendChild(document.createTextNode(orig.slice(cursor, idx)));
+            }
+            var mark = document.createElement('mark');
+            mark.className = 'hl';
+            mark.textContent = orig.slice(idx, idx + normQ.length);
+            frag.appendChild(mark);
+
+            cursor = idx + normQ.length;
+            idx = normOrig.indexOf(normQ, cursor);
+          }
+
+          if (cursor < orig.length) {
+            frag.appendChild(document.createTextNode(orig.slice(cursor)));
+          }
+          tNode.parentNode.replaceChild(frag, tNode);
+        });
+      }
+
+      function applySearch(query) {
+        var q = String(query || '').trim();
+        var normQ = normalizeStr(q);
+        var visibleCount = 0;
+
+        // Actualizar estado activo de chips
+        var chips = chipsContainer.querySelectorAll('.chip-btn');
+        chips.forEach(function (c) {
+          c.classList.toggle('active', normQ !== '' && normalizeStr(c.getAttribute('data-q')) === normQ);
+        });
+
+        articles.forEach(function (art) {
+          var contentEl = art.querySelector('.art-content');
+          contentEl.innerHTML = originalContents[art.id];
+
+          if (!normQ) {
+            art.classList.remove('hidden');
+            visibleCount++;
+            return;
+          }
+
+          if (normalizedTexts[art.id].indexOf(normQ) !== -1) {
+            art.classList.remove('hidden');
+            highlightElement(contentEl, q);
+            visibleCount++;
+          } else {
+            art.classList.add('hidden');
+          }
+        });
+
+        if (!normQ) {
+          searchCount.textContent = 'Mostrando los ' + articles.length + ' apartados del convenio';
+        } else {
+          searchCount.textContent = visibleCount + (visibleCount === 1 ? ' artículo encontrado' : ' artículos encontrados') + ' para «' + q + '»';
+        }
+
+        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      searchInput.addEventListener('input', function () {
+        applySearch(searchInput.value);
+      });
+
+      btnClearSearch.addEventListener('click', function () {
+        searchInput.value = '';
+        applySearch('');
+        searchInput.focus();
+      });
+
+      // ========================================================================
+      // 3. COPIAR ARTÍCULO FORMATEADO PARA WHATSAPP
+      // ========================================================================
+      function copyArticleForWA(artId) {
+        var art = document.getElementById(artId);
+        if (!art) return;
+        var pill = art.querySelector('.art-pill') ? art.querySelector('.art-pill').textContent.trim() : '';
+        var title = art.querySelector('.art-title') ? art.querySelector('.art-title').textContent.trim() : '';
+        var contentClone = art.querySelector('.art-content').cloneNode(true);
+
+        // Quitar enlaces de herramientas del texto copiado
+        var linkBars = contentClone.querySelectorAll('.tool-link-bar');
+        linkBars.forEach(function (el) { el.remove(); });
+
+        var bodyText = contentClone.innerText.replace(/\n{3,}/g, '\n\n').trim();
+        var waText = '📖 *' + pill.toUpperCase() + ' — ' + title + '*\n' +
+          '_(Convenio DHL Vitoria 2021–2026 · ELA)_\n\n' +
+          bodyText;
+
+        var ta = document.createElement('textarea');
+        ta.value = waText;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+
+        showToast(ok ? 'Artículo copiado para WhatsApp' : 'No se pudo copiar automáticamente');
+      }
+
+      // ========================================================================
+      // 4. CONTROLES DE TAMAÑO DE LETRA Y BOTONES FLOTANTES
+      // ========================================================================
+      function updateFontSize(delta) {
+        currentFontSize = Math.max(13, Math.min(20, currentFontSize + delta));
+        document.documentElement.style.setProperty('--doc-font-size', currentFontSize + 'px');
+        showToast('Tamaño de letra: ' + currentFontSize + ' px');
+      }
+
+      btnFontDec.addEventListener('click', function () { updateFontSize(-1); });
+      btnFontReset.addEventListener('click', function () {
+        currentFontSize = 15;
+        document.documentElement.style.setProperty('--doc-font-size', currentFontSize + 'px');
+        showToast('Tamaño de letra restablecido (15 px)');
+      });
+      btnFontInc.addEventListener('click', function () { updateFontSize(1); });
+
+      btnFabTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      btnFabToc.addEventListener('click', function () {
+        tocModalBackdrop.classList.add('open');
+      });
+
+      btnCloseModal.addEventListener('click', function () {
+        tocModalBackdrop.classList.remove('open');
+      });
+
+      tocModalBackdrop.addEventListener('click', function (e) {
+        if (e.target === tocModalBackdrop) {
+          tocModalBackdrop.classList.remove('open');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
