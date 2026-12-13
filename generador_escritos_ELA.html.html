@@ -1,0 +1,3192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Escritos y Solicitudes Formales · ELA DHL Vitoria</title>
+  <style>
+    /* ==========================================================================
+       PALETA AZUL TURQUESA Y ESTILOS BASE (100% OFFLINE)
+       ========================================================================== */
+    :root {
+      --primary: #0097a7;
+      --primary-dark: #006978;
+      --soft-bg: #e0f7fa;
+      --soft-border: #b2ebf2;
+      --bg-app: #f4f7f8;
+      --bg-card: #ffffff;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-input: #cbd5e1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06);
+      --shadow-md: 0 6px 18px rgba(0, 105, 120, 0.10);
+      --font-ui: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      --font-doc: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-ui);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    /* Cabecera fija */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .app-header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-badge {
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 15px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      letter-spacing: -0.4px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 2px 0 0 0;
+      font-size: 11.5px;
+      opacity: 0.92;
+    }
+
+    .btn-mobile-jump {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (min-width: 1024px) {
+      .btn-mobile-jump,
+      .mobile-back-wrap {
+        display: none !important;
+      }
+    }
+
+    /* Layout principal */
+    .main-grid {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .main-grid {
+        grid-template-columns: minmax(440px, 0.96fr) minmax(520px, 1.06fr);
+        padding: 22px;
+        gap: 26px;
+      }
+      .preview-col {
+        position: sticky;
+        top: 78px;
+      }
+    }
+
+    /* Bloque fijo de empresa */
+    .fixed-company-card {
+      background: var(--soft-bg);
+      border: 1.5px solid var(--soft-border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .fixed-company-card strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+
+    /* Tarjetas */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--soft-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .card:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--primary-dark);
+    }
+
+    /* Pestañas */
+    .group-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+      background: #edf7f8;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--soft-border);
+    }
+
+    .group-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .group-tab.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Selector de modelos */
+    .models-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .models-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .model-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--soft-border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .model-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .model-btn.active {
+      border-color: var(--primary);
+      background: var(--soft-bg);
+      box-shadow: 0 0 0 2px rgba(0, 151, 167, 0.18);
+    }
+
+    .model-btn.prl-accent.active {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.18);
+    }
+
+    .model-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .model-law {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--soft-border);
+    }
+
+    /* Formularios */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .form-grid.cols-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .span-2 {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 5px;
+    }
+
+    .field input[type="text"],
+    .field input[type="date"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1.5px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 151, 167, 0.18);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 82px;
+      line-height: 1.45;
+    }
+
+    /* Controles de perfil y logo */
+    .profile-controls {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--soft-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-inline input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+    }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .file-label:hover {
+      background: var(--soft-bg);
+      border-color: var(--primary);
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 151, 167, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #edf7f8;
+      color: var(--text-main);
+      border-color: var(--soft-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--soft-bg);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--soft-bg);
+    }
+
+    .btn-danger-soft {
+      background: #ffffff;
+      color: var(--red);
+      border-color: #fca5a5;
+    }
+
+    .btn-danger-soft:hover {
+      background: var(--red-soft);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12.5px;
+    }
+
+    /* Interruptor edición manual */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-text strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .toggle-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--primary);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .manual-banner {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--soft-bg);
+      border: 1px solid var(--soft-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Indicador de desbordamiento PRL */
+    .overflow-meter {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--soft-bg);
+      border: 1px solid var(--soft-border);
+      color: var(--primary-dark);
+    }
+
+    .overflow-meter.is-dorso {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    /* Pad de firma táctil */
+    .sig-pad-wrap {
+      border: 1.5px dashed #94a3b8;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      padding: 6px;
+    }
+
+    #sigCanvas {
+      width: 100%;
+      height: 110px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+      background: #ffffff;
+    }
+
+    .sig-pad-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       VISTA PREVIA A4 Y ACCIONES DE SALIDA
+       ========================================================================== */
+    .export-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .export-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .a4-wrapper {
+      background: #dce9ec;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+
+    /* Hoja A4 para Escritos Formales */
+    .a4-sheet {
+      background: #ffffff;
+      color: #1f2937;
+      font-family: var(--font-doc);
+      width: 100%;
+      max-width: 794px;
+      min-height: 760px;
+      margin: 0 auto;
+      padding: 26px 24px 28px 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      border-radius: 3px;
+      border-top: 4px solid var(--primary);
+      font-size: 10.5pt;
+      line-height: 1.65;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .a4-sheet.is-editable {
+      outline: 2.5px dashed var(--primary);
+      outline-offset: -6px;
+      background: #fcffff;
+    }
+
+    @media (min-width: 640px) {
+      .a4-sheet {
+        padding: 40px 48px 36px 48px;
+      }
+    }
+
+    .doc-logo-top {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .doc-logo-img {
+      max-height: 44px;
+      max-width: 130px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .doc-date-line {
+      text-align: right;
+      font-size: 9.8pt;
+      color: #4b5563;
+      margin-bottom: 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .doc-recipient {
+      text-align: center;
+      margin: 0 auto 18px auto;
+      max-width: 94%;
+      padding: 6px 12px 14px 12px;
+      line-height: 1.48;
+      position: relative;
+    }
+
+    .doc-recipient::after {
+      content: "";
+      display: block;
+      width: 76px;
+      height: 2px;
+      background: var(--soft-border);
+      margin: 12px auto 0 auto;
+      border-radius: 2px;
+    }
+
+    .doc-recipient-l1 {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 10.2pt;
+      color: #111827;
+      text-wrap: balance;
+    }
+
+    .doc-recipient-l2 {
+      font-weight: 800;
+      font-size: 10.6pt;
+      color: var(--primary-dark);
+      margin-top: 3px;
+      letter-spacing: 0.02em;
+      text-wrap: balance;
+    }
+
+    .doc-recipient-l3 {
+      font-weight: 500;
+      font-size: 9.4pt;
+      color: #4b5563;
+      margin-top: 3px;
+      text-wrap: balance;
+    }
+
+    .doc-subject {
+      background: #f2fbfc;
+      border: 1px solid #d5f2f6;
+      border-left: 4px solid var(--primary);
+      border-radius: 5px;
+      padding: 10px 16px;
+      margin: 0 auto 18px auto;
+      text-align: center;
+      font-size: 10pt;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .doc-subject-tag {
+      color: var(--primary-dark);
+      letter-spacing: 0.06em;
+      margin-right: 4px;
+    }
+
+    .doc-body {
+      flex: 1;
+    }
+
+    .doc-body p {
+      margin: 0 0 11px 0;
+      text-align: justify;
+      text-wrap: pretty;
+      orphans: 3;
+      widows: 3;
+    }
+
+    .doc-intro {
+      margin: 0 0 14px 0;
+      text-align: justify;
+      text-wrap: pretty;
+      color: #1f2937;
+    }
+
+    .doc-summary-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 18px;
+      background: #f8fcfd;
+      border: 1px solid #d7eff3;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 0 0 16px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .doc-summary-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .doc-summary-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .doc-summary-k {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary-dark);
+    }
+
+    .doc-summary-v {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: #111827;
+      line-height: 1.38;
+    }
+
+    .doc-section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 0 11px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .doc-section-heading::before,
+    .doc-section-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #cbd5e1, #b2ebf2);
+    }
+
+    .doc-section-heading::after {
+      background: linear-gradient(90deg, #b2ebf2, #cbd5e1, transparent);
+    }
+
+    .doc-section-heading span {
+      font-size: 9.5pt;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .doc-points {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 0 0 14px 0;
+    }
+
+    .doc-point {
+      border-left: 2px solid var(--soft-border);
+      padding: 2px 0 2px 12px;
+      text-align: justify;
+      text-wrap: pretty;
+      orphans: 3;
+      widows: 3;
+    }
+
+    .doc-point-lead {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-right: 4px;
+    }
+
+    .doc-solicita-box {
+      padding: 2px 0 2px 12px;
+      border-left: 2px solid var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .doc-solicita-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .doc-closing {
+      margin: 14px 0 0 0;
+      text-align: justify;
+      text-wrap: pretty;
+      color: #374151;
+    }
+
+    .doc-signatures {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .sig-col {
+      text-align: center;
+      padding: 10px 12px 6px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 112px;
+    }
+
+    .sig-col-title {
+      font-size: 8.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary-dark);
+    }
+
+    .sig-col-space {
+      height: 54px;
+    }
+
+    .sig-col-line {
+      border-top: 1px solid #94a3b8;
+      padding-top: 6px;
+      font-size: 9pt;
+      color: #334155;
+      line-height: 1.38;
+    }
+
+    .sig-col-line strong {
+      color: #111827;
+    }
+
+    .doc-duplicate-note {
+      margin-top: 18px;
+      padding-top: 8px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 8.2pt;
+      color: #6b7280;
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       FORMULARIO OFICIAL FI.SIG.PRL.007 (B/N OFICIAL)
+       ========================================================================== */
+    .prl-sheet {
+      background: #ffffff;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      width: 100%;
+      max-width: 794px;
+      margin: 0 auto 14px auto;
+      padding: 20px 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      border-radius: 2px;
+      font-size: 10.5px;
+      line-height: 1.3;
+    }
+
+    .prl-sheet:last-child {
+      margin-bottom: 0;
+    }
+
+    .prl-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border: 1.5px solid #000000;
+    }
+
+    .prl-table td {
+      border: 1px solid #000000;
+      padding: 4px 6px;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .prl-sec-band {
+      background: #e5e7eb;
+      font-weight: 700;
+      font-size: 9.5px;
+      line-height: 1.28;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .prl-hdr-title {
+      text-align: center;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
+
+    .prl-hdr-sub {
+      text-align: center;
+      font-size: 9.5px;
+      margin-top: 3px;
+    }
+
+    .prl-hdr-dhl {
+      text-align: center;
+      font-weight: 900;
+      font-size: 12px;
+      vertical-align: middle !important;
+    }
+
+    .prl-lbl {
+      display: block;
+      font-size: 8.8px;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 2px;
+    }
+
+    .prl-val {
+      font-size: 10.5px;
+      color: #000000;
+      white-space: pre-wrap;
+    }
+
+    .prl-cond-cell {
+      height: 148px;
+      vertical-align: top;
+    }
+
+    .prl-dorso-notice {
+      font-weight: 800;
+      font-style: italic;
+      font-size: 11px;
+      margin-top: 10px;
+    }
+
+    .prl-sig-img {
+      max-height: 36px;
+      max-width: 100%;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .prl-legal {
+      margin-top: 6px;
+      font-size: 7.5px;
+      line-height: 1.25;
+      color: #222222;
+      text-align: justify;
+    }
+
+    .prl-dorso-box {
+      border: 1.5px solid #000000;
+      padding: 12px 14px;
+      min-height: 520px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .mobile-back-wrap {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #111827;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      z-index: 100;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       IMPRESIÓN / PDF 100% LIMPIA (SIN ENCABEZADOS NI PIES DEL NAVEGADOR)
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 0 !important;
+    }
+
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .main-grid {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+
+      .preview-col {
+        position: static !important;
+      }
+
+      .preview-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+      }
+
+      .a4-wrapper {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      .a4-sheet {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        max-width: none !important;
+        padding: 18mm 20mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-bottom: none !important;
+        border-top: 3.5px solid #0097a7 !important;
+        outline: none !important;
+        border-radius: 0 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.62 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .prl-sheet {
+        width: 210mm !important;
+        height: 296mm !important;
+        max-width: none !important;
+        padding: 10mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .prl-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .doc-subject,
+      .doc-summary-box,
+      .prl-sec-band {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .doc-signatures {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header class="app-header no-print">
+    <div class="app-header-inner">
+      <div class="brand">
+        <div class="brand-badge">ELA</div>
+        <div>
+          <h1>Generador de Escritos y Solicitudes Formales</h1>
+          <p>Sección Sindical ELA · DHL Supply Chain Vitoria</p>
+        </div>
+      </div>
+      <button type="button" id="btnJumpPreview" class="btn-mobile-jump">Ver vista previa A4</button>
+    </div>
+  </header>
+
+  <main class="main-grid">
+
+    <!-- COLUMNA IZQUIERDA: FORMULARIO -->
+    <section class="form-col no-print" id="formSection">
+
+      <!-- Datos fijos de empresa (solo lectura) -->
+      <div class="fixed-company-card" role="note">
+        <strong>Empresa y centro de trabajo (fijo)</strong>
+        DHL Exel Supply Chain (Spain), SLU — Centro Mercedes-Benz Vitoria, Las Arenas 1-3, Vitoria-Gasteiz
+      </div>
+
+      <!-- 1. MIS DATOS -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">1. Mis datos</h2>
+        </div>
+
+        <div class="form-grid cols-2">
+          <div class="field">
+            <label for="fNombre">Nombre y apellidos</label>
+            <input type="text" id="fNombre" placeholder="Ej: Jon Etxebarria López">
+          </div>
+          <div class="field">
+            <label for="fDni">DNI / NIE</label>
+            <input type="text" id="fDni" placeholder="Ej: 16294810K">
+          </div>
+          <div class="field">
+            <label for="fCategoria">Categoría profesional</label>
+            <input type="text" id="fCategoria" value="Oficial de 2ª" placeholder="Oficial de 2ª">
+          </div>
+          <div class="field">
+            <label for="fDepto">Departamento / Área / Sección</label>
+            <select id="fDepto">
+              <option value="Estación">Estación</option>
+              <option value="Zona U">Zona U</option>
+              <option value="Recepciones">Recepciones</option>
+              <option value="Motores">Motores</option>
+              <option value="Secuencias">Secuencias</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <div class="field span-2 hidden" id="wDeptoOtro">
+            <label for="fDeptoOtro">Especifica tu sección (solo escritos generales)</label>
+            <input type="text" id="fDeptoOtro" placeholder="Ej: Expediciones / Calidad">
+          </div>
+          <div class="field">
+            <label for="fTurno">Turno habitual</label>
+            <select id="fTurno">
+              <option value="Mañana">Mañana</option>
+              <option value="Tarde">Tarde</option>
+              <option value="Noche">Noche</option>
+              <option value="Rotativo M/T" selected>Rotativo M/T</option>
+              <option value="Rotativo M/T/N">Rotativo M/T/N</option>
+              <option value="Jornada partida">Jornada partida</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fFecha">Fecha del escrito</label>
+            <input type="date" id="fFecha">
+          </div>
+        </div>
+
+        <div class="profile-controls">
+          <label class="check-inline">
+            <input type="checkbox" id="chkRemember" checked>
+            <span>Recordar mis datos en este móvil</span>
+          </label>
+          <button type="button" id="btnForget" class="btn btn-danger-soft btn-sm">Olvidar datos</button>
+          <label class="file-label">
+            <span>Subir logo ELA (PNG/JPG)</span>
+            <input type="file" id="inputLogoFile" accept="image/png,image/jpeg,image/webp" style="display:none;">
+          </label>
+          <button type="button" id="btnRemoveLogo" class="btn btn-secondary btn-sm">Quitar logo</button>
+        </div>
+      </div>
+
+      <!-- 2. TIPO DE DOCUMENTO -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">2. Elige el tipo de documento</h2>
+        </div>
+
+        <div class="group-tabs" role="tablist">
+          <button type="button" class="group-tab active" data-group="plantilla">Para la Plantilla (6)</button>
+          <button type="button" class="group-tab" data-group="delegados">Delegados y PRL (2)</button>
+        </div>
+
+        <div id="modelsContainer" class="models-grid"></div>
+
+        <!-- Botones rápidos escritos -->
+        <div id="quickLetter" class="quick-actions">
+          <button type="button" id="btnLoadExample" class="btn btn-outline btn-sm">Cargar ejemplo realista</button>
+          <button type="button" id="btnClearModel" class="btn btn-secondary btn-sm">Limpiar campos</button>
+        </div>
+
+        <!-- Botones rápidos PRL -->
+        <div id="quickPRL" class="quick-actions hidden">
+          <button type="button" id="btnPrlShort" class="btn btn-outline btn-sm">Ejemplo corto</button>
+          <button type="button" id="btnPrlLong" class="btn btn-outline btn-sm">Ejemplo largo (al dorso)</button>
+          <button type="button" id="btnPrlClear" class="btn btn-secondary btn-sm">Limpiar parte</button>
+        </div>
+      </div>
+
+      <!-- 3A. DETALLES ESPECÍFICOS (ESCRITOS FORMALES) -->
+      <div class="card" id="cardLetterDetails">
+        <div class="card-header">
+          <h2 class="card-title" id="specificTitle">3. Detalles del escrito</h2>
+        </div>
+        <div id="specificFields" class="form-grid cols-2"></div>
+      </div>
+
+      <!-- 3B. SECCIÓN 1 DEL PARTE OFICIAL FI.SIG.PRL.007 -->
+      <div class="card hidden" id="cardPrlDetails">
+        <div class="card-header">
+          <h2 class="card-title">3. Sección 1 — Comunicante del Riesgo (FI.SIG.PRL.007)</h2>
+        </div>
+
+        <div class="form-grid cols-2">
+          <div class="field">
+            <label for="prlNombre">Nombre del COMUNICANTE</label>
+            <input type="text" id="prlNombre" placeholder="Nombre y apellidos">
+          </div>
+          <div class="field">
+            <label for="prlDepto">Departamento / Área / Sección</label>
+            <select id="prlDepto">
+              <option value="Estación">Estación</option>
+              <option value="Zona U">Zona U</option>
+              <option value="Recepciones">Recepciones</option>
+              <option value="Motores">Motores</option>
+              <option value="Secuencias">Secuencias</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="prlFecha">Fecha</label>
+            <input type="date" id="prlFecha">
+          </div>
+          <div class="field">
+            <label for="prlCentro">Centro de Trabajo</label>
+            <input type="text" id="prlCentro" value="Mercedes-Benz Vitoria, Las Arenas 1-3, Vitoria-Gasteiz">
+          </div>
+          <div class="field span-2">
+            <label for="prlCondicion">Condición peligrosa o acto inseguro observada</label>
+            <textarea id="prlCondicion" rows="4" placeholder="Describe la condición peligrosa o acto inseguro..."></textarea>
+            <div class="overflow-meter" id="prlOverflowMeter">
+              <span id="prlOverflowStatus">Cabe en Página 1</span>
+              <span id="prlCounts">0 caracteres · 0 líneas</span>
+            </div>
+            <div style="margin-top:8px;">
+              <label class="check-inline">
+                <input type="checkbox" id="prlForceDorso">
+                <span>Forzar «Descripción al dorso» (Página 2)</span>
+              </label>
+            </div>
+          </div>
+          <div class="field span-2">
+            <label for="prlLugar">Lugar / puesto de trabajo del riesgo</label>
+            <input type="text" id="prlLugar" placeholder="Ej: Muelle 14 — Playa de Recepciones">
+          </div>
+          <div class="field span-2">
+            <label for="prlOtros">Otros puestos a los que afecta este riesgo</label>
+            <input type="text" id="prlOtros" placeholder="Ej: Carretilleros y tránsito peatonal">
+          </div>
+          <div class="field span-2">
+            <label for="prlSolucion">¿Puede sugerir una solución?</label>
+            <textarea id="prlSolucion" rows="2" placeholder="Propuesta preventiva o mejora..."></textarea>
+          </div>
+          <div class="field span-2">
+            <label>Firma del Comunicante (dibuja con dedo o ratón)</label>
+            <div class="sig-pad-wrap">
+              <canvas id="sigCanvas" width="460" height="110"></canvas>
+              <div class="sig-pad-actions">
+                <span>Se incrusta en el parte y en el PDF</span>
+                <button type="button" id="btnClearSig" class="btn btn-secondary btn-sm">Borrar firma</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. EDICIÓN MANUAL (SOLO ESCRITOS FORMALES) -->
+      <div class="card" id="cardManualEdit">
+        <label class="toggle-row">
+          <span class="toggle-text">
+            <strong>Editar texto manualmente</strong>
+            <span>Activa la edición directa sobre la hoja A4 para retocar cualquier frase.</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="toggleManual">
+            <span class="slider"></span>
+          </span>
+        </label>
+        <div id="manualBanner" class="manual-banner hidden">
+          <span>Edición directa activa en la hoja A4</span>
+          <button type="button" id="btnRestoreAuto" class="btn btn-secondary btn-sm">Restaurar texto automático</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- COLUMNA DERECHA: VISTA PREVIA A4 Y SALIDAS -->
+    <section class="preview-col" id="previewSection">
+      <div class="card preview-card">
+        <div class="card-header no-print">
+          <h2 class="card-title" id="previewTitle">Vista previa oficial (A4)</h2>
+          <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;">PDF A4 sin encabezados</span>
+        </div>
+
+        <!-- Botones de salida para Escritos Formales -->
+        <div id="exportBarLetter" class="export-bar no-print">
+          <button type="button" id="btnPrintLetter" class="btn btn-primary">Imprimir / Guardar PDF (A4)</button>
+          <div class="export-subgrid">
+            <button type="button" id="btnCopyText" class="btn btn-secondary">Copiar texto</button>
+            <button type="button" id="btnDownloadDoc" class="btn btn-secondary">Descargar .DOC</button>
+          </div>
+        </div>
+
+        <!-- Botones de salida para Parte PRL -->
+        <div id="exportBarPRL" class="export-bar no-print hidden">
+          <button type="button" id="btnDownloadPRLPDF" class="btn btn-primary">Descargar PDF Oficial (A4)</button>
+          <button type="button" id="btnPrintPRL" class="btn btn-outline">Imprimir / Guardar PDF (A4)</button>
+        </div>
+
+        <!-- Hoja A4 -->
+        <div class="a4-wrapper">
+          <div id="printDocument"></div>
+        </div>
+
+        <div class="mobile-back-wrap no-print">
+          <button type="button" id="btnBackForm" class="btn btn-secondary btn-sm">Volver al formulario</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       GENERADOR DE ESCRITOS + COMUNICADO DE RIESGO FI.SIG.PRL.007
+       100% Vanilla JS, cero librerías externas, PDF 1.4 nativo con canvas.
+       ========================================================================== */
+    (function () {
+      'use strict';
+
+      const FIXED_COMPANY = 'DHL Exel Supply Chain (Spain), SLU — Centro Mercedes-Benz Vitoria, Las Arenas 1-3, Vitoria-Gasteiz';
+      const FIXED_CENTER_PRL = 'Mercedes-Benz Vitoria, Las Arenas 1-3, Vitoria-Gasteiz';
+      const FIXED_CITY = 'Vitoria-Gasteiz';
+      const PRL_DEPTS = ['Estación', 'Zona U', 'Recepciones', 'Motores', 'Secuencias'];
+
+      const STORAGE_KEYS = {
+        PROFILE: 'ela_dhl_profile_v4',
+        LOGO: 'ela_dhl_logo_v4'
+      };
+
+      // ========================================================================
+      // CATÁLOGO EXACTO: 6 MODELOS PLANTILLA + 2 MODELOS DELEGADOS Y PRL
+      // ========================================================================
+      const MODELS = [
+        {
+          id: 'conciliacion',
+          group: 'plantilla',
+          name: 'Concreción Horaria / Conciliación',
+          law: 'Art. 34.8 ET',
+          isPRL: false,
+          fields: [
+            {
+              id: 'motivo', label: 'Motivo de conciliación', type: 'select', span: 2,
+              options: [
+                'Cuidado de hijo/a menor de 12 años',
+                'Cuidado de familiar dependiente hasta 2º grado',
+                'Conciliación de la vida familiar y laboral'
+              ]
+            },
+            { id: 'horarioActual', label: 'Horario actual', type: 'text', placeholder: 'Ej: Rotativo M/T (06:00-14:00 / 14:00-22:00)' },
+            { id: 'horarioPropuesto', label: 'Horario propuesto', type: 'text', placeholder: 'Ej: Turno fijo de Mañana (06:00 a 14:00)' },
+            { id: 'fechaInicio', label: 'Fecha de inicio', type: 'date' },
+            { id: 'duracionObs', label: 'Duración / observaciones', type: 'textarea', span: 2, placeholder: 'Indica duración estimada y circunstancias familiares...' }
+          ],
+          example: {
+            motivo: 'Cuidado de hijo/a menor de 12 años',
+            horarioActual: 'Rotativo Mañana (06:00-14:00) y Tarde (14:00-22:00)',
+            horarioPropuesto: 'Turno fijo de Mañana de lunes a viernes (06:00 a 14:00)',
+            fechaInicio: '2027-01-11',
+            duracionObs: 'Durante el curso escolar 2026/2027, dado que mi hijo de 6 años sale del colegio a las 16:30 h y mi pareja trabaja en jornada partida.'
+          }
+        },
+        {
+          id: 'reduccion',
+          group: 'plantilla',
+          name: 'Reducción de Jornada',
+          law: 'Art. 37.6 ET y Art. 2.6 Convenio',
+          isPRL: false,
+          fields: [
+            {
+              id: 'motivo', label: 'Motivo de la reducción', type: 'select', span: 2,
+              options: [
+                'Cuidado de hijo/a menor de 14 años (Art. 2.6.c Convenio DHL)',
+                'Cuidado de familiar dependiente hasta 2º grado (Art. 2.6.b Convenio DHL)'
+              ]
+            },
+            { id: 'porcentaje', label: 'Porcentaje / horas de reducción', type: 'text', placeholder: 'Ej: 25 % (2 horas diarias)' },
+            { id: 'horario', label: 'Horario concreto solicitado', type: 'text', placeholder: 'Ej: De 08:00 a 14:00 h (L-V)' },
+            { id: 'fechaInicio', label: 'Fecha de inicio', type: 'date' },
+            { id: 'fechaFin', label: 'Fecha fin estimada', type: 'text', placeholder: 'Ej: 30/06/2027 o fin de causa' }
+          ],
+          example: {
+            motivo: 'Cuidado de hijo/a menor de 14 años (Art. 2.6.c Convenio DHL)',
+            porcentaje: '1/4 de jornada (25 % · 2 horas diarias)',
+            horario: 'De 08:00 a 14:00 horas de lunes a viernes',
+            fechaInicio: '2027-01-18',
+            fechaFin: '30 de junio de 2027 (prorrogable)'
+          }
+        },
+        {
+          id: 'permiso',
+          group: 'plantilla',
+          name: 'Permiso Retribuido',
+          law: 'Art. 1 Convenio DHL y Art. 37.3 ET',
+          isPRL: false,
+          fields: [
+            {
+              id: 'motivo', label: 'Motivo según Convenio', type: 'select', span: 2,
+              options: [
+                'Fallecimiento (Art. 1.1 – 1.4)',
+                'Matrimonio (Art. 1.5 / 1.6)',
+                'Traslado de domicilio (Art. 1.8)',
+                'Hospitalización (Art. 1.10)',
+                'Consultas médicas / acompañamiento (Art. 1.11)',
+                'Asuntos propios (Art. 12.1)',
+                'Otro permiso retribuido'
+              ]
+            },
+            { id: 'parentesco', label: 'Parentesco / grado', type: 'text', placeholder: 'Ej: Madre (1er grado consanguinidad)' },
+            {
+              id: 'desplazamiento', label: 'Desplazamiento fuera de provincia', type: 'select',
+              options: ['No', 'Provincia limítrofe', 'Otra provincia']
+            },
+            { id: 'fechaHecho', label: 'Fecha del hecho causante', type: 'date' },
+            { id: 'diasHoras', label: 'Días / horas solicitados', type: 'text', placeholder: 'Ej: 5 días laborables (del 14 al 18/12)' },
+            { id: 'observaciones', label: 'Observaciones / justificante', type: 'textarea', span: 2, placeholder: 'Ej: Se aportará justificante del centro médico.' }
+          ],
+          example: {
+            motivo: 'Hospitalización (Art. 1.10)',
+            parentesco: 'Madre (1er grado de consanguinidad)',
+            desplazamiento: 'No',
+            fechaHecho: '2026-12-14',
+            diasHoras: '5 días laborables (del 14 al 18 de diciembre de 2026)',
+            observaciones: 'Se entregará el justificante de ingreso hospitalario a la mayor brevedad.'
+          }
+        },
+        {
+          id: 'excedencia',
+          group: 'plantilla',
+          name: 'Excedencia',
+          law: 'Art. 46 ET, Arts. 2.5, 2.6 y 3.3',
+          isPRL: false,
+          fields: [
+            {
+              id: 'tipo', label: 'Tipo de excedencia', type: 'select', span: 2,
+              options: [
+                'Cuidado de hijos/as de 0 a 4 años (Art. 2.5 Convenio)',
+                'Cuidado de familiar dependiente (Art. 2.6.a Convenio)',
+                'Voluntaria general de 4 meses a 5 años (Art. 3.3.B / Art. 46.2 ET)',
+                'Voluntaria por estudios (Art. 3.3.A Convenio)'
+              ]
+            },
+            { id: 'fechaInicio', label: 'Fecha de inicio', type: 'date' },
+            { id: 'duracion', label: 'Fecha fin / duración', type: 'text', placeholder: 'Ej: 6 meses (hasta 31/07/2027)' },
+            { id: 'observaciones', label: 'Observaciones', type: 'textarea', span: 2, placeholder: 'Ej: Solicito confirmación escrita y reserva de puesto.' }
+          ],
+          example: {
+            tipo: 'Cuidado de hijos/as de 0 a 4 años (Art. 2.5 Convenio)',
+            fechaInicio: '2027-02-01',
+            duracion: '6 meses (hasta el 31 de julio de 2027)',
+            observaciones: 'Solicito confirmación por escrito de la concesión y el reconocimiento de la reserva de puesto conforme al Art. 2.5 del Convenio Colectivo.'
+          }
+        },
+        {
+          id: 'nomina',
+          group: 'plantilla',
+          name: 'Reclamación de Nómina / Cantidades',
+          law: 'Art. 9 Convenio DHL / Art. 29 ET',
+          isPRL: false,
+          fields: [
+            { id: 'mesAnio', label: 'Mes y año afectado', type: 'text', placeholder: 'Ej: Noviembre de 2026' },
+            {
+              id: 'concepto', label: 'Concepto reclamado', type: 'select',
+              options: [
+                'Salario base',
+                'Antigüedad (Art. 9.2)',
+                'Nocturnidad',
+                'Plus sábados / flexibilidad (Art. 5.6)',
+                'Complemento IT (Art. 11)',
+                '9ª hora (Art. 6 / 7)',
+                'Paga extra',
+                'Otro'
+              ]
+            },
+            { id: 'importe', label: 'Importe aproximado (€)', type: 'text', span: 2, placeholder: 'Ej: 160,00 € brutos' },
+            { id: 'descripcion', label: 'Descripción detallada de la diferencia', type: 'textarea', span: 2, placeholder: 'Detalla qué figura en nómina y qué corresponde abonar...' }
+          ],
+          example: {
+            mesAnio: 'Noviembre de 2026',
+            concepto: 'Plus sábados / flexibilidad (Art. 5.6)',
+            importe: '160,00 € brutos',
+            descripcion: 'No se han abonado los 80 € correspondientes a cada uno de los dos sábados de bolsa trabajados los días 14 y 28 de noviembre de 2026.'
+          }
+        },
+        {
+          id: 'contingencias',
+          group: 'plantilla',
+          name: 'Cambio de Contingencias (INSS)',
+          law: 'Solicitud informe empresarial · INSS',
+          isPRL: false,
+          fields: [
+            {
+              id: 'destino', label: 'Contingencia solicitada', type: 'select', span: 2,
+              options: ['Accidente Laboral', 'Enfermedad Profesional']
+            },
+            { id: 'fechaAccidente', label: 'Fecha del posible accidente / hecho causante', type: 'date' },
+            { id: 'fechaBaja', label: 'Fecha inicio baja IT por enfermedad común (opcional)', type: 'date' },
+            { id: 'puestoHorario', label: 'Puesto y horario desempeñado ese día (opcional)', type: 'text', span: 2, placeholder: 'Ej: Secuenciado en Zona U, turno de mañana (06:00 a 14:00 h)' },
+            { id: 'observaciones', label: 'Observaciones adicionales (opcional)', type: 'textarea', span: 2, placeholder: 'Ej: Tirón lumbar al manipular contenedor pesado en línea...' }
+          ],
+          example: {
+            destino: 'Accidente Laboral',
+            fechaAccidente: '2026-11-24',
+            fechaBaja: '2026-11-25',
+            puestoHorario: 'Puesto de secuenciado en Zona U, turno de mañana (06:00 a 14:00 h)',
+            observaciones: 'Durante la manipulación manual de cajas en la línea se produjo un tirón lumbar agudo que motivó la asistencia médica posterior.'
+          }
+        },
+        {
+          id: 'info_sindical',
+          group: 'delegados',
+          name: 'Solicitud de Información Sindical',
+          law: 'Escrito libre · Art. 64 ET / LOLS',
+          isPRL: false,
+          fields: [
+            {
+              id: 'calidad', label: 'En calidad de', type: 'text', span: 2,
+              defaultValue: 'Delegado/a de la Sección Sindical de ELA / Miembro del Comité de Empresa',
+              placeholder: 'Ej: Delegado/a de la Sección Sindical de ELA / Miembro del Comité de Empresa'
+            },
+            { id: 'asunto', label: 'Asunto / Objeto', type: 'text', span: 2, placeholder: 'Ej: Solicitud de información sobre contratación y cuadrantes' },
+            { id: 'exposicion', label: 'Exposición / Motivo', type: 'textarea', span: 2, placeholder: 'Redacta libremente el motivo de la solicitud...' },
+            { id: 'peticion', label: 'Información o petición concreta', type: 'textarea', span: 2, placeholder: 'Detalla la documentación o petición concreta...' },
+            { id: 'plazo', label: 'Plazo de respuesta solicitado', type: 'text', defaultValue: '5 días hábiles', placeholder: 'Ej: 5 días hábiles' },
+            {
+              id: 'fundamento', label: 'Fundamento legal', type: 'text',
+              defaultValue: 'Artículo 64 del Estatuto de los Trabajadores, artículo 10.3 de la LOLS y artículo 15 del Convenio Colectivo de empresa',
+              placeholder: 'Editable libremente'
+            }
+          ],
+          example: {
+            calidad: 'Delegado/a de la Sección Sindical de ELA / Miembro del Comité de Empresa',
+            asunto: 'Solicitud de información sobre contratación, temporalidad y servicios excepcionales',
+            exposicion: 'En el ejercicio de nuestras funciones de vigilancia y control del cumplimiento del Convenio Colectivo vigente en el centro de trabajo, requerimos disponer de los datos actualizados de plantilla y contratación.',
+            peticion: 'Copia del recuento mensual de contratos indefinidos y temporales (incluido personal de ETT), listado de servicios excepcionales en curso y relación de ausencias sustituidas.',
+            plazo: '5 días hábiles',
+            fundamento: 'Artículo 64 del Estatuto de los Trabajadores, artículo 10.3 de la LOLS y artículo 15 del Convenio Colectivo de empresa'
+          }
+        },
+        {
+          id: 'prl_parte',
+          group: 'delegados',
+          name: 'Comunicado de Riesgo (FI.SIG.PRL.007)',
+          law: 'Parte Oficial DHL Supply Chain · Rev. 4',
+          isPRL: true,
+          fields: []
+        }
+      ];
+
+      // ========================================================================
+      // ESTADO DE LA APLICACIÓN
+      // ========================================================================
+      const state = {
+        activeGroup: 'plantilla',
+        activeModelId: 'conciliacion',
+        modelData: {},
+        manualMode: false,
+        logoDataUrl: null,
+        prl: {
+          nombre: '',
+          depto: 'Estación',
+          fecha: '',
+          centro: FIXED_CENTER_PRL,
+          condicion: '',
+          lugar: '',
+          otros: '',
+          solucion: '',
+          forceDorso: false,
+          isDorso: false,
+          sigDataUrl: ''
+        }
+      };
+
+      // Inicializar datos por defecto de cada modelo
+      MODELS.forEach(function (m) {
+        state.modelData[m.id] = {};
+        if (m.fields) {
+          m.fields.forEach(function (f) {
+            if (f.defaultValue !== undefined) {
+              state.modelData[m.id][f.id] = f.defaultValue;
+            } else if (f.type === 'select' && f.options && f.options.length > 0) {
+              state.modelData[m.id][f.id] = f.options[0];
+            }
+          });
+        }
+      });
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      // ========================================================================
+      // UTILIDADES GENERALES
+      // ========================================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = $('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          t.classList.remove('show');
+        }, 2500);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getTodayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function formatLongDate(iso) {
+        const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+        if (!iso) {
+          const now = new Date();
+          return now.getDate() + ' de ' + months[now.getMonth()] + ' de ' + now.getFullYear();
+        }
+        const p = iso.split('-');
+        if (p.length !== 3) return iso;
+        const y = parseInt(p[0], 10);
+        const m = parseInt(p[1], 10) - 1;
+        const d = parseInt(p[2], 10);
+        if (isNaN(y) || isNaN(m) || isNaN(d) || !months[m]) return iso;
+        return d + ' de ' + months[m] + ' de ' + y;
+      }
+
+      function formatShortDate(iso) {
+        if (!iso) return '';
+        const p = iso.split('-');
+        return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : iso;
+      }
+
+      function getActiveModel() {
+        return MODELS.find(function (m) { return m.id === state.activeModelId; }) || MODELS[0];
+      }
+
+      function getProfile() {
+        const deptoSel = $('fDepto') ? $('fDepto').value : 'Estación';
+        const deptoOtro = $('fDeptoOtro') ? $('fDeptoOtro').value.trim() : '';
+        const seccion = deptoSel === 'Otro' ? (deptoOtro || '[Sección / Departamento]') : deptoSel;
+        return {
+          nombre: ($('fNombre') && $('fNombre').value.trim()) ? $('fNombre').value.trim() : '[Nombre y apellidos]',
+          dni: ($('fDni') && $('fDni').value.trim()) ? $('fDni').value.trim() : '[DNI / NIE]',
+          categoria: ($('fCategoria') && $('fCategoria').value.trim()) ? $('fCategoria').value.trim() : 'Oficial de 2ª',
+          seccion: seccion,
+          turno: $('fTurno') ? $('fTurno').value : 'Rotativo M/T',
+          fechaISO: $('fFecha') ? $('fFecha').value : getTodayISO(),
+          fechaLarga: formatLongDate($('fFecha') ? $('fFecha').value : getTodayISO())
+        };
+      }
+
+      // ========================================================================
+      // PERSISTENCIA EN LOCALSTORAGE (CON TRY/CATCH)
+      // ========================================================================
+      function saveProfileIfChecked() {
+        const chk = $('chkRemember');
+        if (!chk || !chk.checked) return;
+        try {
+          const payload = {
+            nombre: $('fNombre') ? $('fNombre').value : '',
+            dni: $('fDni') ? $('fDni').value : '',
+            categoria: $('fCategoria') ? $('fCategoria').value : 'Oficial de 2ª',
+            depto: $('fDepto') ? $('fDepto').value : 'Estación',
+            deptoOtro: $('fDeptoOtro') ? $('fDeptoOtro').value : '',
+            turno: $('fTurno') ? $('fTurno').value : 'Rotativo M/T'
+          };
+          localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(payload));
+        } catch (err) {}
+      }
+
+      function loadSavedProfile() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.PROFILE);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if ($('fNombre') && p.nombre) $('fNombre').value = p.nombre;
+            if ($('fDni') && p.dni) $('fDni').value = p.dni;
+            if ($('fCategoria') && p.categoria) $('fCategoria').value = p.categoria;
+            if ($('fDepto') && p.depto) $('fDepto').value = p.depto;
+            if ($('fDeptoOtro') && p.deptoOtro) $('fDeptoOtro').value = p.deptoOtro;
+            if ($('fTurno') && p.turno) $('fTurno').value = p.turno;
+          }
+          const savedLogo = localStorage.getItem(STORAGE_KEYS.LOGO);
+          if (savedLogo) state.logoDataUrl = savedLogo;
+        } catch (err) {}
+        if ($('wDeptoOtro') && $('fDepto')) {
+          $('wDeptoOtro').classList.toggle('hidden', $('fDepto').value !== 'Otro');
+        }
+      }
+
+      function forgetProfile() {
+        try {
+          localStorage.removeItem(STORAGE_KEYS.PROFILE);
+        } catch (err) {}
+        if ($('fNombre')) $('fNombre').value = '';
+        if ($('fDni')) $('fDni').value = '';
+        if ($('fCategoria')) $('fCategoria').value = 'Oficial de 2ª';
+        if ($('fDepto')) $('fDepto').value = 'Estación';
+        if ($('fDeptoOtro')) $('fDeptoOtro').value = '';
+        if ($('wDeptoOtro')) $('wDeptoOtro').classList.add('hidden');
+        if ($('fTurno')) $('fTurno').value = 'Rotativo M/T';
+        state.prl.nombre = '';
+        state.prl.depto = 'Estación';
+        syncPrlInputs();
+        renderPreview();
+        showToast('Datos personales olvidados');
+      }
+
+      function syncPrlFromProfile() {
+        const rawNombre = $('fNombre') ? $('fNombre').value.trim() : '';
+        const rawDepto = $('fDepto') ? $('fDepto').value : 'Estación';
+        if (rawNombre && !state.prl.nombre) {
+          state.prl.nombre = rawNombre;
+        }
+        if (PRL_DEPTS.indexOf(rawDepto) !== -1) {
+          state.prl.depto = rawDepto;
+        }
+        syncPrlInputs();
+      }
+
+      function syncPrlInputs() {
+        if ($('prlNombre')) $('prlNombre').value = state.prl.nombre;
+        if ($('prlDepto')) $('prlDepto').value = state.prl.depto;
+        if ($('prlFecha')) $('prlFecha').value = state.prl.fecha;
+        if ($('prlCentro')) $('prlCentro').value = state.prl.centro;
+        if ($('prlCondicion')) $('prlCondicion').value = state.prl.condicion;
+        if ($('prlLugar')) $('prlLugar').value = state.prl.lugar;
+        if ($('prlOtros')) $('prlOtros').value = state.prl.otros;
+        if ($('prlSolucion')) $('prlSolucion').value = state.prl.solucion;
+        if ($('prlForceDorso')) $('prlForceDorso').checked = state.prl.forceDorso;
+      }
+
+      // ========================================================================
+      // REDACCIÓN DE ESCRITOS FORMALES (6 PLANTILLA + INFORMACIÓN SINDICAL)
+      // ========================================================================
+      function buildLetterData() {
+        const model = getActiveModel();
+        const p = getProfile();
+        const d = state.modelData[model.id] || {};
+        const val = function (k, fb) {
+          return (d[k] && String(d[k]).trim()) ? String(d[k]).trim() : fb;
+        };
+        const dateVal = function (k, fb) {
+          return (d[k] && String(d[k]).trim()) ? formatLongDate(d[k]) : fb;
+        };
+        const bold = function (txt) {
+          return '<strong>' + escapeHtml(txt) + '</strong>';
+        };
+        const ordinals = ['Primero.—', 'Segundo.—', 'Tercero.—', 'Cuarto.—', 'Quinto.—'];
+
+        const recipientLines = [
+          'A LA DIRECCIÓN Y DEPARTAMENTO DE RECURSOS HUMANOS',
+          'DE DHL EXEL SUPPLY CHAIN (SPAIN), SLU',
+          'Centro Mercedes-Benz Vitoria · Las Arenas 1-3, Vitoria-Gasteiz'
+        ];
+        let subject = '';
+        let introHtml = '';
+        let summaryItems = [];
+        let expone = [];
+        let solicita = [];
+        let exponeLabel = 'EXPONGO';
+        let solicitaLabel = 'SOLICITO';
+        let closing = 'Sin otro particular y esperando sea atendida mi solicitud, quedo a su disposición para cualquier aclaración.';
+        let leftSigTitle = 'LA PERSONA TRABAJADORA';
+        let signerName = p.nombre;
+        let signerSub = 'DNI/NIE: ' + p.dni;
+
+        if (model.id === 'conciliacion') {
+          const motivo = val('motivo', '[Motivo]');
+          const hAct = val('horarioActual', p.turno);
+          const hProp = val('horarioPropuesto', '[Horario propuesto]');
+          const fIni = dateVal('fechaInicio', '[Fecha de inicio]');
+          const obs = val('duracionObs', '');
+
+          subject = 'Solicitud de concreción horaria y adaptación de jornada (Art. 34.8 ET)';
+          introHtml = 'D./D.ª ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', categoría profesional ' + bold(p.categoria) + ', adscrito/a a la sección de ' + bold(p.seccion) + ' en turno ' + bold(p.turno) + ', mediante el presente escrito comparece y respetuosamente:';
+          summaryItems = [
+            { k: 'Motivo', v: motivo, full: true },
+            { k: 'Horario actual', v: hAct },
+            { k: 'Horario propuesto', v: hProp },
+            { k: 'Fecha de inicio', v: fIni, full: true }
+          ];
+          expone = [
+            'Que al amparo del artículo 34.8 del Estatuto de los Trabajadores y del artículo 2 del Convenio Colectivo de DHL Vitoria, solicito la adaptación y concreción de mi jornada laboral por motivo de ' + motivo + '.',
+            'Que actualmente presto servicios en ' + hAct + ', proponiendo pasar al horario concreto de ' + hProp + ', con efectos a partir del ' + fIni + '.',
+            obs ? 'Duración y circunstancias concurrentes: ' + obs : ''
+          ].filter(Boolean);
+          solicita = [
+            'Que se acceda a la concreción horaria solicitada y se me comunique respuesta motivada por escrito dentro del plazo legalmente establecido conforme al artículo 34.8 del Estatuto de los Trabajadores.'
+          ];
+        } else if (model.id === 'reduccion') {
+          const motivo = val('motivo', '[Motivo]');
+          const porc = val('porcentaje', '[Porcentaje / horas]');
+          const hor = val('horario', '[Horario concreto]');
+          const fIni = dateVal('fechaInicio', '[Fecha inicio]');
+          const fFin = val('fechaFin', '[Fecha fin estimada]');
+
+          subject = 'Solicitud de reducción de jornada por guarda legal (Art. 37.6 ET y Art. 2.6 Convenio)';
+          introHtml = 'D./D.ª ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', categoría profesional ' + bold(p.categoria) + ', adscrito/a a la sección de ' + bold(p.seccion) + ' (turno ' + bold(p.turno) + '), mediante el presente escrito comparece y:';
+          summaryItems = [
+            { k: 'Causa de reducción', v: motivo, full: true },
+            { k: 'Reducción solicitada', v: porc },
+            { k: 'Horario concreto', v: hor },
+            { k: 'Fecha de inicio', v: fIni },
+            { k: 'Duración / fin estimado', v: fFin }
+          ];
+          expone = [
+            'Que al amparo del artículo 37.6 del Estatuto de los Trabajadores y del artículo 2.6 del Convenio Colectivo de DHL Vitoria, comunico mi decisión de acogerme a una reducción de jornada por ' + motivo + '.',
+            'Que la reducción será de ' + porc + ', concretando mi horario diario de trabajo en ' + hor + '.',
+            'Que dicha reducción tendrá efectos desde el ' + fIni + ', con fecha fin estimada ' + fFin + '.'
+          ];
+          solicita = [
+            'Que se tome nota de la presente reducción de jornada y concreción horaria, confirmando por escrito su aplicación en los términos comunicados.'
+          ];
+        } else if (model.id === 'permiso') {
+          const motivo = val('motivo', 'Permiso retribuido');
+          const par = val('parentesco', '');
+          const desp = val('desplazamiento', 'No');
+          const fHecho = dateVal('fechaHecho', '[Fecha hecho causante]');
+          const dias = val('diasHoras', '[Días / horas]');
+          const obs = val('observaciones', '');
+          const despTxt = desp === 'No' ? 'Sin desplazamiento fuera de la provincia de Álava.' : 'Con desplazamiento fuera de provincia (' + desp + ').';
+
+          subject = 'Solicitud de permiso retribuido — ' + motivo;
+          introHtml = 'D./D.ª ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', categoría profesional ' + bold(p.categoria) + ', sección ' + bold(p.seccion) + ' (turno ' + bold(p.turno) + '), mediante el presente escrito:';
+          summaryItems = [
+            { k: 'Motivo del permiso', v: motivo, full: true },
+            { k: 'Fecha del hecho causante', v: fHecho },
+            { k: 'Días / horas solicitados', v: dias },
+            { k: 'Desplazamiento', v: desp }
+          ];
+          if (par) summaryItems.push({ k: 'Parentesco / grado', v: par });
+
+          expone = [
+            'Que al amparo del artículo 1 y concordantes del Convenio Colectivo de DHL Vitoria y del artículo 37.3 del Estatuto de los Trabajadores, comunico el disfrute del permiso retribuido por ' + motivo + '.',
+            (par ? 'Parentesco / grado: ' + par + '. ' : '') + despTxt,
+            'Que el hecho causante tiene lugar el ' + fHecho + ', correspondiendo el disfrute de ' + dias + '.',
+            obs ? 'Observaciones: ' + obs : 'Que se aportará el correspondiente justificante acreditativo conforme a lo dispuesto en el Convenio Colectivo.'
+          ];
+          solicita = [
+            'Que se tenga por comunicado y concedido el permiso retribuido en las fechas u horas indicadas, sin merma alguna en mis retribuciones.'
+          ];
+        } else if (model.id === 'excedencia') {
+          const tipo = val('tipo', '[Tipo de excedencia]');
+          const fIni = dateVal('fechaInicio', '[Fecha de inicio]');
+          const dur = val('duracion', '[Duración / fin]');
+          const obs = val('observaciones', '');
+
+          subject = 'Solicitud de excedencia — ' + tipo;
+          introHtml = 'D./D.ª ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', categoría profesional ' + bold(p.categoria) + ', adscrito/a a ' + bold(p.seccion) + ' (turno ' + bold(p.turno) + '), mediante el presente escrito:';
+          summaryItems = [
+            { k: 'Modalidad de excedencia', v: tipo, full: true },
+            { k: 'Fecha de inicio', v: fIni },
+            { k: 'Duración / fecha fin', v: dur }
+          ];
+          expone = [
+            'Que al amparo del artículo 46 del Estatuto de los Trabajadores y de los artículos 2.5, 2.6 y 3.3 del Convenio Colectivo de DHL Vitoria, solicito el pase a la situación de excedencia en la modalidad de ' + tipo + '.',
+            'Que la fecha de inicio solicitada es el ' + fIni + ', con una duración o fecha de finalización prevista de ' + dur + '.',
+            obs ? 'Observaciones: ' + obs : 'Que solicito el reconocimiento expreso de los derechos de reserva de puesto, antigüedad o reingreso preferente que correspondan legal y convencionalmente.'
+          ];
+          solicita = [
+            'Que se confirme por escrito la concesión de la excedencia solicitada en los términos expuestos.'
+          ];
+        } else if (model.id === 'nomina') {
+          const mes = val('mesAnio', '[Mes y año]');
+          const conc = val('concepto', '[Concepto]');
+          const imp = val('importe', '');
+          const desc = val('descripcion', '[Descripción detallada]');
+
+          subject = 'Reclamación de nómina y diferencias salariales — ' + mes;
+          introHtml = 'D./D.ª ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', categoría profesional ' + bold(p.categoria) + ', sección ' + bold(p.seccion) + ' (turno ' + bold(p.turno) + '), mediante el presente escrito:';
+          summaryItems = [
+            { k: 'Periodo afectado', v: mes },
+            { k: 'Concepto reclamado', v: conc }
+          ];
+          if (imp) summaryItems.push({ k: 'Importe aproximado', v: imp, full: true });
+
+          expone = [
+            'Que revisado el recibo de salarios correspondiente a ' + mes + ', he detectado una diferencia en el concepto de ' + conc + '.',
+            'Detalle de la diferencia observada: ' + desc + '.',
+            imp ? 'Que el importe aproximado pendiente de regularización asciende a ' + imp + '.' : ''
+          ].filter(Boolean);
+          solicita = [
+            'Que se revise la nómina indicada conforme al Convenio Colectivo de centro y al artículo 29 del Estatuto de los Trabajadores, procediendo al abono de las cantidades adeudadas en la próxima mensualidad y facilitando respuesta por escrito.'
+          ];
+        } else if (model.id === 'contingencias') {
+          const destino = val('destino', 'Accidente Laboral');
+          const fechaAcc = dateVal('fechaAccidente', '[fecha del posible accidente]');
+          const bajaTxt = d.fechaBaja ? ' (iniciada el ' + formatLongDate(d.fechaBaja) + ')' : '';
+          const puestoHor = val('puestoHorario', '');
+          const obs = val('observaciones', '');
+
+          let cuarto = 'Que, por todo ello, solicito informe por parte de la dirección donde se especifique la actividad y circunstancias concurrentes (horario de trabajo y categoría profesional) que estaba desempeñando el pasado ' + fechaAcc + '.';
+          if (puestoHor) cuarto += ' Puesto y horario desempeñados ese día: ' + puestoHor + '.';
+          if (obs) cuarto += ' Observaciones adicionales: ' + obs;
+
+          subject = 'Solicitud de informe empresarial para cambio de contingencias (' + destino + ')';
+          introHtml = bold(p.nombre) + ', trabajador/a de dicha empresa, con DNI/NIE ' + bold(p.dni) + ', categoría profesional ' + bold(p.categoria) + ' y adscrito/a a la sección de ' + bold(p.seccion) + ', mediante la presente:';
+          summaryItems = [
+            { k: 'Contingencia solicitada', v: destino },
+            { k: 'Fecha del hecho causante', v: fechaAcc }
+          ];
+          if (d.fechaBaja) summaryItems.push({ k: 'Inicio baja IT', v: formatLongDate(d.fechaBaja) });
+          if (puestoHor) summaryItems.push({ k: 'Puesto y horario', v: puestoHor, full: !d.fechaBaja });
+
+          expone = [
+            'Que actualmente me encuentro en situación de Incapacidad Temporal por Enfermedad Común' + bajaTxt + '.',
+            'Que es mi pretensión iniciar ante el Instituto Nacional de la Seguridad Social (INSS) el procedimiento de Solicitud de Cambio de Contingencias de Enfermedad Común a ' + destino + '.',
+            'Que entre la documentación a presentar en el INSS para dicha solicitud de Cambio de Contingencias se me solicita «informe de la empresa donde se especifique la actividad del trabajador/a, así como las circunstancias concurrentes en la fecha del posible accidente (horario de trabajo, categoría profesional)».',
+            cuarto
+          ];
+          solicitaLabel = 'POR TODO ELLO, SOLICITO';
+          solicita = [
+            'Que se me realice y entregue el informe anteriormente mencionado a la mayor brevedad posible para su presentación ante el INSS.'
+          ];
+          closing = 'Sin otro particular y esperando sea atendida mi solicitud, reciban un cordial saludo.';
+        } else if (model.id === 'info_sindical') {
+          const calidad = val('calidad', 'Delegado/a de la Sección Sindical de ELA / Miembro del Comité de Empresa');
+          const fundamento = val('fundamento', '');
+          const plazo = val('plazo', '');
+          const expRaw = val('exposicion', '[Exposición / Motivo de la solicitud]');
+          const petRaw = val('peticion', '[Información o petición concreta]');
+
+          subject = val('asunto', 'Solicitud de información sindical');
+          introHtml = 'D./D.ª ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', actuando en calidad de ' + bold(calidad) + (fundamento ? ', al amparo de ' + escapeHtml(fundamento) : '') + ', mediante el presente escrito:';
+          summaryItems = [
+            { k: 'Representación', v: calidad, full: true }
+          ];
+          if (plazo) summaryItems.push({ k: 'Plazo de respuesta solicitado', v: plazo, full: true });
+
+          expone = expRaw.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+          solicita = petRaw.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+          if (plazo) {
+            solicita.push('Que la documentación o respuesta solicitada sea facilitada en el plazo máximo de ' + plazo + '.');
+          }
+          leftSigTitle = 'LA REPRESENTACIÓN SINDICAL';
+          signerName = p.nombre;
+          signerSub = calidad;
+          closing = 'Sin otro particular y quedando a la espera de su respuesta por escrito, reciban un cordial saludo.';
+        }
+
+        const exponePoints = expone.map(function (text, idx) {
+          return {
+            lead: ordinals[idx] || ((idx + 1) + '.—'),
+            text: text
+          };
+        });
+
+        return {
+          recipientLines: recipientLines,
+          subject: subject,
+          introHtml: introHtml,
+          summaryItems: summaryItems,
+          exponeLabel: exponeLabel,
+          exponePoints: exponePoints,
+          solicitaLabel: solicitaLabel,
+          solicita: solicita,
+          closing: closing,
+          leftSigTitle: leftSigTitle,
+          signerName: signerName,
+          signerSub: signerSub,
+          profile: p,
+          model: model
+        };
+      }
+
+      // ========================================================================
+      // RENDERIZADO DE VISTA PREVIA: ESCRITOS FORMALES
+      // ========================================================================
+      function renderLetterPreview() {
+        const doc = buildLetterData();
+        const logoHtml = state.logoDataUrl
+          ? '<div class="doc-logo-top"><img src="' + state.logoDataUrl + '" alt="Logo ELA" class="doc-logo-img"></div>'
+          : '';
+
+        const summaryHtml = doc.summaryItems.length
+          ? '<div class="doc-summary-box">' +
+              doc.summaryItems.map(function (item) {
+                return '<div class="doc-summary-item' + (item.full ? ' full' : '') + '">' +
+                  '<span class="doc-summary-k">' + escapeHtml(item.k) + '</span>' +
+                  '<span class="doc-summary-v">' + escapeHtml(item.v) + '</span>' +
+                '</div>';
+              }).join('') +
+            '</div>'
+          : '';
+
+        const exponeHtml = doc.exponePoints.map(function (pt) {
+          return '<div class="doc-point"><span class="doc-point-lead">' + escapeHtml(pt.lead) + '</span>' + escapeHtml(pt.text) + '</div>';
+        }).join('');
+
+        const solicitaHtml = doc.solicita.map(function (item) {
+          return '<p>' + escapeHtml(item) + '</p>';
+        }).join('');
+
+        const editableAttr = state.manualMode ? ' contenteditable="true" spellcheck="true"' : '';
+        const editableClass = state.manualMode ? ' is-editable' : '';
+
+        const html =
+          '<article class="a4-sheet' + editableClass + '" id="letterSheet"' + editableAttr + '>' +
+            logoHtml +
+            '<div class="doc-date-line">' + FIXED_CITY + ', a ' + escapeHtml(doc.profile.fechaLarga) + '</div>' +
+            '<div class="doc-recipient">' +
+              '<div class="doc-recipient-l1">' + escapeHtml(doc.recipientLines[0]) + '</div>' +
+              '<div class="doc-recipient-l2">' + escapeHtml(doc.recipientLines[1]) + '</div>' +
+              '<div class="doc-recipient-l3">' + escapeHtml(doc.recipientLines[2]) + '</div>' +
+            '</div>' +
+            '<div class="doc-subject"><span class="doc-subject-tag">ASUNTO:</span> ' + escapeHtml(doc.subject) + '</div>' +
+            '<div class="doc-body">' +
+              '<p class="doc-intro">' + doc.introHtml + '</p>' +
+              summaryHtml +
+              '<div class="doc-section-heading"><span>' + escapeHtml(doc.exponeLabel) + '</span></div>' +
+              '<div class="doc-points">' + exponeHtml + '</div>' +
+              '<div class="doc-section-heading"><span>' + escapeHtml(doc.solicitaLabel) + '</span></div>' +
+              '<div class="doc-solicita-box">' + solicitaHtml + '</div>' +
+              '<p class="doc-closing">' + escapeHtml(doc.closing) + '</p>' +
+            '</div>' +
+            '<div class="doc-signatures">' +
+              '<div class="sig-col">' +
+                '<div class="sig-col-title">' + escapeHtml(doc.leftSigTitle) + '</div>' +
+                '<div class="sig-col-space"></div>' +
+                '<div class="sig-col-line"><strong>' + escapeHtml(doc.signerName) + '</strong><br>' + escapeHtml(doc.signerSub) + '</div>' +
+              '</div>' +
+              '<div class="sig-col">' +
+                '<div class="sig-col-title">RECIBÍ LA EMPRESA</div>' +
+                '<div class="sig-col-space"></div>' +
+                '<div class="sig-col-line">Fecha, firma y sello de recepción<br>____ / ____ / 202__</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="doc-duplicate-note">Documento emitido por duplicado ejemplar (original para la empresa y copia sellada para la persona interesada).</div>' +
+          '</article>';
+
+        if ($('printDocument')) {
+          $('printDocument').innerHTML = html;
+        }
+      }
+
+      // ========================================================================
+      // LÓGICA Y VISTA PREVIA DEL PARTE OFICIAL FI.SIG.PRL.007
+      // ========================================================================
+      function evaluatePrlDorso() {
+        const txt = state.prl.condicion || '';
+        const charCount = txt.length;
+        const lineBreaks = (txt.match(/\n/g) || []).length;
+        const lineCount = txt ? lineBreaks + 1 : 0;
+        const autoDorso = charCount > 260 || lineBreaks > 4;
+        const isDorso = state.prl.forceDorso || autoDorso;
+        state.prl.isDorso = isDorso;
+
+        if ($('prlCounts')) {
+          $('prlCounts').textContent = charCount + ' caracteres · ' + lineCount + (lineCount === 1 ? ' línea' : ' líneas');
+        }
+        if ($('prlOverflowMeter')) {
+          $('prlOverflowMeter').classList.toggle('is-dorso', isDorso);
+        }
+        if ($('prlOverflowStatus')) {
+          if (state.prl.forceDorso) {
+            $('prlOverflowStatus').textContent = 'Dorso forzado manualmente (Página 2)';
+          } else if (autoDorso) {
+            $('prlOverflowStatus').textContent = 'Pasa automáticamente al dorso (Página 2)';
+          } else {
+            $('prlOverflowStatus').textContent = 'Cabe en Página 1';
+          }
+        }
+      }
+
+      function renderPrlPreview() {
+        evaluatePrlDorso();
+        const p = state.prl;
+        const fechaFmt = formatShortDate(p.fecha);
+        const totalPages = p.isDorso ? 2 : 1;
+
+        const condCellHtml = p.isDorso
+          ? '<div class="prl-dorso-notice">Descripción al dorso</div>'
+          : '<div class="prl-val">' + escapeHtml(p.condicion) + '</div>';
+
+        const sigHtml = p.sigDataUrl
+          ? '<img src="' + p.sigDataUrl + '" alt="Firma comunicante" class="prl-sig-img">'
+          : '<div style="height:34px;"></div>';
+
+        const page1 =
+          '<article class="prl-sheet">' +
+            '<table class="prl-table">' +
+              '<colgroup><col style="width:27%;"><col style="width:23%;"><col style="width:25%;"><col style="width:25%;"></colgroup>' +
+              '<tr>' +
+                '<td><strong>Documento Nº:</strong> FI.SIG.PRL.007</td>' +
+                '<td colspan="2" rowspan="2" style="vertical-align:middle;">' +
+                  '<div class="prl-hdr-title">COMUNICADO DE RIESGO</div>' +
+                  '<div class="prl-hdr-sub">Fecha Efectiva: 02/03/2014 &nbsp;&nbsp;&nbsp;&nbsp; Página 1 de ' + totalPages + '</div>' +
+                '</td>' +
+                '<td rowspan="2" class="prl-hdr-dhl">DHL SUPPLY CHAIN</td>' +
+              '</tr>' +
+              '<tr><td><strong>Rev.:</strong> 4</td></tr>' +
+              '<tr><td colspan="4" class="prl-sec-band">A cumplimentar por el COMUNICANTE DEL RIESGO. Después, entregar al mando jerárquico inmediato.</td></tr>' +
+              '<tr>' +
+                '<td colspan="2"><span class="prl-lbl">Nombre del COMUNICANTE:</span><div class="prl-val">' + escapeHtml(p.nombre) + '</div></td>' +
+                '<td><span class="prl-lbl">Departamento/Área/Sección</span><div class="prl-val">' + escapeHtml(p.depto) + '</div></td>' +
+                '<td><span class="prl-lbl">Fecha</span><div class="prl-val">' + escapeHtml(fechaFmt) + '</div></td>' +
+              '</tr>' +
+              '<tr><td colspan="4"><span class="prl-lbl">Centro de Trabajo:</span><div class="prl-val">' + escapeHtml(p.centro) + '</div></td></tr>' +
+              '<tr>' +
+                '<td colspan="2" rowspan="4" class="prl-cond-cell"><span class="prl-lbl">Condición peligrosa o acto inseguro observada</span>' + condCellHtml + '</td>' +
+                '<td colspan="2" style="height:34px;"><span class="prl-lbl">Lugar/puesto de trabajo del riesgo</span><div class="prl-val">' + escapeHtml(p.lugar) + '</div></td>' +
+              '</tr>' +
+              '<tr><td colspan="2" style="height:34px;"><span class="prl-lbl">Otros puestos a los que afecta este riesgo</span><div class="prl-val">' + escapeHtml(p.otros) + '</div></td></tr>' +
+              '<tr><td colspan="2" style="height:38px;"><span class="prl-lbl">¿Puede sugerir una solución?</span><div class="prl-val">' + escapeHtml(p.solucion) + '</div></td></tr>' +
+              '<tr><td colspan="2" style="height:44px;"><span class="prl-lbl">Firma del Comunicante</span>' + sigHtml + '</td></tr>' +
+              '<tr><td colspan="4" class="prl-sec-band">A cumplimentar por el MANDO JERÁRQUICO INMEDIATO. Después, entregar al Coordinador de Prevención. Si es el caso el Jefe de Turno hará llegar este documento, en el menor plazo posible, al Coordinador de Prevención de Riesgos Laborales.</td></tr>' +
+              '<tr>' +
+                '<td colspan="2" style="height:34px;"><span class="prl-lbl">Nombre del MANDO JERÁRQUICO INMEDIATO</span></td>' +
+                '<td style="height:34px;"><span class="prl-lbl">Firma</span></td>' +
+                '<td style="height:34px;"><span class="prl-lbl">Fecha</span></td>' +
+              '</tr>' +
+              '<tr><td colspan="4" class="prl-sec-band">A cumplimentar por el Coordinador de Prevención del Centro de Trabajo. Después, entregará copia al Responsable designado para la implantación de la acción correctiva.</td></tr>' +
+              '<tr>' +
+                '<td colspan="2" style="height:48px;"><span class="prl-lbl">Valoración de la clase de riesgo</span><div style="margin-top:6px;">☐ A (Muy Grave) &nbsp;&nbsp; ☐ B (Grave) &nbsp;&nbsp; ☐ C (Leve)</div></td>' +
+                '<td colspan="2" style="height:48px;"><div style="display:flex;justify-content:space-between;"><span class="prl-lbl">Convocada reunión de análisis</span><span class="prl-lbl">Nº Reg.</span></div><div style="margin-top:3px;line-height:1.45;">☐ Inmediato<br>☐ En fecha: ______________________<br>☐ No procede</div></td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td colspan="2" style="height:42px;"><span class="prl-lbl">Delegados de Prevención del Comité de S y S convocados</span><div style="margin-top:6px;">Srs: _____________________________________</div></td>' +
+                '<td colspan="2" style="height:42px;"><span class="prl-lbl">Responsable de Departamento convocado</span><div style="margin-top:6px;">Sr: ______________________________________</div></td>' +
+              '</tr>' +
+              '<tr><td colspan="4" style="height:64px;"><span class="prl-lbl">Medida correctiva a implantar, o explicación al comunicante si la medida ya está planificada o en fase de solución.</span></td></tr>' +
+              '<tr>' +
+                '<td colspan="2" style="height:34px;"><span class="prl-lbl">Responsable de la implantación (mencionar nombre)</span></td>' +
+                '<td colspan="2" style="height:34px;"><span class="prl-lbl">Fecha límite implantación de la acción correctiva</span></td>' +
+              '</tr>' +
+              '<tr><td colspan="4" class="prl-sec-band">A cumplimentar por el Coordinador de Prevención de Riesgos Laborales. En caso de tener que reconsiderar la acción propuesta, se volverá al cuadro anterior. En caso satisfactorio y cierre, se entregará copia al COMUNICANTE DEL RIESGO.</td></tr>' +
+              '<tr>' +
+                '<td colspan="2" style="height:54px;"><span class="prl-lbl">Efectividad de la acción correctiva implantada</span><div style="margin-top:3px;line-height:1.45;">☐ Elimina el riesgo completamente<br>☐ Elimina el riesgo parcialmente<br>☐ Debe reconsiderarse la acción propuesta</div></td>' +
+                '<td style="height:54px;"><span class="prl-lbl">Cierre del comunicado</span><div style="margin-top:6px;line-height:1.5;">☐ SI<br>☐ NO</div></td>' +
+                '<td style="height:54px;"><span class="prl-lbl">Firma</span><div style="height:18px;"></div><span class="prl-lbl">Fecha</span></td>' +
+              '</tr>' +
+            '</table>' +
+            '<div class="prl-legal">Este documento contiene información secreta confidencial y de marca registrada de DSC, a la cuál usted tiene acceso como condición de empleado. La revelación de esta información está absolutamente prohibida sin la expresa autorización por escrito de DSC.</div>' +
+          '</article>';
+
+        let page2 = '';
+        if (p.isDorso) {
+          page2 =
+            '<article class="prl-sheet">' +
+              '<table class="prl-table">' +
+                '<colgroup><col style="width:27%;"><col style="width:23%;"><col style="width:25%;"><col style="width:25%;"></colgroup>' +
+                '<tr>' +
+                  '<td><strong>Documento Nº:</strong> FI.SIG.PRL.007</td>' +
+                  '<td colspan="2" rowspan="2" style="vertical-align:middle;"><div class="prl-hdr-title">COMUNICADO DE RIESGO — DORSO</div><div class="prl-hdr-sub">Fecha Efectiva: 02/03/2014 &nbsp;&nbsp;&nbsp;&nbsp; Página 2 de 2</div></td>' +
+                  '<td rowspan="2" class="prl-hdr-dhl">DHL SUPPLY CHAIN</td>' +
+                '</tr>' +
+                '<tr><td><strong>Rev.:</strong> 4</td></tr>' +
+                '<tr><td colspan="4" class="prl-sec-band">DATOS IDENTIFICATIVOS DEL COMUNICADO (CONTINUACIÓN AL DORSO)</td></tr>' +
+                '<tr>' +
+                  '<td colspan="2"><span class="prl-lbl">Comunicante:</span><div class="prl-val">' + escapeHtml(p.nombre) + '</div></td>' +
+                  '<td><span class="prl-lbl">Departamento/Área/Sección:</span><div class="prl-val">' + escapeHtml(p.depto) + '</div></td>' +
+                  '<td><span class="prl-lbl">Fecha:</span><div class="prl-val">' + escapeHtml(fechaFmt) + '</div></td>' +
+                '</tr>' +
+                '<tr><td colspan="4"><span class="prl-lbl">Lugar/puesto de trabajo del riesgo:</span><div class="prl-val">' + escapeHtml(p.lugar) + '</div></td></tr>' +
+              '</table>' +
+              '<div class="prl-dorso-box"><div style="font-weight:800;text-transform:uppercase;font-size:10.5px;margin-bottom:8px;border-bottom:1px solid #000;padding-bottom:4px;">Descripción íntegra — Condición peligrosa o acto inseguro observada:</div>' + escapeHtml(p.condicion) + '</div>' +
+              '<div class="prl-legal" style="margin-top:10px;">Este documento contiene información secreta confidencial y de marca registrada de DSC, a la cuál usted tiene acceso como condición de empleado. La revelación de esta información está absolutamente prohibida sin la expresa autorización por escrito de DSC.</div>' +
+            '</article>';
+        }
+
+        if ($('printDocument')) {
+          $('printDocument').innerHTML = page1 + page2;
+        }
+      }
+
+      // ========================================================================
+      // RENDERIZADO DE CONTROLES Y CAMBIO DE MODELO
+      // ========================================================================
+      function renderModelsList() {
+        const container = $('modelsContainer');
+        if (!container) return;
+        const list = MODELS.filter(function (m) { return m.group === state.activeGroup; });
+        container.innerHTML = list.map(function (m) {
+          const active = m.id === state.activeModelId ? ' active' : '';
+          const accent = m.isPRL ? ' prl-accent' : '';
+          return '<button type="button" class="model-btn' + active + accent + '" data-model="' + m.id + '">' +
+            '<span class="model-name">' + escapeHtml(m.name) + '</span>' +
+            '<span class="model-law">' + escapeHtml(m.law) + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderSpecificFields() {
+        const model = getActiveModel();
+        if (model.isPRL) return;
+        const container = $('specificFields');
+        if (!container) return;
+        if ($('specificTitle')) $('specificTitle').textContent = '3. Detalles: ' + model.name;
+        const data = state.modelData[model.id] || {};
+
+        container.innerHTML = model.fields.map(function (f) {
+          const val = data[f.id] !== undefined ? data[f.id] : '';
+          const spanClass = f.span === 2 ? ' span-2' : '';
+          if (f.type === 'select') {
+            const opts = f.options.map(function (o) {
+              const sel = val === o ? ' selected' : '';
+              return '<option value="' + escapeHtml(o) + '"' + sel + '>' + escapeHtml(o) + '</option>';
+            }).join('');
+            return '<div class="field' + spanClass + '"><label for="sf_' + f.id + '">' + escapeHtml(f.label) + '</label><select id="sf_' + f.id + '" data-field="' + f.id + '">' + opts + '</select></div>';
+          }
+          if (f.type === 'textarea') {
+            return '<div class="field' + spanClass + '"><label for="sf_' + f.id + '">' + escapeHtml(f.label) + '</label><textarea id="sf_' + f.id + '" data-field="' + f.id + '" placeholder="' + escapeHtml(f.placeholder || '') + '">' + escapeHtml(val) + '</textarea></div>';
+          }
+          return '<div class="field' + spanClass + '"><label for="sf_' + f.id + '">' + escapeHtml(f.label) + '</label><input type="' + f.type + '" id="sf_' + f.id + '" data-field="' + f.id + '" value="' + escapeHtml(val) + '" placeholder="' + escapeHtml(f.placeholder || '') + '"></div>';
+        }).join('');
+      }
+
+      function renderPreview() {
+        const model = getActiveModel();
+        if (model.isPRL) {
+          renderPrlPreview();
+        } else {
+          renderLetterPreview();
+        }
+      }
+
+      function selectModel(modelId) {
+        state.activeModelId = modelId;
+        const model = getActiveModel();
+        const isPRL = model.isPRL;
+
+        if ($('quickLetter')) $('quickLetter').classList.toggle('hidden', isPRL);
+        if ($('quickPRL')) $('quickPRL').classList.toggle('hidden', !isPRL);
+        if ($('cardLetterDetails')) $('cardLetterDetails').classList.toggle('hidden', isPRL);
+        if ($('cardPrlDetails')) $('cardPrlDetails').classList.toggle('hidden', !isPRL);
+        if ($('cardManualEdit')) $('cardManualEdit').classList.toggle('hidden', isPRL);
+        if ($('exportBarLetter')) $('exportBarLetter').classList.toggle('hidden', isPRL);
+        if ($('exportBarPRL')) $('exportBarPRL').classList.toggle('hidden', !isPRL);
+        if ($('previewTitle')) $('previewTitle').textContent = isPRL ? 'Vista previa FI.SIG.PRL.007 (A4)' : 'Vista previa oficial (A4)';
+
+        if (isPRL) {
+          syncPrlFromProfile();
+        } else if (state.manualMode) {
+          state.manualMode = false;
+          if ($('toggleManual')) $('toggleManual').checked = false;
+          if ($('manualBanner')) $('manualBanner').classList.add('hidden');
+        }
+
+        renderModelsList();
+        renderSpecificFields();
+        renderPreview();
+      }
+
+      // ========================================================================
+      // FIRMA TÁCTIL (POINTER EVENTS: RATÓN Y DEDO)
+      // ========================================================================
+      function initSignaturePad() {
+        const canvas = $('sigCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        let drawing = false;
+
+        function getPoint(e) {
+          const rect = canvas.getBoundingClientRect();
+          return {
+            x: (e.clientX - rect.left) * (canvas.width / rect.width),
+            y: (e.clientY - rect.top) * (canvas.height / rect.height)
+          };
+        }
+
+        canvas.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          drawing = true;
+          if (canvas.setPointerCapture) {
+            try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          const pt = getPoint(e);
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y);
+        });
+
+        canvas.addEventListener('pointermove', function (e) {
+          if (!drawing) return;
+          e.preventDefault();
+          const pt = getPoint(e);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+        });
+
+        function endDraw() {
+          if (!drawing) return;
+          drawing = false;
+          state.prl.sigDataUrl = canvas.toDataURL('image/png');
+          renderPrlPreview();
+        }
+
+        canvas.addEventListener('pointerup', endDraw);
+        canvas.addEventListener('pointercancel', endDraw);
+      }
+
+      function clearSignature() {
+        const canvas = $('sigCanvas');
+        if (canvas) {
+          canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+        }
+        state.prl.sigDataUrl = '';
+        renderPrlPreview();
+      }
+
+      // ========================================================================
+      // GENERADOR PDF 1.4 NATIVO (ALTA RESOLUCIÓN EN CANVAS + TILDES + FIRMA)
+      // ========================================================================
+      function wrapCanvasText(ctx, text, maxW) {
+        const paragraphs = String(text || '').split(/\r?\n/);
+        const lines = [];
+        paragraphs.forEach(function (par) {
+          const words = par.trim().split(/\s+/).filter(Boolean);
+          if (!words.length) {
+            lines.push('');
+            return;
+          }
+          let cur = '';
+          words.forEach(function (w) {
+            const test = cur ? cur + ' ' + w : w;
+            if (ctx.measureText(test).width <= maxW) {
+              cur = test;
+            } else {
+              if (cur) lines.push(cur);
+              cur = w;
+            }
+          });
+          if (cur) lines.push(cur);
+        });
+        return lines;
+      }
+
+      function drawPrlPageToCanvas(pageNum, totalPages, sigImg) {
+        const p = state.prl;
+        const fechaFmt = formatShortDate(p.fecha);
+        const W = 1240;
+        const H = 1754;
+        const c = document.createElement('canvas');
+        c.width = W;
+        c.height = H;
+        const ctx = c.getContext('2d');
+
+        // Fondo blanco
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#000000';
+        ctx.fillStyle = '#000000';
+        ctx.textBaseline = 'top';
+
+        const L = 70;
+        const TW = W - 140; // 1100 px
+
+        function box(x, y, w, h, fill) {
+          if (fill) {
+            ctx.fillStyle = fill;
+            ctx.fillRect(x, y, w, h);
+          }
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x, y, w, h);
+          ctx.fillStyle = '#000000';
+        }
+
+        function drawWrapped(text, x, y, maxW, font, lh, maxLines) {
+          ctx.font = font;
+          ctx.fillStyle = '#000000';
+          const lines = wrapCanvasText(ctx, text, maxW).slice(0, maxLines);
+          lines.forEach(function (ln, idx) {
+            ctx.fillText(ln, x, y + idx * lh);
+          });
+        }
+
+        // Cabecera común
+        box(L, 70, 300, 50);
+        ctx.font = 'bold 18px Arial, sans-serif';
+        ctx.fillText('Documento Nº: FI.SIG.PRL.007', L + 12, 86);
+        box(L, 120, 300, 50);
+        ctx.fillText('Rev.: 4', L + 12, 136);
+
+        box(L + 300, 70, 520, 100);
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 26px Arial, sans-serif';
+        ctx.fillText(pageNum === 1 ? 'COMUNICADO DE RIESGO' : 'COMUNICADO DE RIESGO — DORSO', L + 560, 92);
+        ctx.font = '18px Arial, sans-serif';
+        ctx.fillText('Fecha Efectiva: 02/03/2014      Página ' + pageNum + ' de ' + totalPages, L + 560, 132);
+
+        box(L + 820, 70, 280, 100);
+        ctx.font = 'bold 22px Arial, sans-serif';
+        ctx.fillText('DHL SUPPLY CHAIN', L + 960, 108);
+        ctx.textAlign = 'left';
+
+        if (pageNum === 1) {
+          // Sección 1
+          box(L, 170, TW, 38, '#e5e7eb');
+          ctx.font = 'bold 16.5px Arial, sans-serif';
+          ctx.fillText('A cumplimentar por el COMUNICANTE DEL RIESGO. Después, entregar al mando jerárquico inmediato.', L + 12, 181);
+
+          box(L, 208, 550, 66);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Nombre del COMUNICANTE:', L + 12, 217);
+          drawWrapped(p.nombre, L + 12, 240, 526, '19px Arial, sans-serif', 22, 1);
+
+          box(L + 550, 208, 320, 66);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Departamento/Área/Sección', L + 562, 217);
+          drawWrapped(p.depto, L + 562, 240, 296, '19px Arial, sans-serif', 22, 1);
+
+          box(L + 870, 208, 230, 66);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Fecha', L + 882, 217);
+          drawWrapped(fechaFmt, L + 882, 240, 206, '19px Arial, sans-serif', 22, 1);
+
+          box(L, 274, TW, 60);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Centro de Trabajo:', L + 12, 283);
+          drawWrapped(p.centro, L + 12, 305, TW - 24, '19px Arial, sans-serif', 22, 1);
+
+          // Bloque condición + 4 cajas derechas
+          box(L, 334, 550, 356);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Condición peligrosa o acto inseguro observada', L + 12, 344);
+          if (p.isDorso) {
+            ctx.font = 'italic bold 21px Arial, sans-serif';
+            ctx.fillText('Descripción al dorso', L + 12, 385);
+          } else {
+            drawWrapped(p.condicion, L + 12, 370, 526, '18.5px Arial, sans-serif', 24, 12);
+          }
+
+          box(L + 550, 334, 550, 84);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Lugar/puesto de trabajo del riesgo', L + 562, 344);
+          drawWrapped(p.lugar, L + 562, 368, 526, '18px Arial, sans-serif', 21, 2);
+
+          box(L + 550, 418, 550, 84);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Otros puestos a los que afecta este riesgo', L + 562, 428);
+          drawWrapped(p.otros, L + 562, 452, 526, '18px Arial, sans-serif', 21, 2);
+
+          box(L + 550, 502, 550, 92);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('¿Puede sugerir una solución?', L + 562, 512);
+          drawWrapped(p.solucion, L + 562, 536, 526, '18px Arial, sans-serif', 21, 2);
+
+          box(L + 550, 594, 550, 96);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Firma del Comunicante', L + 562, 604);
+          if (sigImg) {
+            const maxSW = 260;
+            const maxSH = 60;
+            const ratio = Math.min(maxSW / sigImg.width, maxSH / sigImg.height);
+            ctx.drawImage(sigImg, L + 570, 624, sigImg.width * ratio, sigImg.height * ratio);
+          }
+
+          // Sección 2
+          box(L, 690, TW, 58, '#e5e7eb');
+          drawWrapped('A cumplimentar por el MANDO JERÁRQUICO INMEDIATO. Después, entregar al Coordinador de Prevención. Si es el caso el Jefe de Turno hará llegar este documento, en el menor plazo posible, al Coordinador de Prevención de Riesgos Laborales.', L + 12, 700, TW - 24, 'bold 15.5px Arial, sans-serif', 20, 2);
+
+          box(L, 748, 550, 72);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Nombre del MANDO JERÁRQUICO INMEDIATO', L + 12, 758);
+          box(L + 550, 748, 320, 72);
+          ctx.fillText('Firma', L + 562, 758);
+          box(L + 870, 748, 230, 72);
+          ctx.fillText('Fecha', L + 882, 758);
+
+          // Sección 3
+          box(L, 820, TW, 54, '#e5e7eb');
+          drawWrapped('A cumplimentar por el Coordinador de Prevención del Centro de Trabajo. Después, entregará copia al Responsable designado para la implantación de la acción correctiva.', L + 12, 829, TW - 24, 'bold 15.5px Arial, sans-serif', 20, 2);
+
+          box(L, 874, 550, 118);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Valoración de la clase de riesgo', L + 12, 884);
+          ctx.font = '18px Arial, sans-serif';
+          ctx.fillText('☐ A (Muy Grave)     ☐ B (Grave)     ☐ C (Leve)', L + 18, 932);
+
+          box(L + 550, 874, 550, 118);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Convocada reunión de análisis                                  Nº Reg.', L + 562, 884);
+          ctx.font = '17.5px Arial, sans-serif';
+          ctx.fillText('☐ Inmediato', L + 562, 912);
+          ctx.fillText('☐ En fecha: __________________________', L + 562, 938);
+          ctx.fillText('☐ No procede', L + 562, 964);
+
+          box(L, 992, 550, 92);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Delegados de Prevención del Comité de S y S convocados', L + 12, 1002);
+          ctx.font = '17px Arial, sans-serif';
+          ctx.fillText('Srs: ____________________________________________', L + 12, 1044);
+
+          box(L + 550, 992, 550, 92);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Responsable de Departamento convocado', L + 562, 1002);
+          ctx.font = '17px Arial, sans-serif';
+          ctx.fillText('Sr: _____________________________________________', L + 562, 1044);
+
+          box(L, 1084, TW, 154);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Medida correctiva a implantar, o explicación al comunicante si la medida ya está planificada o en fase de solución.', L + 12, 1094);
+
+          box(L, 1238, 550, 74);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Responsable de la implantación (mencionar nombre)', L + 12, 1248);
+          box(L + 550, 1238, 550, 74);
+          ctx.fillText('Fecha límite implantación de la acción correctiva', L + 562, 1248);
+
+          // Sección 4
+          box(L, 1312, TW, 58, '#e5e7eb');
+          drawWrapped('A cumplimentar por el Coordinador de Prevención de Riesgos Laborales. En caso de tener que reconsiderar la acción propuesta, se volverá al cuadro anterior. En caso satisfactorio y cierre, se entregará copia al COMUNICANTE DEL RIESGO.', L + 12, 1321, TW - 24, 'bold 15px Arial, sans-serif', 20, 2);
+
+          box(L, 1370, 550, 132);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Efectividad de la acción correctiva implantada', L + 12, 1380);
+          ctx.font = '17.5px Arial, sans-serif';
+          ctx.fillText('☐ Elimina el riesgo completamente', L + 16, 1412);
+          ctx.fillText('☐ Elimina el riesgo parcialmente', L + 16, 1440);
+          ctx.fillText('☐ Debe reconsiderarse la acción propuesta', L + 16, 1468);
+
+          box(L + 550, 1370, 275, 132);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Cierre del comunicado', L + 562, 1380);
+          ctx.font = '18px Arial, sans-serif';
+          ctx.fillText('☐ SI', L + 570, 1418);
+          ctx.fillText('☐ NO', L + 570, 1452);
+
+          box(L + 825, 1370, 275, 132);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Firma', L + 837, 1380);
+          ctx.fillText('Fecha', L + 837, 1450);
+
+          // Pie legal DSC
+          drawWrapped('Este documento contiene información secreta confidencial y de marca registrada de DSC, a la cuál usted tiene acceso como condición de empleado. La revelación de esta información está absolutamente prohibida sin la expresa autorización por escrito de DSC.', L, 1524, TW, '14px Arial, sans-serif', 19, 3);
+        } else {
+          // Página 2: Dorso
+          box(L, 170, TW, 38, '#e5e7eb');
+          ctx.font = 'bold 16.5px Arial, sans-serif';
+          ctx.fillText('DATOS IDENTIFICATIVOS DEL COMUNICADO (CONTINUACIÓN AL DORSO)', L + 12, 181);
+
+          box(L, 208, 550, 62);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Comunicante:', L + 12, 217);
+          drawWrapped(p.nombre, L + 12, 238, 526, '19px Arial, sans-serif', 22, 1);
+
+          box(L + 550, 208, 320, 62);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Departamento/Área/Sección:', L + 562, 217);
+          drawWrapped(p.depto, L + 562, 238, 296, '19px Arial, sans-serif', 22, 1);
+
+          box(L + 870, 208, 230, 62);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Fecha:', L + 882, 217);
+          drawWrapped(fechaFmt, L + 882, 238, 206, '19px Arial, sans-serif', 22, 1);
+
+          box(L, 270, TW, 60);
+          ctx.font = 'bold 15px Arial, sans-serif';
+          ctx.fillText('Lugar/puesto de trabajo del riesgo:', L + 12, 279);
+          drawWrapped(p.lugar, L + 12, 300, TW - 24, '19px Arial, sans-serif', 22, 1);
+
+          box(L, 350, TW, 1140);
+          ctx.font = 'bold 18px Arial, sans-serif';
+          ctx.fillText('DESCRIPCIÓN ÍNTEGRA — CONDICIÓN PELIGROSA O ACTO INSEGURO OBSERVADA:', L + 20, 372);
+          ctx.beginPath();
+          ctx.moveTo(L + 20, 400);
+          ctx.lineTo(L + TW - 20, 400);
+          ctx.stroke();
+          drawWrapped(p.condicion, L + 20, 420, TW - 40, '21px Arial, sans-serif', 30, 34);
+
+          drawWrapped('Este documento contiene información secreta confidencial y de marca registrada de DSC, a la cuál usted tiene acceso como condición de empleado. La revelación de esta información está absolutamente prohibida sin la expresa autorización por escrito de DSC.', L, 1524, TW, '14px Arial, sans-serif', 19, 3);
+        }
+
+        return c;
+      }
+
+      function buildPdfFromJpegCanvases(canvases) {
+        const encoder = new TextEncoder();
+        const chunks = [];
+        let length = 0;
+
+        function pushStr(s) {
+          const bytes = encoder.encode(s);
+          chunks.push(bytes);
+          length += bytes.length;
+        }
+
+        function pushBytes(b) {
+          chunks.push(b);
+          length += b.length;
+        }
+
+        const jpegPages = canvases.map(function (cv) {
+          const dataUrl = cv.toDataURL('image/jpeg', 0.92);
+          const b64 = dataUrl.split(',')[1];
+          const bin = atob(b64);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) {
+            arr[i] = bin.charCodeAt(i);
+          }
+          return { width: cv.width, height: cv.height, bytes: arr };
+        });
+
+        const totalPages = jpegPages.length;
+        const offsets = [0];
+        pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+        // Obj 1: Catalog, Obj 2: Pages
+        // Por cada página i (0..n-1): Image = 3 + 3*i, Content = 4 + 3*i, Page = 5 + 3*i
+        offsets.push(length);
+        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        const kids = [];
+        for (let i = 0; i < totalPages; i++) {
+          kids.push((5 + 3 * i) + ' 0 R');
+        }
+        offsets.push(length);
+        pushStr('2 0 obj\n<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + totalPages + ' >>\nendobj\n');
+
+        jpegPages.forEach(function (pg, i) {
+          const imgId = 3 + 3 * i;
+          const cntId = 4 + 3 * i;
+          const pagId = 5 + 3 * i;
+
+          offsets.push(length);
+          pushStr(imgId + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + pg.width + ' /Height ' + pg.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + pg.bytes.length + ' >>\nstream\n');
+          pushBytes(pg.bytes);
+          pushStr('\nendstream\nendobj\n');
+
+          const drawCmd = 'q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n';
+          offsets.push(length);
+          pushStr(cntId + ' 0 obj\n<< /Length ' + drawCmd.length + ' >>\nstream\n' + drawCmd + 'endstream\nendobj\n');
+
+          offsets.push(length);
+          pushStr(pagId + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ' + imgId + ' 0 R >> >> /Contents ' + cntId + ' 0 R >>\nendobj\n');
+        });
+
+        const xrefStart = length;
+        const objCount = offsets.length;
+        pushStr('xref\n0 ' + objCount + '\n0000000000 65535 f \n');
+        for (let j = 1; j < objCount; j++) {
+          pushStr(String(offsets[j]).padStart(10, '0') + ' 00000 n \n');
+        }
+        pushStr('trailer\n<< /Size ' + objCount + ' /Root 1 0 R >>\nstartxref\n' + xrefStart + '\n%%EOF');
+
+        return new Blob(chunks, { type: 'application/pdf' });
+      }
+
+      function downloadOfficialPrlPdf() {
+        evaluatePrlDorso();
+        const totalPages = state.prl.isDorso ? 2 : 1;
+
+        function generateWithSig(sigImg) {
+          const canvases = [drawPrlPageToCanvas(1, totalPages, sigImg)];
+          if (state.prl.isDorso) {
+            canvases.push(drawPrlPageToCanvas(2, totalPages, sigImg));
+          }
+          const blob = buildPdfFromJpegCanvases(canvases);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'FI.SIG.PRL.007_Comunicado_Riesgo_' + (state.prl.fecha || getTodayISO()) + '.pdf';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('PDF Oficial descargado (' + totalPages + (totalPages === 1 ? ' hoja A4)' : ' hojas A4)'));
+        }
+
+        if (state.prl.sigDataUrl) {
+          const img = new Image();
+          img.onload = function () { generateWithSig(img); };
+          img.onerror = function () { generateWithSig(null); };
+          img.src = state.prl.sigDataUrl;
+        } else {
+          generateWithSig(null);
+        }
+      }
+
+      // ========================================================================
+      // ACCIONES DE SALIDA: IMPRIMIR LIMPIO, COPIAR Y .DOC
+      // ========================================================================
+      function printCleanPDF() {
+        const originalTitle = document.title;
+        let restored = false;
+        function restoreTitle() {
+          if (!restored) {
+            restored = true;
+            document.title = originalTitle;
+          }
+        }
+        document.title = '';
+        window.addEventListener('afterprint', restoreTitle, { once: true });
+        window.print();
+        setTimeout(restoreTitle, 1200);
+      }
+
+      function copyLetterText() {
+        const sheet = $('letterSheet');
+        const text = sheet ? sheet.innerText : '';
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        showToast(ok ? 'Copiado' : 'No se pudo copiar automáticamente');
+      }
+
+      function downloadWordDoc() {
+        const doc = buildLetterData();
+        const logoWord = state.logoDataUrl
+          ? '<p style="text-align:right;margin:0 0 10px 0;"><img src="' + state.logoDataUrl + '" height="42" alt="Logo ELA"></p>'
+          : '';
+
+        let summaryWord = '';
+        if (doc.summaryItems.length) {
+          summaryWord = '<table width="100%" cellpadding="6" cellspacing="0" style="border-collapse:collapse;background:#f8fcfd;border:1px solid #d7eff3;margin:10px 0 14px 0;">';
+          doc.summaryItems.forEach(function (it) {
+            summaryWord += '<tr><td width="34%" style="font-size:8.5pt;font-weight:bold;text-transform:uppercase;color:#006978;border-bottom:1px solid #e6f4f7;">' + escapeHtml(it.k) + '</td><td style="font-size:9.5pt;color:#111827;border-bottom:1px solid #e6f4f7;">' + escapeHtml(it.v) + '</td></tr>';
+          });
+          summaryWord += '</table>';
+        }
+
+        const exponeWord = doc.exponePoints.map(function (pt) {
+          return '<p style="margin:0 0 8px 0;padding-left:10px;border-left:2px solid #b2ebf2;text-align:justify;"><strong style="color:#006978;">' + escapeHtml(pt.lead) + '</strong> ' + escapeHtml(pt.text) + '</p>';
+        }).join('');
+
+        const solicitaWord = doc.solicita.map(function (s) {
+          return '<p style="margin:0 0 8px 0;padding-left:10px;border-left:2px solid #0097a7;text-align:justify;">' + escapeHtml(s) + '</p>';
+        }).join('');
+
+        const wordHtml =
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+          '<head><meta charset="utf-8"><title>' + escapeHtml(doc.subject) + '</title>' +
+          '<style>' +
+            '@page { size: A4 portrait; margin: 18mm 20mm; }' +
+            'body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.55; color: #1f2937; }' +
+          '</style></head>' +
+          '<body>' +
+            '<div style="border-top:4px solid #0097a7;padding-top:12px;">' +
+              logoWord +
+              '<p style="text-align:right;font-size:9.5pt;color:#4b5563;margin:0 0 14px 0;">' + FIXED_CITY + ', a ' + escapeHtml(doc.profile.fechaLarga) + '</p>' +
+              '<div style="text-align:center;margin:0 0 16px 0;padding-bottom:10px;border-bottom:1.5px solid #b2ebf2;">' +
+                '<div style="font-weight:bold;text-transform:uppercase;font-size:10.2pt;color:#111827;letter-spacing:0.6px;">' + escapeHtml(doc.recipientLines[0]) + '</div>' +
+                '<div style="font-weight:bold;font-size:10.6pt;color:#006978;margin-top:2px;">' + escapeHtml(doc.recipientLines[1]) + '</div>' +
+                '<div style="font-size:9.4pt;color:#4b5563;margin-top:2px;">' + escapeHtml(doc.recipientLines[2]) + '</div>' +
+              '</div>' +
+              '<div style="background:#f2fbfc;border:1px solid #d5f2f6;border-left:4px solid #0097a7;padding:9px 14px;text-align:center;font-weight:bold;font-size:10pt;color:#0f172a;margin:0 0 16px 0;">' +
+                '<span style="color:#006978;">ASUNTO:</span> ' + escapeHtml(doc.subject) +
+              '</div>' +
+              '<p style="text-align:justify;margin:0 0 12px 0;">' + doc.introHtml + '</p>' +
+              summaryWord +
+              '<p style="text-align:center;font-weight:bold;font-size:9.5pt;letter-spacing:1.5px;color:#006978;margin:16px 0 10px 0;border-bottom:1px solid #e2e8f0;padding-bottom:4px;">' + escapeHtml(doc.exponeLabel) + '</p>' +
+              exponeWord +
+              '<p style="text-align:center;font-weight:bold;font-size:9.5pt;letter-spacing:1.5px;color:#006978;margin:16px 0 10px 0;border-bottom:1px solid #e2e8f0;padding-bottom:4px;">' + escapeHtml(doc.solicitaLabel) + '</p>' +
+              solicitaWord +
+              '<p style="text-align:justify;color:#374151;margin:14px 0 24px 0;">' + escapeHtml(doc.closing) + '</p>' +
+              '<table width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;margin-top:20px;">' +
+                '<tr>' +
+                  '<td width="48%" align="center" valign="top">' +
+                    '<div style="font-size:8.5pt;font-weight:bold;color:#006978;letter-spacing:0.8px;">' + escapeHtml(doc.leftSigTitle) + '</div>' +
+                    '<div style="height:48px;">&nbsp;</div>' +
+                    '<div style="border-top:1px solid #94a3b8;padding-top:6px;font-size:9pt;color:#334155;"><strong>' + escapeHtml(doc.signerName) + '</strong><br>' + escapeHtml(doc.signerSub) + '</div>' +
+                  '</td>' +
+                  '<td width="4%">&nbsp;</td>' +
+                  '<td width="48%" align="center" valign="top">' +
+                    '<div style="font-size:8.5pt;font-weight:bold;color:#006978;letter-spacing:0.8px;">RECIBÍ LA EMPRESA</div>' +
+                    '<div style="height:48px;">&nbsp;</div>' +
+                    '<div style="border-top:1px solid #94a3b8;padding-top:6px;font-size:9pt;color:#334155;">Fecha, firma y sello de recepción<br>____ / ____ / 202__</div>' +
+                  '</td>' +
+                '</tr>' +
+              '</table>' +
+              '<p style="margin-top:18px;padding-top:8px;border-top:1px solid #e5e7eb;font-size:8.2pt;color:#6b7280;text-align:center;font-style:italic;">Documento emitido por duplicado ejemplar (original para la empresa y copia sellada para la persona interesada).</p>' +
+            '</div>' +
+          '</body></html>';
+
+        const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'escrito_' + doc.model.id + '_' + getTodayISO() + '.doc';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Archivo .DOC descargado');
+      }
+
+      // ========================================================================
+      // EVENTOS DE INTERFAZ
+      // ========================================================================
+      document.querySelectorAll('.group-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          state.activeGroup = tab.dataset.group;
+          document.querySelectorAll('.group-tab').forEach(function (t) {
+            t.classList.toggle('active', t.dataset.group === state.activeGroup);
+          });
+          const first = MODELS.find(function (m) { return m.group === state.activeGroup; });
+          if (first) selectModel(first.id);
+        });
+      });
+
+      if ($('modelsContainer')) {
+        $('modelsContainer').addEventListener('click', function (e) {
+          const btn = e.target.closest('.model-btn');
+          if (btn) selectModel(btn.dataset.model);
+        });
+      }
+
+      // Listeners de "1. Mis datos"
+      ['fNombre', 'fDni', 'fCategoria', 'fDeptoOtro', 'fFecha'].forEach(function (id) {
+        const el = $(id);
+        if (!el) return;
+        el.addEventListener('input', function () {
+          saveProfileIfChecked();
+          if (id === 'fNombre') {
+            state.prl.nombre = el.value.trim();
+            if ($('prlNombre')) $('prlNombre').value = state.prl.nombre;
+          }
+          if (id === 'fFecha') {
+            state.prl.fecha = el.value;
+            if ($('prlFecha')) $('prlFecha').value = state.prl.fecha;
+          }
+          renderPreview();
+        });
+      });
+
+      if ($('fDepto')) {
+        $('fDepto').addEventListener('change', function () {
+          const v = $('fDepto').value;
+          if ($('wDeptoOtro')) $('wDeptoOtro').classList.toggle('hidden', v !== 'Otro');
+          if (PRL_DEPTS.indexOf(v) !== -1) {
+            state.prl.depto = v;
+            if ($('prlDepto')) $('prlDepto').value = v;
+          }
+          saveProfileIfChecked();
+          renderPreview();
+        });
+      }
+
+      if ($('fTurno')) {
+        $('fTurno').addEventListener('change', function () {
+          saveProfileIfChecked();
+          renderPreview();
+        });
+      }
+
+      if ($('chkRemember')) {
+        $('chkRemember').addEventListener('change', function () {
+          if ($('chkRemember').checked) {
+            saveProfileIfChecked();
+            showToast('Tus datos se recordarán en este móvil');
+          } else {
+            try { localStorage.removeItem(STORAGE_KEYS.PROFILE); } catch (err) {}
+            showToast('Guardado automático desactivado');
+          }
+        });
+      }
+
+      if ($('btnForget')) $('btnForget').addEventListener('click', forgetProfile);
+
+      // Logo ELA
+      if ($('inputLogoFile')) {
+        $('inputLogoFile').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              const maxDim = 340;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                const r = Math.min(maxDim / w, maxDim / h);
+                w = Math.round(w * r);
+                h = Math.round(h * r);
+              }
+              const cv = document.createElement('canvas');
+              cv.width = w;
+              cv.height = h;
+              cv.getContext('2d').drawImage(img, 0, 0, w, h);
+              state.logoDataUrl = cv.toDataURL('image/png');
+              try { localStorage.setItem(STORAGE_KEYS.LOGO, state.logoDataUrl); } catch (err) {}
+              renderPreview();
+              showToast('Logo ELA guardado (visible en escritos)');
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+          $('inputLogoFile').value = '';
+        });
+      }
+
+      if ($('btnRemoveLogo')) {
+        $('btnRemoveLogo').addEventListener('click', function () {
+          state.logoDataUrl = null;
+          try { localStorage.removeItem(STORAGE_KEYS.LOGO); } catch (err) {}
+          renderPreview();
+          showToast('Logo eliminado');
+        });
+      }
+
+      // Listeners campos específicos de escritos
+      if ($('specificFields')) {
+        const onFieldChange = function (e) {
+          const fid = e.target.dataset.field;
+          if (!fid) return;
+          state.modelData[state.activeModelId][fid] = e.target.value;
+          if (!state.manualMode) renderPreview();
+        };
+        $('specificFields').addEventListener('input', onFieldChange);
+        $('specificFields').addEventListener('change', onFieldChange);
+      }
+
+      // Ejemplos y limpieza de escritos
+      if ($('btnLoadExample')) {
+        $('btnLoadExample').addEventListener('click', function () {
+          const model = getActiveModel();
+          if (!model.example) return;
+          state.modelData[model.id] = Object.assign({}, model.example);
+          if ($('fNombre') && !$('fNombre').value.trim()) $('fNombre').value = 'Jon Etxebarria López';
+          if ($('fDni') && !$('fDni').value.trim()) $('fDni').value = '16294810K';
+          state.manualMode = false;
+          if ($('toggleManual')) $('toggleManual').checked = false;
+          if ($('manualBanner')) $('manualBanner').classList.add('hidden');
+          renderSpecificFields();
+          renderPreview();
+          showToast('Ejemplo realista cargado');
+        });
+      }
+
+      if ($('btnClearModel')) {
+        $('btnClearModel').addEventListener('click', function () {
+          const model = getActiveModel();
+          state.modelData[model.id] = {};
+          model.fields.forEach(function (f) {
+            if (f.defaultValue !== undefined) state.modelData[model.id][f.id] = f.defaultValue;
+            else if (f.type === 'select' && f.options && f.options.length > 0) state.modelData[model.id][f.id] = f.options[0];
+          });
+          renderSpecificFields();
+          renderPreview();
+          showToast('Campos limpiados');
+        });
+      }
+
+      // Edición manual directa sobre la hoja A4
+      if ($('toggleManual')) {
+        $('toggleManual').addEventListener('change', function () {
+          state.manualMode = $('toggleManual').checked;
+          if ($('manualBanner')) $('manualBanner').classList.toggle('hidden', !state.manualMode);
+          renderLetterPreview();
+          if (state.manualMode && $('letterSheet')) {
+            $('letterSheet').focus();
+            showToast('Puedes editar cualquier texto directamente en la hoja A4');
+          }
+        });
+      }
+
+      if ($('btnRestoreAuto')) {
+        $('btnRestoreAuto').addEventListener('click', function () {
+          renderLetterPreview();
+          showToast('Texto automático restaurado');
+        });
+      }
+
+      // Listeners del Parte PRL FI.SIG.PRL.007
+      function bindPrlField(id, key) {
+        const el = $(id);
+        if (!el) return;
+        const handler = function () {
+          state.prl[key] = el.value;
+          renderPrlPreview();
+        };
+        el.addEventListener('input', handler);
+        el.addEventListener('change', handler);
+      }
+      bindPrlField('prlNombre', 'nombre');
+      bindPrlField('prlDepto', 'depto');
+      bindPrlField('prlFecha', 'fecha');
+      bindPrlField('prlCentro', 'centro');
+      bindPrlField('prlCondicion', 'condicion');
+      bindPrlField('prlLugar', 'lugar');
+      bindPrlField('prlOtros', 'otros');
+      bindPrlField('prlSolucion', 'solucion');
+
+      if ($('prlForceDorso')) {
+        $('prlForceDorso').addEventListener('change', function () {
+          state.prl.forceDorso = $('prlForceDorso').checked;
+          renderPrlPreview();
+        });
+      }
+
+      if ($('btnClearSig')) $('btnClearSig').addEventListener('click', clearSignature);
+
+      if ($('btnPrlShort')) {
+        $('btnPrlShort').addEventListener('click', function () {
+          state.prl.nombre = ($('fNombre') && $('fNombre').value.trim()) ? $('fNombre').value.trim() : 'Jon Etxebarria López';
+          state.prl.depto = 'Recepciones';
+          state.prl.fecha = getTodayISO();
+          state.prl.centro = FIXED_CENTER_PRL;
+          state.prl.condicion = 'Foco principal fundido sobre el muelle 14, generando zona de sombra en el acceso de transpaletas eléctricas durante el turno de noche.';
+          state.prl.lugar = 'Muelle 14 — Playa de Recepciones';
+          state.prl.otros = 'Carretilleros y personal de verificación de descargas';
+          state.prl.solucion = 'Sustitución inmediata de la luminaria LED y revisión de focos contiguos.';
+          state.prl.forceDorso = false;
+          syncPrlInputs();
+          renderPrlPreview();
+          showToast('Ejemplo corto cargado (1 hoja A4)');
+        });
+      }
+
+      if ($('btnPrlLong')) {
+        $('btnPrlLong').addEventListener('click', function () {
+          state.prl.nombre = ($('fNombre') && $('fNombre').value.trim()) ? $('fNombre').value.trim() : 'Jon Etxebarria López';
+          state.prl.depto = 'Zona U';
+          state.prl.fecha = getTodayISO();
+          state.prl.centro = FIXED_CENTER_PRL;
+          state.prl.condicion =
+            'Durante las últimas dos semanas se viene observando un deterioro progresivo del pavimento en el pasillo principal de acceso a la Zona U (tramo entre columnas C12 y C18), con varios baches de más de 2 cm de profundidad y juntas de dilatación levantadas.\n\n' +
+            'Al circular con carretillas elevadoras y trenes logísticos cargados se producen sacudidas bruscas que comprometen la estabilidad de los contenedores apilados, generan riesgo de caída de material sobre el paso peatonal colindante y provocan vibraciones repetitivas en la zona lumbar de los conductores.\n\n' +
+            'Además, en días de lluvia entra humedad desde el portón cercano, convirtiendo la zona bacheada en un punto deslizante que ya ha provocado dos frenazos bruscos en el turno de tarde. Se solicita inspección urgente y reparación definitiva del firme.';
+          state.prl.lugar = 'Pasillo principal Zona U (columnas C12 a C18)';
+          state.prl.otros = 'Personal de reposición, trenes logísticos y paso peatonal de cambio de turno';
+          state.prl.solucion = 'Señalización provisional inmediata, limitación de velocidad y reparación con resina epoxi industrial.';
+          state.prl.forceDorso = false;
+          syncPrlInputs();
+          renderPrlPreview();
+          showToast('Ejemplo largo cargado (salto automático al dorso)');
+        });
+      }
+
+      if ($('btnPrlClear')) {
+        $('btnPrlClear').addEventListener('click', function () {
+          state.prl.condicion = '';
+          state.prl.lugar = '';
+          state.prl.otros = '';
+          state.prl.solucion = '';
+          state.prl.forceDorso = false;
+          clearSignature();
+          syncPrlInputs();
+          renderPrlPreview();
+          showToast('Parte PRL limpiado');
+        });
+      }
+
+      // Botones de navegación móvil y exportación
+      if ($('btnJumpPreview')) {
+        $('btnJumpPreview').addEventListener('click', function () {
+          if ($('previewSection')) $('previewSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+      if ($('btnBackForm')) {
+        $('btnBackForm').addEventListener('click', function () {
+          if ($('formSection')) $('formSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+      if ($('btnPrintLetter')) $('btnPrintLetter').addEventListener('click', printCleanPDF);
+      if ($('btnPrintPRL')) $('btnPrintPRL').addEventListener('click', printCleanPDF);
+      if ($('btnDownloadPRLPDF')) $('btnDownloadPRLPDF').addEventListener('click', downloadOfficialPrlPdf);
+      if ($('btnCopyText')) $('btnCopyText').addEventListener('click', copyLetterText);
+      if ($('btnDownloadDoc')) $('btnDownloadDoc').addEventListener('click', downloadWordDoc);
+
+      // ========================================================================
+      // INICIALIZACIÓN SEGURA
+      // ========================================================================
+      const today = getTodayISO();
+      if ($('fFecha')) $('fFecha').value = today;
+      state.prl.fecha = today;
+      loadSavedProfile();
+      syncPrlFromProfile();
+      initSignaturePad();
+      selectModel('conciliacion');
+    })();
+  </script>
+</body>
+</html>
