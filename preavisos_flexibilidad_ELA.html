@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#006978">
+  <title>Preavisos Flexibilidad y Bolsa (Art. 5) · ELA DHL Vitoria</title>
+  <style>
+    /* ==========================================================================
+       PALETA CORPORATIVA AZUL TURQUESA · SECCIÓN SINDICAL ELA DHL VITORIA
+       100 % OFFLINE · MÓVIL PRIMERO (DESDE 360PX) · SIN LIBRERÍAS EXTERNAS
+       ========================================================================== */
+    :root {
+      color-scheme: light;
+      --primary: #0097a7;
+      --primary-dark: #006978;
+      --primary-hover: #00838f;
+      --soft-bg: #e0f7fa;
+      --soft-border: #b2ebf2;
+      --bg-page: #f0f6f7;
+      --surface: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-soft: #dbe7ea;
+
+      /* Semáforo semántico */
+      --ok-tx: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-bd: #bbf7d0;
+
+      --warn-tx: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-bd: #fde68a;
+
+      --err-tx: #b91c1c;
+      --err-bg: #fef2f2;
+      --err-bd: #fecaca;
+
+      --r-lg: 16px;
+      --r-md: 12px;
+      --r-sm: 9px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(0, 105, 120, 0.09);
+      --font: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      color-scheme: light;
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       CABECERA COMPACTA Y NO FIJA (DESAPARECE AL HACER SCROLL)
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      padding: 13px 16px 14px;
+      box-shadow: 0 3px 12px rgba(0, 105, 120, 0.2);
+    }
+
+    .hdr-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hdr-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hdr-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: var(--r-sm);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .hdr-back:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .hdr-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.55px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hdr-inner h1 {
+      margin: 0;
+      font-size: 18.5px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.2px;
+    }
+
+    .hdr-inner p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      opacity: 0.92;
+      font-weight: 500;
+    }
+
+    main {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 12px 28px;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       PESTAÑAS PRINCIPALES
+       ========================================================================== */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--soft-bg);
+      border: 1px solid var(--soft-border);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 151, 167, 0.28);
+    }
+
+    .pane {
+      display: none;
+    }
+
+    .pane.active {
+      display: block;
+    }
+
+    /* ==========================================================================
+       TARJETAS Y SELECTOR DE SUPUESTOS (OPCIÓN 2 REFINADA)
+       ========================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      margin: 0 0 11px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.55px;
+      color: var(--primary-dark);
+    }
+
+    /* 3 pestañas de categoría en una sola fila con igual altura */
+    .cat-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: #f1f7f8;
+      border: 1px solid var(--border-soft);
+      padding: 4px;
+      border-radius: var(--r-md);
+      margin-bottom: 12px;
+    }
+
+    .cat-tab {
+      min-height: 42px;
+      padding: 6px 4px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 440px) {
+      .cat-tab {
+        font-size: 12.5px;
+        gap: 5px;
+        padding: 8px 10px;
+      }
+    }
+
+    .cat-tab .cat-count {
+      font-size: 10.5px;
+      font-weight: 800;
+      opacity: 0.78;
+    }
+
+    .cat-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 7px rgba(0, 151, 167, 0.25);
+    }
+
+    .cat-tab.active .cat-count {
+      opacity: 0.95;
+    }
+
+    .case-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .case-card {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--r-md);
+      padding: 12px 13px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-main);
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .case-card:hover {
+      border-color: var(--primary);
+      background: #f8fdfe;
+    }
+
+    .case-card:active {
+      transform: scale(0.99);
+    }
+
+    .case-card.active {
+      border: 2px solid var(--primary);
+      background: var(--soft-bg);
+      box-shadow: 0 4px 12px rgba(0, 151, 167, 0.14);
+    }
+
+    .cc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cc-art {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.25px;
+      text-transform: uppercase;
+    }
+
+    .cc-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cc-plazo {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: #f1f7f8;
+      border: 1px solid var(--border-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .case-card.active .cc-plazo {
+      background: #ffffff;
+      border-color: var(--soft-border);
+    }
+
+    .cc-check {
+      width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .case-card.active .cc-check {
+      display: inline-flex;
+    }
+
+    .cc-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .cc-desc {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .case-card.active .cc-desc {
+      color: #334155;
+    }
+
+    /* ==========================================================================
+       CAMPOS DE FECHA Y DATOS DEL AVISO
+       ========================================================================== */
+    .fields-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .fields-grid.cols-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .span-2 {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .field label.field-lbl {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .input-with-btn {
+      display: flex;
+      gap: 7px;
+      align-items: stretch;
+    }
+
+    .input-with-btn input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-now {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--soft-border);
+      background: var(--soft-bg);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-now:hover,
+    .btn-now:active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    input[type="search"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--r-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 151, 167, 0.18);
+    }
+
+    /* Botones segmentados (saldo previo sin <select>) */
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 7px;
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--primary);
+      background: #f5fbfc;
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 151, 167, 0.25);
+    }
+
+    /* Botones rápidos de hora jueves */
+    .time-quick-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .time-quick-wrap input[type="time"] {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .btn-quick-time {
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--soft-border);
+      background: var(--soft-bg);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+
+    .btn-quick-time.active,
+    .btn-quick-time:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      background: #f7fbfc;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-row input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .inline-info {
+      margin-top: 6px;
+      padding: 8px 11px;
+      background: var(--soft-bg);
+      border: 1px solid var(--soft-border);
+      border-radius: var(--r-sm);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .inline-warn {
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--warn-tx);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       TARJETA DE RESULTADO (SEMÁFORO)
+       ========================================================================== */
+    .result-card {
+      border-radius: var(--r-lg);
+      padding: 16px;
+      border: 2px solid var(--border-soft);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .result-card.ok   { background: var(--ok-bg);   border-color: var(--ok-bd); }
+    .result-card.warn { background: var(--warn-bg); border-color: var(--warn-bd); }
+    .result-card.err  { background: var(--err-bg);  border-color: var(--err-bd); }
+
+    .res-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .res-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .ok .res-pill   { background: var(--ok-tx); }
+    .warn .res-pill { background: var(--warn-tx); }
+    .err .res-pill  { background: var(--err-tx); }
+
+    .res-art-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--soft-bg);
+      border: 1px solid var(--soft-border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .res-title {
+      margin: 0 0 11px;
+      font-size: 17.5px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    /* Dos mini-cajas alineadas de comparación */
+    .res-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .res-mini-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: var(--r-sm);
+      padding: 9px 11px;
+    }
+
+    .res-mini-lbl {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .res-mini-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.28;
+    }
+
+    .res-boxes {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .res-boxes {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .res-box {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      border-radius: var(--r-md);
+      padding: 12px 13px;
+    }
+
+    .res-box-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .res-box-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .res-box-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.38;
+    }
+
+    .res-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.76);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 9px 11px;
+      margin-bottom: 14px;
+      line-height: 1.42;
+    }
+
+    .btn-wa {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: var(--r-md);
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(0, 151, 167, 0.28);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-wa:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-wa:active {
+      transform: scale(0.985);
+    }
+
+    /* ==========================================================================
+       PESTAÑA 2: GUÍA RÁPIDA ART. 5
+       ========================================================================== */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .filter-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--soft-border);
+      background: var(--soft-bg);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .cat-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    .art-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--soft-bg);
+      color: var(--primary-dark);
+      border: 1px solid var(--soft-border);
+    }
+
+    .guide-title {
+      margin: 0 0 9px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.28;
+    }
+
+    .plazo-band {
+      background: linear-gradient(90deg, var(--soft-bg) 0%, #f4fbfc 100%);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .guide-body {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .guide-body p {
+      margin: 0 0 6px;
+    }
+
+    .guide-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-body strong {
+      color: var(--text-main);
+    }
+
+    .guide-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-sm-primary {
+      min-height: 41px;
+      border: none;
+      border-radius: var(--r-sm);
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 13px;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+
+    .btn-sm-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-sm-wa {
+      min-height: 41px;
+      border: 1.5px solid var(--primary);
+      border-radius: var(--r-sm);
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+
+    .btn-sm-wa:hover {
+      background: var(--soft-bg);
+    }
+
+    /* Tabla rápida de límites, pluses e incidencias */
+    .limits-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .limits-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .limit-chip {
+      background: #f7fbfc;
+      border: 1px solid var(--soft-border);
+      border-radius: var(--r-md);
+      padding: 10px 11px;
+    }
+
+    .limit-chip strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--primary-dark);
+      margin-bottom: 3px;
+    }
+
+    .limit-chip span {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: block;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 12px;
+      border-radius: var(--r-sm);
+    }
+
+    .plus-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .plus-table th,
+    .plus-table td {
+      border: 1px solid var(--border-soft);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .plus-table th {
+      background: var(--primary-dark);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .plus-table tr:nth-child(even) td {
+      background: #f8fcfd;
+    }
+
+    .incidencias-box {
+      background: var(--soft-bg);
+      border: 1px solid var(--soft-border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--r-sm);
+      padding: 11px 12px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      line-height: 1.48;
+    }
+
+    .incidencias-box strong {
+      color: var(--primary-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px 16px 24px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      transition: 0.22s ease;
+      pointer-events: none;
+      z-index: 120;
+      box-shadow: 0 6px 20px rgba(0, 105, 120, 0.3);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA COMPACTA Y NO FIJA -->
+  <header class="app-header">
+    <div class="hdr-inner">
+      <div class="hdr-top-row">
+        <a class="hdr-back" href="index.html">← Menú</a>
+        <div class="hdr-badge">ELA · DHL VITORIA</div>
+      </div>
+      <h1>Preavisos Flexibilidad y Bolsa (Art. 5)</h1>
+      <p>Convenio 2021–2026 (BOTHA) · 100 % offline</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- PESTAÑAS PRINCIPALES -->
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" id="tabCheck" role="tab" aria-selected="true">Comprobar preaviso</button>
+      <button type="button" class="tab-btn" id="tabGuide" role="tab" aria-selected="false">Guía rápida Art. 5</button>
+    </nav>
+
+    <!-- ==================== PESTAÑA 1: COMPROBAR PREAVISO ==================== -->
+    <section class="pane active" id="paneCheck">
+
+      <!-- Tarjeta 1: Categorías + Tarjetas clicables -->
+      <div class="card" id="selectorCard">
+        <h2 class="card-title">1. Elige el supuesto del Art. 5</h2>
+
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Categorías de preaviso">
+          <button type="button" class="cat-tab active" data-cat="susp" role="tab" aria-selected="true">
+            <span>Suspensiones</span>
+            <span class="cat-count">(3)</span>
+          </button>
+          <button type="button" class="cat-tab" data-cat="neg" role="tab" aria-selected="false">
+            <span>Bolsa neg.</span>
+            <span class="cat-count">(2)</span>
+          </button>
+          <button type="button" class="cat-tab" data-cat="hab" role="tab" aria-selected="false">
+            <span>Habilitaciones</span>
+            <span class="cat-count">(3)</span>
+          </button>
+        </div>
+
+        <div class="case-cards-grid" id="caseCardsGrid" role="radiogroup" aria-label="Supuestos del Artículo 5"></div>
+      </div>
+
+      <!-- Tarjeta 2: Fechas y datos del aviso -->
+      <div class="card" id="formCard">
+        <h2 class="card-title">2. Fechas y datos del aviso</h2>
+
+        <div class="fields-grid cols-2">
+          <!-- Fecha y hora en que la empresa comunicó el aviso + botón Ahora -->
+          <div class="field">
+            <label class="field-lbl" for="inpAvisoDT">Fecha y hora en que avisó la empresa</label>
+            <div class="input-with-btn">
+              <input type="datetime-local" id="inpAvisoDT">
+              <button type="button" class="btn-now" id="btnNow" title="Poner fecha y hora actuales">Ahora</button>
+            </div>
+          </div>
+
+          <!-- Fecha y hora de inicio del turno afectado (o fin turno anterior) -->
+          <div class="field" id="wTargetDT">
+            <label class="field-lbl" for="inpTargetDT" id="lblTargetDT">Inicio del turno afectado</label>
+            <input type="datetime-local" id="inpTargetDT">
+          </div>
+
+          <!-- Solo fecha del sábado afectado (5.2.2 y 5.4 planificado) -->
+          <div class="field hidden" id="wTargetD">
+            <label class="field-lbl" for="inpTargetD">Fecha del sábado afectado</label>
+            <input type="date" id="inpTargetD">
+            <div class="inline-warn hidden" id="satWarn">⚠️ La fecha seleccionada no cae en sábado.</div>
+          </div>
+
+          <!-- Fin turno mañana jueves (solo 5.2.2) -->
+          <div class="field span-2 hidden" id="wThuEnd">
+            <label class="field-lbl" for="inpThuEnd">Fin del turno de mañana del jueves anterior (límite: 2 h antes)</label>
+            <div class="time-quick-wrap">
+              <input type="time" id="inpThuEnd" value="14:00">
+              <button type="button" class="btn-quick-time active" data-thutime="14:00">14:00 (normal)</button>
+              <button type="button" class="btn-quick-time" data-thutime="15:00">15:00 (9ª hora)</button>
+            </div>
+            <div class="inline-info" id="thuCalcInfo"></div>
+          </div>
+
+          <!-- Checkbox día previamente activado (5.2.1.1 y 5.2.1.2) -->
+          <div class="field span-2" id="wActivado">
+            <label class="check-row">
+              <input type="checkbox" id="chkActivado">
+              <span>¿Era un día previamente activado de bolsa? (Art. 5.2.3.2: si incumple suma +1 en bolsa)</span>
+            </label>
+          </div>
+
+          <!-- Botones segmentados saldo previo L-V (5.3) -->
+          <div class="field span-2 hidden" id="wSaldoLV">
+            <label class="field-lbl">Saldo previo en bolsa antes de esta jornada</label>
+            <div class="seg-group" id="segSaldoLV" role="group" aria-label="Saldo previo en bolsa L–V">
+              <button type="button" class="seg-btn" data-saldolv="neg">Negativo (bajo 0)</button>
+              <button type="button" class="seg-btn active" data-saldolv="0a4">De 0 a +4</button>
+              <button type="button" class="seg-btn" data-saldolv="mas5">En +5</button>
+            </div>
+          </div>
+
+          <!-- Botones segmentados saldo previo Sábado (5.4 planificado y extraordinario) -->
+          <div class="field span-2 hidden" id="wSaldoSab">
+            <label class="field-lbl">Saldo previo en bolsa antes de este sábado</label>
+            <div class="seg-group" id="segSaldoSab" role="group" aria-label="Saldo previo en bolsa sábado">
+              <button type="button" class="seg-btn active" data-saldosab="menor5">Menos de +5</button>
+              <button type="button" class="seg-btn" data-saldosab="mas5">En +5 (extraordinario)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 3: Resultado en tiempo real -->
+      <div id="resultContainer"></div>
+
+    </section>
+
+    <!-- ==================== PESTAÑA 2: GUÍA RÁPIDA ART. 5 ==================== -->
+    <section class="pane" id="paneGuide">
+
+      <div class="card">
+        <h2 class="card-title">Buscador y filtros</h2>
+        <input type="search" id="inpSearch" placeholder="Buscar: sábado, 18 h, voluntario, 20 €, 48 h, fuerza mayor, mensual...">
+        <div class="filter-row" id="filterRow">
+          <button type="button" class="filter-btn active" data-filter="all">Todos (8)</button>
+          <button type="button" class="filter-btn" data-filter="susp">Suspensiones</button>
+          <button type="button" class="filter-btn" data-filter="neg">Bolsa neg.</button>
+          <button type="button" class="filter-btn" data-filter="hab">Habilitaciones</button>
+        </div>
+      </div>
+
+      <div class="guide-list" id="guideList"></div>
+
+      <!-- Tarjeta final: Límites, pluses e incidencias -->
+      <div class="card">
+        <h2 class="card-title">Límites, pluses e incidencias (Art. 5.1, 5.5 y 5.6)</h2>
+
+        <div class="limits-grid">
+          <div class="limit-chip">
+            <strong>Bolsa: -23 / +5 jornadas</strong>
+            <span>Si se prevé llegar a -23, la comisión paritaria negocia ERTE.</span>
+          </div>
+          <div class="limit-chip">
+            <strong>Días prohibidos</strong>
+            <span>No se usa ni recupera en sábados tarde/noche, domingos ni festivos.</span>
+          </div>
+          <div class="limit-chip">
+            <strong>Tope descuento finiquito</strong>
+            <span>Máx. 18 jornadas indefinidos / 16 jornadas temporales.</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="plus-table">
+            <thead>
+              <tr>
+                <th>Supuesto / Saldo previo</th>
+                <th>Bolsa y compensación económica / disfrute</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sábado bolsa</strong> (saldo menor de +5)</td>
+                <td>+1 bolsa + a elegir <strong>80 €</strong> u <strong>8 h disfrute</strong> (por defecto 80 € si no se pide antes).</td>
+              </tr>
+              <tr>
+                <td><strong>Sábado extraordinario</strong> (saldo en +5)</td>
+                <td>No suma bolsa + a elegir <strong>16 h disfrute</strong>, o <strong>80 € + 8 h</strong>, o <strong>160 €</strong> (por defecto 160 €).</td>
+              </tr>
+              <tr>
+                <td><strong>Sábado necesidades extraordinarias</strong> (mínimo 48 h)</td>
+                <td>Suma <strong>+20 € adicionales</strong> (25 % plus sábado) sea cual sea el saldo previo.</td>
+              </tr>
+              <tr>
+                <td><strong>Día L–V bolsa</strong> (saldo negativo)</td>
+                <td>+1 bolsa · <strong>0 €</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Día L–V bolsa</strong> (saldo de 0 a +4)</td>
+                <td>+1 bolsa + <strong>20 €</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Día L–V extraordinario</strong> (saldo en +5)</td>
+                <td>No suma bolsa + a elegir <strong>80 €</strong> u <strong>8 h disfrute</strong> (por defecto 80 € si no se pide antes).</td>
+              </tr>
+              <tr>
+                <td><strong>Incumplimiento preaviso suspensión</strong> (Art. 5.2.3)</td>
+                <td><strong>+20 €</strong> y bolsa <strong>0</strong> (día ordinario L–V) o <strong>+1 bolsa</strong> (día activado L–V o sábado activado).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="incidencias-box">
+          <strong>Incidencias en jornadas de flexibilidad (Art. 5.5):</strong><br>
+          • <strong>IT común y vacaciones:</strong> ni restan ni suman en bolsa, ni cobran plus.<br>
+          • <strong>Accidente de trabajo, licencias, disfrutes y asuntos propios:</strong> no restan en suspensión y sí suman en habilitación (sin plus).<br>
+          • <strong>Reducción de jornada:</strong> computa una jornada entera en bolsa (en positivo o negativo) y el plus es proporcional a la jornada diaria.
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    Sección Sindical ELA · DHL Supply Chain Vitoria · Herramienta 100 % offline y privada
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ========================================================================
+      // CATÁLOGO DE LOS 8 SUPUESTOS DEL ARTÍCULO 5 (SIN SÍMBOLOS MATEMÁTICOS)
+      // ========================================================================
+      const CASES = [
+        {
+          id: 'susp_fm',
+          cat: 'susp',
+          catLabel: 'Suspensión',
+          artShort: 'Art. 5.2.1.1',
+          art: 'Art. 5.2.1.1 y 5.2.3',
+          cardTitle: 'Suspensión L–V por fuerza mayor',
+          cardDesc: 'Averías, energía, clima o falta de suministros en Mercedes.',
+          name: 'Suspensión L–V por fuerza mayor',
+          plazoPill: 'Mínimo 18 h',
+          plazo: 'Al menos 18 horas (y siempre la mayor antelación posible)',
+          cause: 'Averías en instalaciones, falta de fluidos o energía, climatología adversa o falta de suministros que impiden mantener montaje final en Mercedes.',
+          effect: 'Si el preaviso es inferior a 18 h: +20 € (25 % plus sábado) y la bolsa queda en 0 (día ordinario) o suma +1 (si era día previamente activado).',
+          keywords: 'suspension fuerza mayor averia energia clima suministros 18 horas 20 lunes viernes'
+        },
+        {
+          id: 'susp_prog',
+          cat: 'susp',
+          catLabel: 'Suspensión',
+          artShort: 'Art. 5.2.1.2',
+          art: 'Art. 5.2.1.2 y 5.2.3',
+          cardTitle: 'Suspensión L–V por ajuste / recesión',
+          cardDesc: 'Variaciones de programa de producción o recesión de mercados.',
+          name: 'Suspensión L–V por ajuste de programa / recesión',
+          plazoPill: 'Mínimo 7 días',
+          plazo: 'Mínimo 7 días naturales',
+          cause: 'Variaciones del programa de producción por ajustes de fabricación o recesión de mercados en montaje final.',
+          effect: 'Si el preaviso es inferior a 7 días naturales: +20 € y bolsa 0 (día ordinario) o +1 en bolsa (si era día previamente activado).',
+          keywords: 'suspension ajuste programa recesion mercados 7 dias naturales 20 lunes viernes'
+        },
+        {
+          id: 'susp_sab',
+          cat: 'susp',
+          catLabel: 'Suspensión',
+          artShort: 'Art. 5.2.2',
+          art: 'Art. 5.2.2 y 5.2.3.3',
+          cardTitle: 'Suspensión de sábado activado (fuerza mayor)',
+          cardDesc: 'Tope: 2 h antes del fin del turno de mañana del jueves anterior.',
+          name: 'Suspensión de sábado activado por fuerza mayor',
+          plazoPill: 'Jueves (2 h antes)',
+          plazo: 'Máximo 2 horas antes del fin del turno de mañana del jueves anterior',
+          cause: 'Solo por causas excepcionales asimilables a fuerza mayor (clima adverso, cortes eléctricos, roturas de troqueles, incendios, huelgas de transporte/proveedores).',
+          effect: 'Si se desconvoca después del límite del jueves (12:00 en turno normal, 13:00 con 9ª hora): cuenta como +1 en bolsa y +20 €.',
+          keywords: 'suspension sabado fuerza mayor jueves 12:00 13:00 2 horas 20 desconvocado'
+        },
+        {
+          id: 'neg_dhl',
+          cat: 'neg',
+          catLabel: 'Bolsa negativa',
+          artShort: 'Art. 5.2.1.3',
+          art: 'Art. 5.2.1.3',
+          cardTitle: 'No aplicar bolsa negativa (necesidades DHL)',
+          cardDesc: 'DHL cubre necesidades propias en día suspendido por Mercedes.',
+          name: 'No aplicar bolsa negativa L–V para necesidades propias de DHL',
+          plazoPill: 'Mínimo 24 h',
+          plazo: 'Al menos 24 horas de antelación',
+          cause: 'Mercedes habilita bolsa negativa entre semana, pero DHL decide no aplicarla a su plantilla para cubrir necesidades operativas propias.',
+          effect: 'Si la empresa no cumple las 24 h de preaviso, no es obligatorio: solo puede realizarse con personal voluntario.',
+          keywords: 'bolsa negativa tareas propias dhl 24 horas voluntario'
+        },
+        {
+          id: 'neg_mb',
+          cat: 'neg',
+          catLabel: 'Bolsa negativa',
+          artShort: 'Art. 5.2.1.3',
+          art: 'Art. 5.2.1.3',
+          cardTitle: 'No aplicar bolsa negativa (tareas no habituales MB)',
+          cardDesc: 'Mercedes pide tareas no habituales en día de bolsa negativa.',
+          name: 'No aplicar bolsa negativa L–V para tareas no habituales de Mercedes',
+          plazoPill: 'Fin turno anterior',
+          plazo: 'Antes de finalizar el turno anterior del personal afectado',
+          cause: 'Mercedes habilita bolsa negativa entre semana, pero solicita a DHL tareas no relacionadas con la labor habitual.',
+          effect: 'Si la empresa no avisa antes de finalizar el turno anterior, solo puede realizarse con personal voluntario.',
+          keywords: 'bolsa negativa tareas no habituales mercedes turno anterior voluntario'
+        },
+        {
+          id: 'hab_lv',
+          cat: 'hab',
+          catLabel: 'Habilitación',
+          artShort: 'Art. 5.3',
+          art: 'Art. 5.3 y 5.6',
+          cardTitle: 'Habilitación jornadas L–V (días activables)',
+          cardDesc: 'Plan mensual (10 días antes fin mes anterior) o entre 48 h y 6 días (+20 €).',
+          name: 'Habilitación jornadas L–V (días activables)',
+          plazoPill: 'Mensual o 6 días',
+          plazo: 'Planificación mensual (10 días antes del fin del mes anterior) o tramo reducido (entre 48 h y 6 días con +20 €)',
+          cause: 'Recuperar producción perdida o atender variaciones del programa de producción de Mercedes.',
+          effect: 'Entre 48 h y menos de 6 días: añade +20 € (25 % plus sábado) por preaviso reducido. Con menos de 48 h: obliga a reunión Dirección–Comité para analizar la circunstancia excepcional.',
+          keywords: 'habilitacion lunes viernes dias activables mensual 10 dias 6 dias 48 horas 20 recargo'
+        },
+        {
+          id: 'hab_sab',
+          cat: 'hab',
+          catLabel: 'Habilitación',
+          artShort: 'Art. 5.4',
+          art: 'Art. 5.4 y 5.6',
+          cardTitle: 'Sábado planificado (habilitación ordinaria)',
+          cardDesc: 'Turno mañana 8 h comunicado 10 días antes del fin del mes anterior.',
+          name: 'Habilitación ordinaria de sábado planificado',
+          plazoPill: '10 días fin mes ant.',
+          plazo: '10 días antes de la finalización del mes anterior',
+          cause: 'Turno de mañana de 8 horas (hasta un máximo de 20 sábados al año por trabajador). No requiere confirmación semanal.',
+          effect: 'Fuera de planificación mensual solo cabe como sábado por necesidades extraordinarias (mínimo 48 h y +20 € adicionales).',
+          keywords: 'habilitacion sabado planificado mensual 10 dias 80 160'
+        },
+        {
+          id: 'hab_sab_urg',
+          cat: 'hab',
+          catLabel: 'Habilitación',
+          artShort: 'Art. 5.4',
+          art: 'Art. 5.4 y 5.6',
+          cardTitle: 'Sábado por necesidades extraordinarias',
+          cardDesc: 'Pérdidas imprevistas de producción; siempre añade +20 € extra.',
+          name: 'Sábado por necesidades extraordinarias',
+          plazoPill: 'Mínimo 48 h + 20 €',
+          plazo: 'Al menos 48 horas (con la mayor antelación posible)',
+          cause: 'Pérdidas imprevistas de producción que, de no recuperarse de inmediato, supongan un trastorno importante en el proceso o entrega de vehículos.',
+          effect: 'Siempre suma +20 € adicionales (25 % plus sábado) a la compensación del sábado, sea cual sea el saldo previo. Con menos de 48 h incumple el mínimo obligatorio.',
+          keywords: 'sabado necesidades extraordinarias urgente 48 horas 20'
+        }
+      ];
+
+      const state = {
+        activeCat: 'susp',
+        activeId: 'susp_fm',
+        saldoLV: '0a4',
+        saldoSab: 'menor5',
+        filter: 'all',
+        search: '',
+        waText: ''
+      };
+
+      const $ = id => document.getElementById(id);
+      const pad = n => String(n).padStart(2, '0');
+      const toD = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const toDT = d => `${toD(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      const fmtD = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+      const fmtDT = d => `${fmtD(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+      // Parseo local estricto (evita desfases UTC)
+      function parseD(str) {
+        if (!str) return null;
+        const p = str.split('-').map(Number);
+        return new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0);
+      }
+
+      function parseDT(str) {
+        if (!str) return null;
+        const [dp, tp] = str.split('T');
+        const p = dp.split('-').map(Number);
+        const t = (tp || '00:00').split(':').map(Number);
+        return new Date(p[0], p[1] - 1, p[2], t[0] || 0, t[1] || 0, 0, 0);
+      }
+
+      function nextSaturday() {
+        const d = new Date();
+        const add = (6 - d.getDay() + 7) % 7 || 7;
+        d.setDate(d.getDate() + add);
+        d.setHours(6, 0, 0, 0);
+        return d;
+      }
+
+      // Último día del mes anterior menos 10 días naturales (Art. 5.3 y 5.4)
+      function monthlyDeadline(targetDate) {
+        const lastPrev = new Date(targetDate.getFullYear(), targetDate.getMonth(), 0, 23, 59, 59, 0);
+        lastPrev.setDate(lastPrev.getDate() - 10);
+        return lastPrev;
+      }
+
+      function fmtDur(ms) {
+        const neg = ms < 0;
+        const mins = Math.round(Math.abs(ms) / 60000);
+        const days = Math.floor(mins / 1440);
+        const hrs = Math.floor((mins % 1440) / 60);
+        const remM = mins % 60;
+        const parts = [];
+        if (days > 0) parts.push(`${days} día${days === 1 ? '' : 's'}`);
+        if (hrs > 0 || days > 0) parts.push(`${hrs} h`);
+        if (days === 0 && remM > 0) parts.push(`${remM} min`);
+        if (!parts.length) parts.push('0 min');
+        return (neg ? '-' : '') + parts.join(' ');
+      }
+
+      // Toast y copia compatible con iFrame / móvil
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      function copyText(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(ok ? (msg || 'Copiado para WhatsApp') : 'No se pudo copiar automáticamente');
+      }
+
+      // ========================================================================
+      // RENDERIZADO OPCIÓN 2: PESTAÑAS DE CATEGORÍA + TARJETAS CLICABLES
+      // ========================================================================
+      function renderCaseSelector() {
+        document.querySelectorAll('#catTabs .cat-tab').forEach(btn => {
+          const isAct = btn.dataset.cat === state.activeCat;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-selected', String(isAct));
+        });
+
+        const items = CASES.filter(c => c.cat === state.activeCat);
+        $('caseCardsGrid').innerHTML = items.map(c => {
+          const isSel = c.id === state.activeId;
+          return `
+            <button type="button" class="case-card ${isSel ? 'active' : ''}" data-pickcase="${c.id}" role="radio" aria-checked="${isSel}">
+              <div class="cc-top">
+                <span class="cc-art">${c.artShort}</span>
+                <div class="cc-right">
+                  <span class="cc-plazo">${c.plazoPill}</span>
+                  <span class="cc-check" aria-hidden="true">✓</span>
+                </div>
+              </div>
+              <div class="cc-title">${c.cardTitle}</div>
+              <div class="cc-desc">${c.cardDesc}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function setSaldoLV(val) {
+        state.saldoLV = val;
+        document.querySelectorAll('[data-saldolv]').forEach(b => {
+          b.classList.toggle('active', b.dataset.saldolv === val);
+        });
+      }
+
+      function setSaldoSab(val) {
+        state.saldoSab = val;
+        document.querySelectorAll('[data-saldosab]').forEach(b => {
+          b.classList.toggle('active', b.dataset.saldosab === val);
+        });
+      }
+
+      // ========================================================================
+      // VISIBILIDAD Y DEFAULTS DE CAMPOS SEGÚN SUPUESTO
+      // ========================================================================
+      function syncInputsVisibility(resetDates) {
+        const id = state.activeId;
+        const usesTargetDT = ['susp_fm', 'susp_prog', 'neg_dhl', 'neg_mb', 'hab_lv', 'hab_sab_urg'].includes(id);
+        const usesTargetD  = ['susp_sab', 'hab_sab'].includes(id);
+
+        $('wTargetDT').classList.toggle('hidden', !usesTargetDT);
+        $('wTargetD').classList.toggle('hidden', !usesTargetD);
+        $('wThuEnd').classList.toggle('hidden', id !== 'susp_sab');
+        $('wActivado').classList.toggle('hidden', !(id === 'susp_fm' || id === 'susp_prog'));
+        $('wSaldoLV').classList.toggle('hidden', id !== 'hab_lv');
+        $('wSaldoSab').classList.toggle('hidden', !(id === 'hab_sab' || id === 'hab_sab_urg'));
+
+        if (id === 'neg_mb') {
+          $('lblTargetDT').textContent = 'Fin del turno anterior del trabajador afectado';
+        } else if (id === 'hab_sab_urg') {
+          $('lblTargetDT').textContent = 'Inicio del turno del sábado (por defecto 06:00)';
+        } else {
+          $('lblTargetDT').textContent = 'Inicio del turno afectado';
+        }
+
+        if (resetDates) {
+          const now = new Date();
+          const sat = nextSaturday();
+          $('inpAvisoDT').value = toDT(now);
+
+          if (id === 'neg_mb') {
+            const endPrev = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 14, 0, 0, 0);
+            $('inpTargetDT').value = toDT(endPrev);
+          } else if (id === 'susp_prog') {
+            const in8d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 8, 6, 0, 0, 0);
+            $('inpTargetDT').value = toDT(in8d);
+          } else if (id === 'hab_lv') {
+            const in5d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 5, 6, 0, 0, 0);
+            $('inpTargetDT').value = toDT(in5d);
+          } else if (id === 'hab_sab_urg') {
+            $('inpTargetDT').value = toDT(sat);
+          } else {
+            const tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 6, 0, 0, 0);
+            $('inpTargetDT').value = toDT(tom);
+          }
+
+          $('inpTargetD').value = toD(sat);
+        }
+      }
+
+      // ========================================================================
+      // CÁLCULO EN TIEMPO REAL Y RENDERIZADO DEL RESULTADO
+      // ========================================================================
+      function computeAndRender() {
+        const id = state.activeId;
+        const cObj = CASES.find(x => x.id === id);
+        const av = parseDT($('inpAvisoDT').value);
+        if (!av || !cObj) return;
+
+        let status = 'ok'; // ok | warn | err
+        let icon = '✅';
+        let pill = 'CUMPLE PREAVISO';
+        let title = '';
+        let realStr = '';
+        let minStr = '';
+        let bolsaMain = '';
+        let bolsaSub = '';
+        let econMain = '';
+        let econSub = '';
+        let legalNote = cObj.cause;
+        let fechaResumen = '';
+
+        // 1. 5.2.1.1 Suspensión L-V por fuerza mayor (mínimo 18 h)
+        if (id === 'susp_fm') {
+          const tg = parseDT($('inpTargetDT').value);
+          if (!tg) return;
+          const diff = tg - av;
+          const ok = diff >= 18 * 3600000;
+          const activado = $('chkActivado').checked;
+          fechaResumen = `Aviso: ${fmtDT(av)} · Turno: ${fmtDT(tg)}`;
+          realStr = fmtDur(diff);
+          minStr = 'Al menos 18 h';
+
+          if (ok) {
+            status = 'ok'; icon = '✅'; pill = 'CUMPLE PREAVISO';
+            title = 'Preaviso válido (18 horas o más)';
+            bolsaMain = '-1 jornada';
+            bolsaSub = 'Jornada de suspensión con cargo a bolsa negativa.';
+            econMain = '0 € (sin penalización)';
+            econSub = 'Cumple el preaviso mínimo del Art. 5.2.1.1.';
+          } else {
+            status = 'err'; icon = '⛔'; pill = 'INCUMPLE PREAVISO';
+            title = 'Preaviso inferior a 18 horas';
+            if (activado) {
+              bolsaMain = '+1 jornada en bolsa';
+              bolsaSub = 'Día previamente activado suspendido fuera de plazo (Art. 5.2.3.2).';
+            } else {
+              bolsaMain = '0 (ni resta ni suma)';
+              bolsaSub = 'Día ordinario L–V suspendido fuera de plazo (Art. 5.2.3.1).';
+            }
+            econMain = '+20,00 €';
+            econSub = '25 % del plus de sábado por preaviso inferior al definido.';
+          }
+        }
+
+        // 2. 5.2.1.2 Suspensión L-V por ajuste / recesión (mínimo 7 días naturales)
+        else if (id === 'susp_prog') {
+          const tg = parseDT($('inpTargetDT').value);
+          if (!tg) return;
+          const diff = tg - av;
+          const ok = diff >= 7 * 86400000;
+          const activado = $('chkActivado').checked;
+          fechaResumen = `Aviso: ${fmtDT(av)} · Turno: ${fmtDT(tg)}`;
+          realStr = fmtDur(diff);
+          minStr = 'Mínimo 7 días naturales';
+
+          if (ok) {
+            status = 'ok'; icon = '✅'; pill = 'CUMPLE PREAVISO';
+            title = 'Preaviso válido (7 días naturales o más)';
+            bolsaMain = '-1 jornada';
+            bolsaSub = 'Suspensión por ajuste de programa o recesión.';
+            econMain = '0 € (sin penalización)';
+            econSub = 'Cumple el preaviso mínimo del Art. 5.2.1.2.';
+          } else {
+            status = 'err'; icon = '⛔'; pill = 'INCUMPLE PREAVISO';
+            title = 'Preaviso inferior a 7 días naturales';
+            if (activado) {
+              bolsaMain = '+1 jornada en bolsa';
+              bolsaSub = 'Día previamente activado suspendido fuera de plazo (Art. 5.2.3.2).';
+            } else {
+              bolsaMain = '0 (ni resta ni suma)';
+              bolsaSub = 'Día ordinario L–V suspendido fuera de plazo (Art. 5.2.3.1).';
+            }
+            econMain = '+20,00 €';
+            econSub = '25 % del plus de sábado por preaviso inferior al definido.';
+          }
+        }
+
+        // 3. 5.2.2 Suspensión de sábado activado por fuerza mayor
+        else if (id === 'susp_sab') {
+          const sab = parseD($('inpTargetD').value);
+          if (!sab) return;
+          $('satWarn').classList.toggle('hidden', sab.getDay() === 6);
+          const [hh, mm] = ($('inpThuEnd').value || '14:00').split(':').map(Number);
+          const thu = new Date(sab.getFullYear(), sab.getMonth(), sab.getDate() - 2, hh || 14, mm || 0, 0, 0);
+          const limit = new Date(thu.getTime() - 2 * 3600000);
+          $('thuCalcInfo').textContent = `Jueves anterior: ${fmtD(thu)} · Límite máximo de aviso: ${fmtDT(limit)}`;
+
+          const diff = limit - av;
+          const ok = av <= limit;
+          fechaResumen = `Sábado: ${fmtD(sab)} · Aviso: ${fmtDT(av)} · Tope: ${fmtDT(limit)}`;
+          realStr = ok ? `${fmtDur(diff)} antes del tope` : `${fmtDur(Math.abs(diff))} después del tope`;
+          minStr = `Hasta ${fmtDT(limit)}`;
+
+          if (ok) {
+            status = 'ok'; icon = '✅'; pill = 'CUMPLE PREAVISO';
+            title = 'Dentro del límite del jueves (solo si hay fuerza mayor)';
+            bolsaMain = '0 (sábado desconvocado)';
+            bolsaSub = 'Solo válido si concurre causa de fuerza mayor (Art. 5.2.2).';
+            econMain = '0 €';
+            econSub = 'Sin penalización si la causa de fuerza mayor está justificada.';
+          } else {
+            status = 'err'; icon = '⛔'; pill = 'INCUMPLE PREAVISO';
+            title = 'Sábado desconvocado fuera de plazo';
+            bolsaMain = '+1 jornada en bolsa';
+            bolsaSub = 'Se contabiliza como jornada activada trabajada (Art. 5.2.3.3).';
+            econMain = '+20,00 €';
+            econSub = '25 % del plus de sábado por desconvocatoria tardía.';
+          }
+        }
+
+        // 4. 5.2.1.3 No aplicar bolsa negativa L-V (necesidades propias DHL: mínimo 24 h)
+        else if (id === 'neg_dhl') {
+          const tg = parseDT($('inpTargetDT').value);
+          if (!tg) return;
+          const diff = tg - av;
+          const ok = diff >= 24 * 3600000;
+          fechaResumen = `Aviso: ${fmtDT(av)} · Turno: ${fmtDT(tg)}`;
+          realStr = fmtDur(diff);
+          minStr = 'Al menos 24 h';
+
+          if (ok) {
+            status = 'ok'; icon = '✅'; pill = 'CUMPLE PREAVISO';
+            title = 'Preaviso válido (24 horas o más)';
+            bolsaMain = 'No aplica bolsa negativa (0)';
+            bolsaSub = 'Se trabaja jornada normal para necesidades propias de DHL.';
+            econMain = 'Salario ordinario';
+            econSub = 'Cumple el preaviso del Art. 5.2.1.3.';
+          } else {
+            status = 'err'; icon = '⛔'; pill = 'INCUMPLE PREAVISO';
+            title = 'Preaviso inferior a 24 h: solo personal voluntario';
+            bolsaMain = 'Voluntario (no obligatorio)';
+            bolsaSub = 'Si no hay voluntarios, aplica la bolsa negativa.';
+            econMain = 'No es obligatorio acudir';
+            econSub = 'Art. 5.2.1.3: sin 24 h de preaviso solo puede realizarse con voluntarios.';
+          }
+        }
+
+        // 5. 5.2.1.3 No aplicar bolsa negativa L-V (tareas no habituales MB: antes fin turno anterior)
+        else if (id === 'neg_mb') {
+          const endPrev = parseDT($('inpTargetDT').value);
+          if (!endPrev) return;
+          const diff = endPrev - av;
+          const ok = av <= endPrev;
+          fechaResumen = `Aviso: ${fmtDT(av)} · Fin turno ant.: ${fmtDT(endPrev)}`;
+          realStr = ok ? `${fmtDur(diff)} antes del fin de turno` : `${fmtDur(Math.abs(diff))} después del fin de turno`;
+          minStr = `Antes de ${fmtDT(endPrev)}`;
+
+          if (ok) {
+            status = 'ok'; icon = '✅'; pill = 'CUMPLE PREAVISO';
+            title = 'Avisado antes de finalizar el turno anterior';
+            bolsaMain = 'No aplica bolsa negativa (0)';
+            bolsaSub = 'Jornada trabajada en tareas no habituales solicitadas por Mercedes.';
+            econMain = 'Salario ordinario';
+            econSub = 'Cumple el preaviso del Art. 5.2.1.3.';
+          } else {
+            status = 'err'; icon = '⛔'; pill = 'INCUMPLE PREAVISO';
+            title = 'Avisado tarde: solo personal voluntario';
+            bolsaMain = 'Voluntario (no obligatorio)';
+            bolsaSub = 'Al avisar tras acabar el turno anterior, no se puede obligar.';
+            econMain = 'No es obligatorio acudir';
+            econSub = 'Art. 5.2.1.3: fuera de plazo solo con personal voluntario.';
+          }
+        }
+
+        // 6. 5.3 Habilitación ordinaria L-V
+        else if (id === 'hab_lv') {
+          const tg = parseDT($('inpTargetDT').value);
+          if (!tg) return;
+          const diff = tg - av;
+          const mLimit = monthlyDeadline(tg);
+          const inMonthly = av <= mLimit;
+          const ge6d = diff >= 6 * 86400000;
+          const ge48h = diff >= 48 * 3600000;
+          const saldo = state.saldoLV;
+
+          let baseE = 0, baseDesc = '', bolsaM = '+1 jornada en bolsa', bolsaS = 'Bolsa estructural de días (Art. 5.6.1).';
+          if (saldo === 'neg') {
+            baseE = 0; baseDesc = 'Saldo negativo: 0 € de plus base.';
+          } else if (saldo === '0a4') {
+            baseE = 20;
+            baseDesc = 'Plus L–V con saldo de 0 a +4: 20 €.';
+          } else {
+            bolsaM = 'No suma en bolsa (saldo en +5)';
+            bolsaS = 'Pasa a día de producción extraordinaria (Art. 5.6.2.b).';
+            baseE = 80;
+            baseDesc = 'A elegir 80 € u 8 h disfrute (pedir horas antes o se cobra 80 €).';
+          }
+
+          fechaResumen = `Aviso: ${fmtDT(av)} · Turno: ${fmtDT(tg)} · Tope mensual: ${fmtD(mLimit)}`;
+          realStr = fmtDur(diff);
+          minStr = `Mensual (${fmtD(mLimit)}) o 6 días o más`;
+          bolsaMain = bolsaM;
+          bolsaSub = bolsaS;
+
+          if (inMonthly || ge6d) {
+            status = 'ok'; icon = '✅'; pill = 'CUMPLE PREAVISO';
+            title = inMonthly ? 'Dentro de la planificación mensual' : 'Preaviso de 6 días o más (sin recargo)';
+            econMain = saldo === 'mas5' ? '80,00 € u 8 h disfrute' : (baseE > 0 ? `${baseE},00 €` : '0 €');
+            econSub = `${baseDesc}${!inMonthly ? ' Avisado fuera del tope mensual (' + fmtD(mLimit) + '), pero con 6 días o más.' : ''}`;
+          } else if (ge48h) {
+            status = 'warn'; icon = '⚠️'; pill = 'PREAVISO REDUCIDO CON RECARGO';
+            title = 'Preaviso entre 48 h y 6 días: añade +20 €';
+            const total = baseE + 20;
+            econMain = saldo === 'mas5'
+              ? '100,00 € (80 € + 20 €) u 8 h + 20 €'
+              : `${total},00 € (${baseE} € + 20 € extra)`;
+            econSub = `${baseDesc} Suma +20 € (25 % plus sábado) por preaviso reducido (Art. 5.3).`;
+          } else {
+            status = 'err'; icon = '⛔'; pill = 'INCUMPLE PREAVISO';
+            title = 'Menos de 48 horas: reunión obligatoria';
+            const total = baseE + 20;
+            econMain = saldo === 'mas5'
+              ? '100,00 € (80 € + 20 €) u 8 h + 20 €'
+              : `${total},00 € (${baseE} € + 20 € extra)`;
+            econSub = 'Exige reunión obligatoria Dirección–Comité para analizar la circunstancia excepcional (Art. 5.3).';
+          }
+        }
+
+        // 7. 5.4 Habilitación ordinaria de sábado planificado
+        else if (id === 'hab_sab') {
+          const sab = parseD($('inpTargetD').value);
+          if (!sab) return;
+          $('satWarn').classList.toggle('hidden', sab.getDay() === 6);
+          const mLimit = monthlyDeadline(sab);
+          const sabStart = new Date(sab.getFullYear(), sab.getMonth(), sab.getDate(), 6, 0, 0, 0);
+          const diffToSab = sabStart - av;
+          const inMonthly = av <= mLimit;
+          const ge48h = diffToSab >= 48 * 3600000;
+          const saldo = state.saldoSab;
+
+          fechaResumen = `Sábado: ${fmtD(sab)} · Aviso: ${fmtDT(av)} · Tope mensual: ${fmtD(mLimit)}`;
+          realStr = fmtDur(diffToSab);
+          minStr = `Hasta ${fmtD(mLimit)} (10 días fin mes ant.)`;
+
+          if (saldo === 'mas5') {
+            bolsaMain = 'No suma en bolsa (saldo en +5)';
+            bolsaSub = 'Sábado extraordinario (Art. 5.6.2.a).';
+            econMain = '160 € · ó 80 € + 8 h · ó 16 h disfrute';
+            econSub = 'Pedir horas antes de trabajar; por defecto se abonan 160 €.';
+          } else {
+            bolsaMain = '+1 jornada en bolsa';
+            bolsaSub = 'Sábado mañana (8 h, máx. 20 al año).';
+            econMain = '80,00 € u 8 h disfrute';
+            econSub = 'Pedir horas antes de trabajar; por defecto se abonan 80 €.';
+          }
+
+          if (inMonthly) {
+            status = 'ok'; icon = '✅'; pill = 'CUMPLE PREAVISO';
+            title = 'Sábado planificado dentro de plazo mensual';
+          } else if (ge48h) {
+            status = 'warn'; icon = '⚠️'; pill = 'AVISO CON RECARGO';
+            title = 'Fuera de plan mensual (solo extraordinario +20 €)';
+            econMain = saldo === 'mas5'
+              ? '180 € (160 € + 20 €) · ó +20 € sobre opción'
+              : '100,00 € (80 € + 20 €) · ó 8 h + 20 €';
+            econSub = 'Al avisar tras el tope mensual, solo procedería como sábado por necesidades extraordinarias (+20 € adicionales).';
+          } else {
+            status = 'err'; icon = '⛔'; pill = 'INCUMPLE PREAVISO';
+            title = 'Fuera de plan mensual y con menos de 48 horas';
+            econSub = 'Incumple tanto la planificación mensual como el mínimo obligatorio de 48 h del Art. 5.4.';
+          }
+        }
+
+        // 8. 5.4 Sábado por necesidades extraordinarias (mínimo 48 h + 20 €)
+        else if (id === 'hab_sab_urg') {
+          const tg = parseDT($('inpTargetDT').value);
+          if (!tg) return;
+          const diff = tg - av;
+          const ok = diff >= 48 * 3600000;
+          const saldo = state.saldoSab;
+
+          fechaResumen = `Aviso: ${fmtDT(av)} · Sábado: ${fmtDT(tg)}`;
+          realStr = fmtDur(diff);
+          minStr = 'Al menos 48 h';
+
+          if (saldo === 'mas5') {
+            bolsaMain = 'No suma en bolsa (saldo en +5)';
+            bolsaSub = 'Sábado extraordinario (Art. 5.6.2.a).';
+            econMain = '180 € (160 € + 20 €) · ó +20 € sobre opción';
+            econSub = 'Opciones con saldo en +5 (160 € / 80 € + 8 h / 16 h) más 20 € fijos por urgencia (pedir horas antes).';
+          } else {
+            bolsaMain = '+1 jornada en bolsa';
+            bolsaSub = 'Sábado mañana (8 h) por necesidades extraordinarias.';
+            econMain = '100,00 € (80 € + 20 €) · ó 8 h + 20 €';
+            econSub = 'Siempre añade +20 € (25 % plus sábado) sea cual sea el saldo previo.';
+          }
+
+          if (ok) {
+            status = 'warn'; icon = '⚠️'; pill = 'CUMPLE CON RECARGO';
+            title = 'Cumple 48 h · Lleva +20 € adicionales (Art. 5.4)';
+          } else {
+            status = 'err'; icon = '⛔'; pill = 'INCUMPLE PREAVISO';
+            title = 'Preaviso inferior al mínimo de 48 horas';
+            econSub = 'Incumple el plazo mínimo obligatorio de 48 h del Art. 5.4.';
+          }
+        }
+
+        state.waText = [
+          `${icon} *${pill}* · ${cObj.name}`,
+          `📌 ${title}`,
+          `📅 ${fechaResumen}`,
+          `⏱ Antelación real: ${realStr} (Plazo convenio: ${minStr})`,
+          `📊 *Efecto en Bolsa:* ${bolsaMain}`,
+          `💶 *Compensación:* ${econMain}`,
+          `📖 ${cObj.art} · Convenio DHL Vitoria (ELA)`
+        ].join('\n');
+
+        $('resultContainer').innerHTML = `
+          <div class="result-card ${status}">
+            <div class="res-top">
+              <span class="res-pill">${icon} ${pill}</span>
+              <span class="res-art-tag">${cObj.art}</span>
+            </div>
+            <h3 class="res-title">${title}</h3>
+            <div class="res-compare-grid">
+              <div class="res-mini-box">
+                <span class="res-mini-lbl">Antelación real</span>
+                <div class="res-mini-val">${realStr}</div>
+              </div>
+              <div class="res-mini-box">
+                <span class="res-mini-lbl">Plazo del convenio</span>
+                <div class="res-mini-val">${minStr}</div>
+              </div>
+            </div>
+            <div class="res-boxes">
+              <div class="res-box">
+                <span class="res-box-lbl">Efecto en Bolsa</span>
+                <div class="res-box-val">${bolsaMain}</div>
+                <div class="res-box-sub">${bolsaSub}</div>
+              </div>
+              <div class="res-box">
+                <span class="res-box-lbl">Compensación / Opciones</span>
+                <div class="res-box-val">${econMain}</div>
+                <div class="res-box-sub">${econSub}</div>
+              </div>
+            </div>
+            <div class="res-note"><strong>Nota del convenio:</strong> ${legalNote}</div>
+            <button type="button" class="btn-wa" id="btnCopyWA">📋 Copiar resumen para WhatsApp</button>
+          </div>
+        `;
+
+        $('btnCopyWA').onclick = () => copyText(state.waText, 'Resumen copiado para WhatsApp');
+      }
+
+      // ========================================================================
+      // PESTAÑA 2: GUÍA RÁPIDA ART. 5
+      // ========================================================================
+      function renderGuide() {
+        const q = state.search.trim().toLowerCase();
+        const filtered = CASES.filter(c => {
+          const matchCat = state.filter === 'all' || c.cat === state.filter;
+          if (!matchCat) return false;
+          if (!q) return true;
+          const hay = `${c.name} ${c.art} ${c.plazo} ${c.cause} ${c.effect} ${c.keywords}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (!filtered.length) {
+          $('guideList').innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">No hay resultados para "${state.search}".</div>`;
+          return;
+        }
+
+        $('guideList').innerHTML = filtered.map(c => `
+          <article class="guide-card">
+            <div class="guide-badges">
+              <span class="cat-badge">${c.catLabel}</span>
+              <span class="art-badge">${c.art}</span>
+            </div>
+            <h3 class="guide-title">${c.name}</h3>
+            <div class="plazo-band">⏱ Plazo mínimo: ${c.plazo}</div>
+            <div class="guide-body">
+              <p><strong>Cuándo aplica:</strong> ${c.cause}</p>
+              <p><strong>Si la empresa no cumple / Efecto:</strong> ${c.effect}</p>
+            </div>
+            <div class="guide-actions">
+              <button type="button" class="btn-sm-primary" data-gocheck="${c.id}">Comprobar este caso</button>
+              <button type="button" class="btn-sm-wa" data-gowa="${c.id}">Copiar WA</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // ========================================================================
+      // NAVEGACIÓN Y EVENTOS
+      // ========================================================================
+      function switchTab(isCheck) {
+        $('tabCheck').classList.toggle('active', isCheck);
+        $('tabCheck').setAttribute('aria-selected', String(isCheck));
+        $('tabGuide').classList.toggle('active', !isCheck);
+        $('tabGuide').setAttribute('aria-selected', String(!isCheck));
+        $('paneCheck').classList.toggle('active', isCheck);
+        $('paneGuide').classList.toggle('active', !isCheck);
+      }
+
+      $('tabCheck').onclick = () => switchTab(true);
+      $('tabGuide').onclick = () => switchTab(false);
+
+      $('btnNow').onclick = () => {
+        $('inpAvisoDT').value = toDT(new Date());
+        computeAndRender();
+        showToast('Fecha y hora actualizadas a ahora');
+      };
+
+      function selectCase(id, resetDates) {
+        const c = CASES.find(x => x.id === id);
+        if (!c) return;
+        state.activeCat = c.cat;
+        state.activeId = c.id;
+        renderCaseSelector();
+        syncInputsVisibility(resetDates);
+        computeAndRender();
+      }
+
+      document.addEventListener('click', e => {
+        const catBtn = e.target.closest('#catTabs [data-cat]');
+        if (catBtn) {
+          const newCat = catBtn.dataset.cat;
+          if (newCat !== state.activeCat) {
+            state.activeCat = newCat;
+            const firstInCat = CASES.find(c => c.cat === newCat);
+            if (firstInCat) {
+              selectCase(firstInCat.id, true);
+            }
+          }
+          return;
+        }
+
+        const pick = e.target.closest('[data-pickcase]');
+        if (pick) {
+          selectCase(pick.dataset.pickcase, true);
+          return;
+        }
+
+        const slv = e.target.closest('[data-saldolv]');
+        if (slv) {
+          setSaldoLV(slv.dataset.saldolv);
+          computeAndRender();
+          return;
+        }
+
+        const ssab = e.target.closest('[data-saldosab]');
+        if (ssab) {
+          setSaldoSab(ssab.dataset.saldosab);
+          computeAndRender();
+          return;
+        }
+
+        const tBtn = e.target.closest('[data-thutime]');
+        if (tBtn) {
+          $('inpThuEnd').value = tBtn.dataset.thutime;
+          document.querySelectorAll('[data-thutime]').forEach(b => b.classList.toggle('active', b === tBtn));
+          computeAndRender();
+          return;
+        }
+
+        const fBtn = e.target.closest('[data-filter]');
+        if (fBtn) {
+          state.filter = fBtn.dataset.filter;
+          document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === fBtn));
+          renderGuide();
+          return;
+        }
+
+        const goCheck = e.target.closest('[data-gocheck]');
+        if (goCheck) {
+          switchTab(true);
+          selectCase(goCheck.dataset.gocheck, true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        const goWa = e.target.closest('[data-gowa]');
+        if (goWa) {
+          const c = CASES.find(x => x.id === goWa.dataset.gowa);
+          if (c) {
+            const txt = [
+              `📌 *${c.name}* (${c.art})`,
+              `⏱ *Plazo mínimo:* ${c.plazo}`,
+              `• ${c.cause}`,
+              `• *Efecto:* ${c.effect}`,
+              `— Sección Sindical ELA · DHL Vitoria`
+            ].join('\n');
+            copyText(txt, 'Ficha copiada para WhatsApp');
+          }
+        }
+      });
+
+      // Listeners reactivos en tiempo real
+      ['inpAvisoDT', 'inpTargetDT', 'inpTargetD', 'inpThuEnd', 'chkActivado'].forEach(id => {
+        $(id).addEventListener('input', computeAndRender);
+        $(id).addEventListener('change', computeAndRender);
+      });
+
+      $('inpThuEnd').addEventListener('input', () => {
+        const v = $('inpThuEnd').value;
+        document.querySelectorAll('[data-thutime]').forEach(b => b.classList.toggle('active', b.dataset.thutime === v));
+      });
+
+      $('inpSearch').addEventListener('input', e => {
+        state.search = e.target.value;
+        renderGuide();
+      });
+
+      // Inicialización
+      renderCaseSelector();
+      syncInputsVisibility(true);
+      computeAndRender();
+      renderGuide();
+    })();
+  </script>
+</body>
+</html>
