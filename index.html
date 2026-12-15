@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#006978">
   <meta name="description" content="Caja de Herramientas de la Sección Sindical de ELA en DHL Supply Chain (Centro Mercedes-Benz Vitoria).">
   <title>Caja de Herramientas · ELA DHL Vitoria</title>
@@ -11,6 +12,7 @@
        PALETA CORPORATIVA AZUL TURQUESA · 100 % OFFLINE Y MOBILE-FIRST
        ========================================================================== */
     :root {
+      color-scheme: light;
       --primary: #0097a7;
       --primary-dark: #006978;
       --primary-light: #e0f7fa;
@@ -575,6 +577,33 @@
           </div>
         </a>
 
+        <!-- Tarjeta 4: Calendario Laboral 2027 -->
+        <a class="tool-card" href="calendario_ELA_2027.html">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+              <line x1="8" y1="14" x2="8.01" y2="14"/>
+              <line x1="12" y1="14" x2="12.01" y2="14"/>
+              <line x1="16" y1="14" x2="16.01" y2="14"/>
+              <line x1="8" y1="18" x2="8.01" y2="18"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Turnos A / B / C</span>
+            <h3 class="card-title">Calendario Laboral 2027</h3>
+            <p class="card-desc">Consulta tus turnos, horas trabajadas y límite anual, noches según Mercedes, sábados, notas y exporta al móvil (.ics) o en PDF tablón.</p>
+          </div>
+          <div class="card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+        </a>
+
       </div>
     </section>
 
@@ -584,7 +613,7 @@
 
       <div class="cards-grid">
 
-        <!-- Tarjeta 4: Convenio Colectivo DHL Vitoria (HTML interactivo) -->
+        <!-- Tarjeta 5: Convenio Colectivo DHL Vitoria (HTML interactivo) -->
         <a class="tool-card" href="convenio.html">
           <div class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -693,7 +722,7 @@
       if (btnShareWA) {
         btnShareWA.addEventListener('click', function () {
           var url = window.location.href;
-          var text = 'Caja de Herramientas · ELA DHL Vitoria (Escritos, PRL, Preavisos Art. 5, Nóminas y Convenio): ' + url;
+          var text = 'Caja de Herramientas · ELA DHL Vitoria (Escritos, PRL, Preavisos Art. 5, Nóminas, Calendario 2027 y Convenio): ' + url;
           window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
         });
       }
