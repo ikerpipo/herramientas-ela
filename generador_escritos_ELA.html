@@ -3,31 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#006978">
   <title>Generador de Escritos y Solicitudes Formales · ELA DHL Vitoria</title>
   <style>
     /* ==========================================================================
-       PALETA AZUL TURQUESA Y ESTILOS BASE (100% OFFLINE)
+       PALETA AZUL TURQUESA Y ESTILOS BASE (100% OFFLINE · COLOR-SCHEME LIGHT)
        ========================================================================== */
     :root {
+      color-scheme: light;
       --primary: #0097a7;
       --primary-dark: #006978;
+      --primary-hover: #00838f;
       --soft-bg: #e0f7fa;
       --soft-border: #b2ebf2;
       --bg-app: #f4f7f8;
       --bg-card: #ffffff;
       --text-main: #111827;
       --text-muted: #4b5563;
+      --border-soft: #dbe7ea;
       --border-input: #cbd5e1;
       --amber: #d97706;
       --amber-soft: #fef3c7;
       --red: #dc2626;
       --red-soft: #fee2e2;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --radius-sm: 8px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
       --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06);
       --shadow-md: 0 6px 18px rgba(0, 105, 120, 0.10);
-      --font-ui: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
       --font-doc: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
     }
 
@@ -36,7 +41,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
+    html, body {
+      color-scheme: light;
       scroll-behavior: smooth;
     }
 
@@ -50,55 +56,84 @@
       min-height: 100vh;
     }
 
-    /* Cabecera fija */
+    /* ==========================================================================
+       CABECERA COMPACTA Y NO FIJA (DESAPARECE AL HACER SCROLL)
+       ========================================================================== */
     .app-header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
       color: #ffffff;
-      padding: 13px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+      padding: 13px 16px 15px;
+      box-shadow: 0 3px 12px rgba(0, 105, 120, 0.2);
     }
 
     .app-header-inner {
       max-width: 1380px;
       margin: 0 auto;
+    }
+
+    .hdr-top-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hdr-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .hdr-back:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .hdr-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.55px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hdr-main-row {
+      display: flex;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .brand-badge {
-      background: #ffffff;
-      color: var(--primary-dark);
-      font-weight: 900;
-      font-size: 15px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      letter-spacing: -0.4px;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
-    }
-
-    .brand h1 {
+    .hdr-titles h1 {
       margin: 0;
-      font-size: 15.5px;
+      font-size: 18.5px;
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.22;
+      letter-spacing: -0.2px;
     }
 
-    .brand p {
-      margin: 2px 0 0 0;
-      font-size: 11.5px;
+    .hdr-titles p {
+      margin: 3px 0 0 0;
+      font-size: 12px;
       opacity: 0.92;
+      font-weight: 500;
     }
 
     .btn-mobile-jump {
@@ -111,6 +146,11 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-mobile-jump:hover {
+      background: rgba(255, 255, 255, 0.3);
     }
 
     @media (min-width: 1024px) {
@@ -120,7 +160,9 @@
       }
     }
 
-    /* Layout principal */
+    /* ==========================================================================
+       LAYOUT PRINCIPAL
+       ========================================================================== */
     .main-grid {
       max-width: 1380px;
       margin: 0 auto;
@@ -139,7 +181,7 @@
       }
       .preview-col {
         position: sticky;
-        top: 78px;
+        top: 18px;
       }
     }
 
@@ -167,7 +209,7 @@
     /* Tarjetas */
     .card {
       background: var(--bg-card);
-      border: 1px solid var(--soft-border);
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
       padding: 16px;
       box-shadow: var(--shadow-sm);
@@ -189,10 +231,10 @@
 
     .card-title {
       margin: 0;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.45px;
+      letter-spacing: 0.5px;
       color: var(--primary-dark);
     }
 
@@ -214,17 +256,17 @@
       padding: 10px 8px;
       font-family: inherit;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-muted);
-      border-radius: 8px;
+      border-radius: 9px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .group-tab.active {
-      background: #ffffff;
-      color: var(--primary-dark);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 7px rgba(0, 151, 167, 0.25);
     }
 
     /* Selector de modelos */
@@ -246,7 +288,7 @@
       align-items: flex-start;
       gap: 3px;
       padding: 11px 12px;
-      border: 1.5px solid var(--soft-border);
+      border: 1.5px solid var(--border-soft);
       border-radius: var(--radius-md);
       background: #ffffff;
       cursor: pointer;
@@ -257,18 +299,19 @@
 
     .model-btn:hover {
       border-color: var(--primary);
+      background: #f8fdfe;
     }
 
     .model-btn.active {
-      border-color: var(--primary);
+      border: 2px solid var(--primary);
       background: var(--soft-bg);
-      box-shadow: 0 0 0 2px rgba(0, 151, 167, 0.18);
+      box-shadow: 0 3px 10px rgba(0, 151, 167, 0.14);
     }
 
     .model-btn.prl-accent.active {
       border-color: var(--amber);
       background: var(--amber-soft);
-      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.18);
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.15);
     }
 
     .model-name {
@@ -292,7 +335,9 @@
       border-top: 1px dashed var(--soft-border);
     }
 
-    /* Formularios */
+    /* ==========================================================================
+       FORMULARIOS Y SELECTOR PROPIO TIPO APP (OPCIÓN 1 · CERO <select> NATIVOS)
+       ========================================================================== */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -318,12 +363,13 @@
 
     .field input[type="text"],
     .field input[type="date"],
-    .field select,
     .field textarea {
       width: 100%;
+      min-height: 44px;
       padding: 10px 12px;
       font-size: 14.5px;
       font-family: inherit;
+      font-weight: 600;
       color: var(--text-main);
       background: #ffffff;
       border: 1.5px solid var(--border-input);
@@ -332,7 +378,6 @@
     }
 
     .field input:focus,
-    .field select:focus,
     .field textarea:focus {
       outline: none;
       border-color: var(--primary);
@@ -343,6 +388,185 @@
       resize: vertical;
       min-height: 82px;
       line-height: 1.45;
+      font-weight: 500;
+    }
+
+    /* Botón disparador del selector propio tipo app */
+    .app-select-trigger {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .app-select-trigger:hover {
+      border-color: var(--primary);
+      background: #f9fdfe;
+    }
+
+    .app-select-trigger:focus-visible {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 151, 167, 0.18);
+    }
+
+    .app-select-val {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .app-select-arrow {
+      flex-shrink: 0;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* Modal / Hoja inferior del selector propio */
+    .app-select-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 110;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .app-select-backdrop {
+        align-items: center;
+      }
+    }
+
+    .app-select-backdrop.open {
+      display: flex;
+    }
+
+    .app-select-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 82vh;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: sheetIn 0.16s ease-out;
+    }
+
+    @keyframes sheetIn {
+      from { transform: translateY(18px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+
+    .app-select-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      background: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    .app-select-hdr h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .app-select-close {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      min-width: 36px;
+      min-height: 36px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .app-select-close:hover {
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .app-select-list {
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .app-select-opt {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .app-select-opt:hover {
+      background: #f5fbfc;
+      border-color: var(--primary);
+    }
+
+    .app-select-opt.active {
+      background: var(--soft-bg);
+      border: 2px solid var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .app-select-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-select-opt.active .app-select-check {
+      display: inline-flex;
     }
 
     /* Controles de perfil y logo */
@@ -420,7 +644,7 @@
     }
 
     .btn-primary:hover {
-      background: var(--primary-dark);
+      background: var(--primary-hover);
     }
 
     .btn-secondary {
@@ -913,6 +1137,36 @@
       font-style: italic;
     }
 
+    /* Estructura de paginación limpia para impresión (invisible en pantalla) */
+    .print-layout-table,
+    .print-body-group,
+    .print-body-group tr,
+    .print-main-cell {
+      display: block;
+      width: 100%;
+    }
+
+    .print-header-group,
+    .print-footer-group {
+      display: none;
+    }
+
+    .print-main-cell {
+      padding: 0;
+    }
+
+    #letterEditableBody {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      outline: none;
+    }
+
+    .doc-sign-block {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
     /* ==========================================================================
        FORMULARIO OFICIAL FI.SIG.PRL.007 (B/N OFICIAL)
        ========================================================================== */
@@ -1040,14 +1294,14 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: #111827;
+      background: var(--primary-dark);
       color: #ffffff;
       padding: 11px 18px;
       border-radius: 999px;
       font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
-      z-index: 100;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 105, 120, 0.3);
+      z-index: 130;
       opacity: 0;
       transition: all 0.25s ease;
       pointer-events: none;
@@ -1106,16 +1360,16 @@
       }
 
       .a4-sheet {
+        display: block !important;
         width: 210mm !important;
-        min-height: 297mm !important;
+        min-height: auto !important;
+        height: auto !important;
         max-width: none !important;
-        padding: 18mm 20mm !important;
+        padding: 0 20mm !important;
         margin: 0 !important;
         box-shadow: none !important;
-        border-left: none !important;
-        border-right: none !important;
-        border-bottom: none !important;
-        border-top: 3.5px solid #0097a7 !important;
+        border: none !important;
+        border-top: none !important;
         outline: none !important;
         border-radius: 0 !important;
         font-size: 10.5pt !important;
@@ -1123,6 +1377,75 @@
         background: #ffffff !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+      }
+
+      .print-layout-table {
+        display: table !important;
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+
+      .print-header-group {
+        display: table-header-group !important;
+      }
+
+      .print-body-group {
+        display: table-row-group !important;
+      }
+
+      .print-footer-group {
+        display: table-footer-group !important;
+      }
+
+      .print-layout-table tr {
+        display: table-row !important;
+      }
+
+      .print-main-cell {
+        display: table-cell !important;
+        padding: 0 !important;
+      }
+
+      .print-spacer-top {
+        display: table-cell !important;
+        height: 18mm !important;
+        padding: 0 !important;
+        vertical-align: top !important;
+      }
+
+      .print-top-bar {
+        width: 100% !important;
+        height: 3.5px !important;
+        background: #0097a7 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .print-spacer-bottom {
+        display: table-cell !important;
+        height: 18mm !important;
+        padding: 0 !important;
+      }
+
+      #letterEditableBody {
+        display: block !important;
+      }
+
+      .doc-point {
+        orphans: 3;
+        widows: 3;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+
+      .doc-section-heading {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .doc-summary-box {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
 
       .prl-sheet {
@@ -1151,7 +1474,8 @@
         print-color-adjust: exact;
       }
 
-      .doc-signatures {
+      .doc-signatures,
+      .doc-sign-block {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
@@ -1160,17 +1484,20 @@
 </head>
 <body>
 
-  <!-- CABECERA -->
+  <!-- CABECERA COMPACTA Y NO FIJA -->
   <header class="app-header no-print">
     <div class="app-header-inner">
-      <div class="brand">
-        <div class="brand-badge">ELA</div>
-        <div>
-          <h1>Generador de Escritos y Solicitudes Formales</h1>
-          <p>Sección Sindical ELA · DHL Supply Chain Vitoria</p>
-        </div>
+      <div class="hdr-top-row">
+        <a class="hdr-back" href="index.html">← Menú</a>
+        <div class="hdr-badge">ELA · DHL VITORIA</div>
       </div>
-      <button type="button" id="btnJumpPreview" class="btn-mobile-jump">Ver vista previa A4</button>
+      <div class="hdr-main-row">
+        <div class="hdr-titles">
+          <h1>Generador de Escritos y Solicitudes Formales</h1>
+          <p>100 % offline y privado · DHL Supply Chain Vitoria</p>
+        </div>
+        <button type="button" id="btnJumpPreview" class="btn-mobile-jump">Ver vista previa A4</button>
+      </div>
     </div>
   </header>
 
@@ -1185,7 +1512,7 @@
         DHL Exel Supply Chain (Spain), SLU — Centro Mercedes-Benz Vitoria, Las Arenas 1-3, Vitoria-Gasteiz
       </div>
 
-      <!-- 1. MIS DATOS -->
+      <!-- 1. MIS DATOS (SIMPLIFICADO, SIN CATEGORÍA PROFESIONAL) -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">1. Mis datos</h2>
@@ -1201,36 +1528,24 @@
             <input type="text" id="fDni" placeholder="Ej: 16294810K">
           </div>
           <div class="field">
-            <label for="fCategoria">Categoría profesional</label>
-            <input type="text" id="fCategoria" value="Oficial de 2ª" placeholder="Oficial de 2ª">
+            <label for="btnDepto">Área</label>
+            <button type="button" id="btnDepto" class="app-select-trigger" aria-haspopup="dialog">
+              <span class="app-select-val" id="valDepto">Estación</span>
+              <span class="app-select-arrow" aria-hidden="true">▾</span>
+            </button>
           </div>
           <div class="field">
-            <label for="fDepto">Departamento / Área / Sección</label>
-            <select id="fDepto">
-              <option value="Estación">Estación</option>
-              <option value="Zona U">Zona U</option>
-              <option value="Recepciones">Recepciones</option>
-              <option value="Motores">Motores</option>
-              <option value="Secuencias">Secuencias</option>
-              <option value="Otro">Otro</option>
-            </select>
+            <label for="btnTurno">Turno habitual</label>
+            <button type="button" id="btnTurno" class="app-select-trigger" aria-haspopup="dialog">
+              <span class="app-select-val" id="valTurno">A</span>
+              <span class="app-select-arrow" aria-hidden="true">▾</span>
+            </button>
           </div>
           <div class="field span-2 hidden" id="wDeptoOtro">
-            <label for="fDeptoOtro">Especifica tu sección (solo escritos generales)</label>
+            <label for="fDeptoOtro">Especifica tu área (solo escritos generales)</label>
             <input type="text" id="fDeptoOtro" placeholder="Ej: Expediciones / Calidad">
           </div>
-          <div class="field">
-            <label for="fTurno">Turno habitual</label>
-            <select id="fTurno">
-              <option value="Mañana">Mañana</option>
-              <option value="Tarde">Tarde</option>
-              <option value="Noche">Noche</option>
-              <option value="Rotativo M/T" selected>Rotativo M/T</option>
-              <option value="Rotativo M/T/N">Rotativo M/T/N</option>
-              <option value="Jornada partida">Jornada partida</option>
-            </select>
-          </div>
-          <div class="field">
+          <div class="field span-2">
             <label for="fFecha">Fecha del escrito</label>
             <input type="date" id="fFecha">
           </div>
@@ -1297,14 +1612,11 @@
             <input type="text" id="prlNombre" placeholder="Nombre y apellidos">
           </div>
           <div class="field">
-            <label for="prlDepto">Departamento / Área / Sección</label>
-            <select id="prlDepto">
-              <option value="Estación">Estación</option>
-              <option value="Zona U">Zona U</option>
-              <option value="Recepciones">Recepciones</option>
-              <option value="Motores">Motores</option>
-              <option value="Secuencias">Secuencias</option>
-            </select>
+            <label for="btnPrlDepto">Área</label>
+            <button type="button" id="btnPrlDepto" class="app-select-trigger" aria-haspopup="dialog">
+              <span class="app-select-val" id="valPrlDepto">Estación</span>
+              <span class="app-select-arrow" aria-hidden="true">▾</span>
+            </button>
           </div>
           <div class="field">
             <label for="prlFecha">Fecha</label>
@@ -1409,6 +1721,17 @@
 
   </main>
 
+  <!-- MODAL / HOJA INFERIOR REUTILIZABLE PARA SELECTOR TIPO APP (OPCIÓN 1) -->
+  <div id="appSelectBackdrop" class="app-select-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="appSelectTitle">
+    <div class="app-select-sheet">
+      <div class="app-select-hdr">
+        <h3 id="appSelectTitle">Seleccionar opción</h3>
+        <button type="button" id="btnCloseAppSelect" class="app-select-close" aria-label="Cerrar selector">✕</button>
+      </div>
+      <div id="appSelectList" class="app-select-list"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
 
   <script>
@@ -1419,10 +1742,11 @@
     (function () {
       'use strict';
 
-      const FIXED_COMPANY = 'DHL Exel Supply Chain (Spain), SLU — Centro Mercedes-Benz Vitoria, Las Arenas 1-3, Vitoria-Gasteiz';
       const FIXED_CENTER_PRL = 'Mercedes-Benz Vitoria, Las Arenas 1-3, Vitoria-Gasteiz';
       const FIXED_CITY = 'Vitoria-Gasteiz';
+      const AREA_OPTIONS = ['Estación', 'Zona U', 'Recepciones', 'Motores', 'Secuencias', 'Otro'];
       const PRL_DEPTS = ['Estación', 'Zona U', 'Recepciones', 'Motores', 'Secuencias'];
+      const TURNO_OPTIONS = ['A', 'B', 'C'];
 
       const STORAGE_KEYS = {
         PROFILE: 'ela_dhl_profile_v4',
@@ -1448,7 +1772,7 @@
                 'Conciliación de la vida familiar y laboral'
               ]
             },
-            { id: 'horarioActual', label: 'Horario actual', type: 'text', placeholder: 'Ej: Rotativo M/T (06:00-14:00 / 14:00-22:00)' },
+            { id: 'horarioActual', label: 'Horario actual', type: 'text', placeholder: 'Ej: Turno A (06:00-14:00 / 14:00-22:00)' },
             { id: 'horarioPropuesto', label: 'Horario propuesto', type: 'text', placeholder: 'Ej: Turno fijo de Mañana (06:00 a 14:00)' },
             { id: 'fechaInicio', label: 'Fecha de inicio', type: 'date' },
             { id: 'duracionObs', label: 'Duración / observaciones', type: 'textarea', span: 2, placeholder: 'Indica duración estimada y circunstancias familiares...' }
@@ -1549,7 +1873,7 @@
             tipo: 'Cuidado de hijos/as de 0 a 4 años (Art. 2.5 Convenio)',
             fechaInicio: '2027-02-01',
             duracion: '6 meses (hasta el 31 de julio de 2027)',
-            observaciones: 'Solicito confirmación por escrito de la concesión y el reconocimiento de la reserva de puesto conforme al Art. 2.5 del Convenio Colectivo.'
+            observaciones: 'Pido confirmación por escrito de la excedencia y que se respete la reserva de puesto según el Art. 2.5 del Convenio Colectivo.'
           }
         },
         {
@@ -1654,9 +1978,12 @@
       const state = {
         activeGroup: 'plantilla',
         activeModelId: 'conciliacion',
+        profileDepto: 'Estación',
+        profileTurno: 'A',
         modelData: {},
         manualMode: false,
         logoDataUrl: null,
+        activeSelectCallback: null,
         prl: {
           nombre: '',
           depto: 'Estación',
@@ -1747,23 +2074,60 @@
       }
 
       function getProfile() {
-        const deptoSel = $('fDepto') ? $('fDepto').value : 'Estación';
+        const deptoSel = state.profileDepto || 'Estación';
         const deptoOtro = $('fDeptoOtro') ? $('fDeptoOtro').value.trim() : '';
-        const seccion = deptoSel === 'Otro' ? (deptoOtro || '[Sección / Departamento]') : deptoSel;
+        const seccion = deptoSel === 'Otro' ? (deptoOtro || '[Área]') : deptoSel;
         return {
           nombre: ($('fNombre') && $('fNombre').value.trim()) ? $('fNombre').value.trim() : '[Nombre y apellidos]',
           dni: ($('fDni') && $('fDni').value.trim()) ? $('fDni').value.trim() : '[DNI / NIE]',
-          categoria: ($('fCategoria') && $('fCategoria').value.trim()) ? $('fCategoria').value.trim() : 'Oficial de 2ª',
           seccion: seccion,
-          turno: $('fTurno') ? $('fTurno').value : 'Rotativo M/T',
+          turno: state.profileTurno || 'A',
           fechaISO: $('fFecha') ? $('fFecha').value : getTodayISO(),
           fechaLarga: formatLongDate($('fFecha') ? $('fFecha').value : getTodayISO())
         };
       }
 
       // ========================================================================
+      // SELECTOR PROPIO TIPO APP (OPCIÓN 1 · REUTILIZABLE PARA TODOS LOS CAMPOS)
+      // ========================================================================
+      function openAppSelect(title, options, currentVal, onSelect) {
+        const backdrop = $('appSelectBackdrop');
+        const titleEl = $('appSelectTitle');
+        const listEl = $('appSelectList');
+        if (!backdrop || !titleEl || !listEl) return;
+
+        titleEl.textContent = title;
+        state.activeSelectCallback = onSelect;
+
+        listEl.innerHTML = options.map(function (opt, idx) {
+          const isAct = opt === currentVal;
+          return '<button type="button" class="app-select-opt' + (isAct ? ' active' : '') + '" data-opt-idx="' + idx + '">' +
+            '<span>' + escapeHtml(opt) + '</span>' +
+            '<span class="app-select-check" aria-hidden="true">✓</span>' +
+          '</button>';
+        }).join('');
+
+        listEl._options = options;
+        backdrop.classList.add('open');
+      }
+
+      function closeAppSelect() {
+        const backdrop = $('appSelectBackdrop');
+        if (backdrop) backdrop.classList.remove('open');
+        state.activeSelectCallback = null;
+      }
+
+      // ========================================================================
       // PERSISTENCIA EN LOCALSTORAGE (CON TRY/CATCH)
       // ========================================================================
+      function syncProfileTriggers() {
+        if ($('valDepto')) $('valDepto').textContent = state.profileDepto;
+        if ($('valTurno')) $('valTurno').textContent = state.profileTurno;
+        if ($('wDeptoOtro')) {
+          $('wDeptoOtro').classList.toggle('hidden', state.profileDepto !== 'Otro');
+        }
+      }
+
       function saveProfileIfChecked() {
         const chk = $('chkRemember');
         if (!chk || !chk.checked) return;
@@ -1771,10 +2135,9 @@
           const payload = {
             nombre: $('fNombre') ? $('fNombre').value : '',
             dni: $('fDni') ? $('fDni').value : '',
-            categoria: $('fCategoria') ? $('fCategoria').value : 'Oficial de 2ª',
-            depto: $('fDepto') ? $('fDepto').value : 'Estación',
+            depto: state.profileDepto,
             deptoOtro: $('fDeptoOtro') ? $('fDeptoOtro').value : '',
-            turno: $('fTurno') ? $('fTurno').value : 'Rotativo M/T'
+            turno: state.profileTurno
           };
           localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(payload));
         } catch (err) {}
@@ -1787,17 +2150,18 @@
             const p = JSON.parse(raw);
             if ($('fNombre') && p.nombre) $('fNombre').value = p.nombre;
             if ($('fDni') && p.dni) $('fDni').value = p.dni;
-            if ($('fCategoria') && p.categoria) $('fCategoria').value = p.categoria;
-            if ($('fDepto') && p.depto) $('fDepto').value = p.depto;
+            if (p.depto && AREA_OPTIONS.indexOf(p.depto) !== -1) state.profileDepto = p.depto;
             if ($('fDeptoOtro') && p.deptoOtro) $('fDeptoOtro').value = p.deptoOtro;
-            if ($('fTurno') && p.turno) $('fTurno').value = p.turno;
+            if (p.turno && TURNO_OPTIONS.indexOf(p.turno) !== -1) {
+              state.profileTurno = p.turno;
+            } else {
+              state.profileTurno = 'A';
+            }
           }
           const savedLogo = localStorage.getItem(STORAGE_KEYS.LOGO);
           if (savedLogo) state.logoDataUrl = savedLogo;
         } catch (err) {}
-        if ($('wDeptoOtro') && $('fDepto')) {
-          $('wDeptoOtro').classList.toggle('hidden', $('fDepto').value !== 'Otro');
-        }
+        syncProfileTriggers();
       }
 
       function forgetProfile() {
@@ -1806,11 +2170,10 @@
         } catch (err) {}
         if ($('fNombre')) $('fNombre').value = '';
         if ($('fDni')) $('fDni').value = '';
-        if ($('fCategoria')) $('fCategoria').value = 'Oficial de 2ª';
-        if ($('fDepto')) $('fDepto').value = 'Estación';
+        state.profileDepto = 'Estación';
+        state.profileTurno = 'A';
         if ($('fDeptoOtro')) $('fDeptoOtro').value = '';
-        if ($('wDeptoOtro')) $('wDeptoOtro').classList.add('hidden');
-        if ($('fTurno')) $('fTurno').value = 'Rotativo M/T';
+        syncProfileTriggers();
         state.prl.nombre = '';
         state.prl.depto = 'Estación';
         syncPrlInputs();
@@ -1820,7 +2183,7 @@
 
       function syncPrlFromProfile() {
         const rawNombre = $('fNombre') ? $('fNombre').value.trim() : '';
-        const rawDepto = $('fDepto') ? $('fDepto').value : 'Estación';
+        const rawDepto = state.profileDepto || 'Estación';
         if (rawNombre && !state.prl.nombre) {
           state.prl.nombre = rawNombre;
         }
@@ -1832,7 +2195,7 @@
 
       function syncPrlInputs() {
         if ($('prlNombre')) $('prlNombre').value = state.prl.nombre;
-        if ($('prlDepto')) $('prlDepto').value = state.prl.depto;
+        if ($('valPrlDepto')) $('valPrlDepto').textContent = state.prl.depto;
         if ($('prlFecha')) $('prlFecha').value = state.prl.fecha;
         if ($('prlCentro')) $('prlCentro').value = state.prl.centro;
         if ($('prlCondicion')) $('prlCondicion').value = state.prl.condicion;
@@ -1843,7 +2206,7 @@
       }
 
       // ========================================================================
-      // REDACCIÓN DE ESCRITOS FORMALES (6 PLANTILLA + INFORMACIÓN SINDICAL)
+      // REDACCIÓN DE ESCRITOS FORMALES (NATURAL, CLARA Y RIGUROSA)
       // ========================================================================
       function buildLetterData() {
         const model = getActiveModel();
@@ -1858,7 +2221,12 @@
         const bold = function (txt) {
           return '<strong>' + escapeHtml(txt) + '</strong>';
         };
-        const ordinals = ['Primero.—', 'Segundo.—', 'Tercero.—', 'Cuarto.—', 'Quinto.—'];
+        const formatAreaPhrase = function (seccion) {
+          const areaPre = (seccion === 'Estación' || seccion === 'Zona U') ? 'de la ' : 'de ';
+          return 'perteneciente al área ' + areaPre + bold(seccion);
+        };
+        const ordinals = ['1. ', '2. ', '3. ', '4. ', '5. '];
+        const baseIntro = 'Yo, ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', ' + formatAreaPhrase(p.seccion) + ', en el turno ' + bold(p.turno) + ', mediante este escrito:';
 
         const recipientLines = [
           'A LA DIRECCIÓN Y DEPARTAMENTO DE RECURSOS HUMANOS',
@@ -1866,26 +2234,25 @@
           'Centro Mercedes-Benz Vitoria · Las Arenas 1-3, Vitoria-Gasteiz'
         ];
         let subject = '';
-        let introHtml = '';
+        let introHtml = baseIntro;
         let summaryItems = [];
         let expone = [];
         let solicita = [];
         let exponeLabel = 'EXPONGO';
         let solicitaLabel = 'SOLICITO';
-        let closing = 'Sin otro particular y esperando sea atendida mi solicitud, quedo a su disposición para cualquier aclaración.';
+        let closing = 'Quedo a su disposición para cualquier aclaración. Un saludo.';
         let leftSigTitle = 'LA PERSONA TRABAJADORA';
         let signerName = p.nombre;
         let signerSub = 'DNI/NIE: ' + p.dni;
 
         if (model.id === 'conciliacion') {
           const motivo = val('motivo', '[Motivo]');
-          const hAct = val('horarioActual', p.turno);
+          const hAct = val('horarioActual', 'Turno ' + p.turno);
           const hProp = val('horarioPropuesto', '[Horario propuesto]');
           const fIni = dateVal('fechaInicio', '[Fecha de inicio]');
           const obs = val('duracionObs', '');
 
           subject = 'Solicitud de concreción horaria y adaptación de jornada (Art. 34.8 ET)';
-          introHtml = 'D./D.ª ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', categoría profesional ' + bold(p.categoria) + ', adscrito/a a la sección de ' + bold(p.seccion) + ' en turno ' + bold(p.turno) + ', mediante el presente escrito comparece y respetuosamente:';
           summaryItems = [
             { k: 'Motivo', v: motivo, full: true },
             { k: 'Horario actual', v: hAct },
@@ -1893,12 +2260,12 @@
             { k: 'Fecha de inicio', v: fIni, full: true }
           ];
           expone = [
-            'Que al amparo del artículo 34.8 del Estatuto de los Trabajadores y del artículo 2 del Convenio Colectivo de DHL Vitoria, solicito la adaptación y concreción de mi jornada laboral por motivo de ' + motivo + '.',
-            'Que actualmente presto servicios en ' + hAct + ', proponiendo pasar al horario concreto de ' + hProp + ', con efectos a partir del ' + fIni + '.',
-            obs ? 'Duración y circunstancias concurrentes: ' + obs : ''
+            'De acuerdo con el artículo 34.8 del Estatuto de los Trabajadores y el artículo 2 del Convenio Colectivo de DHL Vitoria, solicito adaptar y concretar mi horario de trabajo por ' + motivo + '.',
+            'Actualmente trabajo en ' + hAct + ' y propongo pasar al horario de ' + hProp + ', a partir del ' + fIni + '.',
+            obs ? 'Duración y circunstancias: ' + obs : ''
           ].filter(Boolean);
           solicita = [
-            'Que se acceda a la concreción horaria solicitada y se me comunique respuesta motivada por escrito dentro del plazo legalmente establecido conforme al artículo 34.8 del Estatuto de los Trabajadores.'
+            'Que se acepte esta concreción horaria y se me entregue respuesta motivada por escrito dentro del plazo legal del artículo 34.8 del Estatuto de los Trabajadores.'
           ];
         } else if (model.id === 'reduccion') {
           const motivo = val('motivo', '[Motivo]');
@@ -1908,21 +2275,20 @@
           const fFin = val('fechaFin', '[Fecha fin estimada]');
 
           subject = 'Solicitud de reducción de jornada por guarda legal (Art. 37.6 ET y Art. 2.6 Convenio)';
-          introHtml = 'D./D.ª ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', categoría profesional ' + bold(p.categoria) + ', adscrito/a a la sección de ' + bold(p.seccion) + ' (turno ' + bold(p.turno) + '), mediante el presente escrito comparece y:';
           summaryItems = [
-            { k: 'Causa de reducción', v: motivo, full: true },
+            { k: 'Motivo', v: motivo, full: true },
             { k: 'Reducción solicitada', v: porc },
             { k: 'Horario concreto', v: hor },
             { k: 'Fecha de inicio', v: fIni },
             { k: 'Duración / fin estimado', v: fFin }
           ];
           expone = [
-            'Que al amparo del artículo 37.6 del Estatuto de los Trabajadores y del artículo 2.6 del Convenio Colectivo de DHL Vitoria, comunico mi decisión de acogerme a una reducción de jornada por ' + motivo + '.',
-            'Que la reducción será de ' + porc + ', concretando mi horario diario de trabajo en ' + hor + '.',
-            'Que dicha reducción tendrá efectos desde el ' + fIni + ', con fecha fin estimada ' + fFin + '.'
+            'De acuerdo con el artículo 37.6 del Estatuto de los Trabajadores y el artículo 2.6 del Convenio Colectivo de DHL Vitoria, comunico mi decisión de acogerme a una reducción de jornada por ' + motivo + '.',
+            'La reducción será de ' + porc + ', quedando mi horario diario en ' + hor + '.',
+            'Esta reducción empezará el ' + fIni + ', con fecha fin estimada ' + fFin + '.'
           ];
           solicita = [
-            'Que se tome nota de la presente reducción de jornada y concreción horaria, confirmando por escrito su aplicación en los términos comunicados.'
+            'Que se tramite esta reducción de jornada y concreción horaria, confirmándome por escrito su aplicación.'
           ];
         } else if (model.id === 'permiso') {
           const motivo = val('motivo', 'Permiso retribuido');
@@ -1934,7 +2300,6 @@
           const despTxt = desp === 'No' ? 'Sin desplazamiento fuera de la provincia de Álava.' : 'Con desplazamiento fuera de provincia (' + desp + ').';
 
           subject = 'Solicitud de permiso retribuido — ' + motivo;
-          introHtml = 'D./D.ª ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', categoría profesional ' + bold(p.categoria) + ', sección ' + bold(p.seccion) + ' (turno ' + bold(p.turno) + '), mediante el presente escrito:';
           summaryItems = [
             { k: 'Motivo del permiso', v: motivo, full: true },
             { k: 'Fecha del hecho causante', v: fHecho },
@@ -1944,13 +2309,13 @@
           if (par) summaryItems.push({ k: 'Parentesco / grado', v: par });
 
           expone = [
-            'Que al amparo del artículo 1 y concordantes del Convenio Colectivo de DHL Vitoria y del artículo 37.3 del Estatuto de los Trabajadores, comunico el disfrute del permiso retribuido por ' + motivo + '.',
+            'De acuerdo con el artículo 1 del Convenio Colectivo de DHL Vitoria y el artículo 37.3 del Estatuto de los Trabajadores, comunico que voy a disfrutar del permiso retribuido por ' + motivo + '.',
             (par ? 'Parentesco / grado: ' + par + '. ' : '') + despTxt,
-            'Que el hecho causante tiene lugar el ' + fHecho + ', correspondiendo el disfrute de ' + dias + '.',
-            obs ? 'Observaciones: ' + obs : 'Que se aportará el correspondiente justificante acreditativo conforme a lo dispuesto en el Convenio Colectivo.'
+            'El hecho causante se produce el ' + fHecho + ', correspondiendo el disfrute de ' + dias + '.',
+            obs ? 'Observaciones: ' + obs : 'Entregaré el justificante correspondiente según establece el Convenio Colectivo.'
           ];
           solicita = [
-            'Que se tenga por comunicado y concedido el permiso retribuido en las fechas u horas indicadas, sin merma alguna en mis retribuciones.'
+            'Que se tenga por comunicado y concedido este permiso retribuido en las fechas u horas indicadas, sin reducción en mi salario.'
           ];
         } else if (model.id === 'excedencia') {
           const tipo = val('tipo', '[Tipo de excedencia]');
@@ -1959,19 +2324,18 @@
           const obs = val('observaciones', '');
 
           subject = 'Solicitud de excedencia — ' + tipo;
-          introHtml = 'D./D.ª ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', categoría profesional ' + bold(p.categoria) + ', adscrito/a a ' + bold(p.seccion) + ' (turno ' + bold(p.turno) + '), mediante el presente escrito:';
           summaryItems = [
             { k: 'Modalidad de excedencia', v: tipo, full: true },
             { k: 'Fecha de inicio', v: fIni },
             { k: 'Duración / fecha fin', v: dur }
           ];
           expone = [
-            'Que al amparo del artículo 46 del Estatuto de los Trabajadores y de los artículos 2.5, 2.6 y 3.3 del Convenio Colectivo de DHL Vitoria, solicito el pase a la situación de excedencia en la modalidad de ' + tipo + '.',
-            'Que la fecha de inicio solicitada es el ' + fIni + ', con una duración o fecha de finalización prevista de ' + dur + '.',
-            obs ? 'Observaciones: ' + obs : 'Que solicito el reconocimiento expreso de los derechos de reserva de puesto, antigüedad o reingreso preferente que correspondan legal y convencionalmente.'
+            'De acuerdo con el artículo 46 del Estatuto de los Trabajadores y los artículos 2.5, 2.6 y 3.3 del Convenio Colectivo de DHL Vitoria, solicito pasar a situación de excedencia en la modalidad de ' + tipo + '.',
+            'La fecha de inicio solicitada es el ' + fIni + ', con una duración o fecha fin prevista de ' + dur + '.',
+            obs ? 'Observaciones: ' + obs : 'Pido que se reconozcan los derechos de reserva de puesto, antigüedad o reingreso preferente que correspondan según la ley y el Convenio.'
           ];
           solicita = [
-            'Que se confirme por escrito la concesión de la excedencia solicitada en los términos expuestos.'
+            'Que se me confirme por escrito la concesión de la excedencia en los términos indicados.'
           ];
         } else if (model.id === 'nomina') {
           const mes = val('mesAnio', '[Mes y año]');
@@ -1980,7 +2344,6 @@
           const desc = val('descripcion', '[Descripción detallada]');
 
           subject = 'Reclamación de nómina y diferencias salariales — ' + mes;
-          introHtml = 'D./D.ª ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', categoría profesional ' + bold(p.categoria) + ', sección ' + bold(p.seccion) + ' (turno ' + bold(p.turno) + '), mediante el presente escrito:';
           summaryItems = [
             { k: 'Periodo afectado', v: mes },
             { k: 'Concepto reclamado', v: conc }
@@ -1988,12 +2351,12 @@
           if (imp) summaryItems.push({ k: 'Importe aproximado', v: imp, full: true });
 
           expone = [
-            'Que revisado el recibo de salarios correspondiente a ' + mes + ', he detectado una diferencia en el concepto de ' + conc + '.',
-            'Detalle de la diferencia observada: ' + desc + '.',
-            imp ? 'Que el importe aproximado pendiente de regularización asciende a ' + imp + '.' : ''
+            'Al revisar mi nómina correspondiente a ' + mes + ', he detectado una diferencia en el concepto de ' + conc + '.',
+            'Detalle de la diferencia: ' + desc + '.',
+            imp ? 'El importe aproximado pendiente de abono es de ' + imp + '.' : ''
           ].filter(Boolean);
           solicita = [
-            'Que se revise la nómina indicada conforme al Convenio Colectivo de centro y al artículo 29 del Estatuto de los Trabajadores, procediendo al abono de las cantidades adeudadas en la próxima mensualidad y facilitando respuesta por escrito.'
+            'Que se revise esta nómina conforme al Convenio Colectivo y al artículo 29 del Estatuto de los Trabajadores, abonando las cantidades pendientes en la próxima mensualidad y dándome respuesta por escrito.'
           ];
         } else if (model.id === 'contingencias') {
           const destino = val('destino', 'Accidente Laboral');
@@ -2002,12 +2365,11 @@
           const puestoHor = val('puestoHorario', '');
           const obs = val('observaciones', '');
 
-          let cuarto = 'Que, por todo ello, solicito informe por parte de la dirección donde se especifique la actividad y circunstancias concurrentes (horario de trabajo y categoría profesional) que estaba desempeñando el pasado ' + fechaAcc + '.';
-          if (puestoHor) cuarto += ' Puesto y horario desempeñados ese día: ' + puestoHor + '.';
+          let cuarto = 'Por todo ello, pido a la empresa un informe en el que conste la actividad y las circunstancias concurrentes (horario de trabajo y categoría profesional) del pasado ' + fechaAcc + '.';
+          if (puestoHor) cuarto += ' Puesto y horario de ese día: ' + puestoHor + '.';
           if (obs) cuarto += ' Observaciones adicionales: ' + obs;
 
           subject = 'Solicitud de informe empresarial para cambio de contingencias (' + destino + ')';
-          introHtml = bold(p.nombre) + ', trabajador/a de dicha empresa, con DNI/NIE ' + bold(p.dni) + ', categoría profesional ' + bold(p.categoria) + ' y adscrito/a a la sección de ' + bold(p.seccion) + ', mediante la presente:';
           summaryItems = [
             { k: 'Contingencia solicitada', v: destino },
             { k: 'Fecha del hecho causante', v: fechaAcc }
@@ -2016,16 +2378,15 @@
           if (puestoHor) summaryItems.push({ k: 'Puesto y horario', v: puestoHor, full: !d.fechaBaja });
 
           expone = [
-            'Que actualmente me encuentro en situación de Incapacidad Temporal por Enfermedad Común' + bajaTxt + '.',
-            'Que es mi pretensión iniciar ante el Instituto Nacional de la Seguridad Social (INSS) el procedimiento de Solicitud de Cambio de Contingencias de Enfermedad Común a ' + destino + '.',
-            'Que entre la documentación a presentar en el INSS para dicha solicitud de Cambio de Contingencias se me solicita «informe de la empresa donde se especifique la actividad del trabajador/a, así como las circunstancias concurrentes en la fecha del posible accidente (horario de trabajo, categoría profesional)».',
+            'Actualmente me encuentro de baja por Incapacidad Temporal por Enfermedad Común' + bajaTxt + '.',
+            'Voy a iniciar ante el Instituto Nacional de la Seguridad Social (INSS) el trámite de Cambio de Contingencias de Enfermedad Común a ' + destino + '.',
+            'Entre la documentación que pide el INSS figura un «informe de la empresa donde se especifique la actividad del trabajador/a, así como las circunstancias concurrentes en la fecha del posible accidente (horario de trabajo, categoría profesional)».',
             cuarto
           ];
           solicitaLabel = 'POR TODO ELLO, SOLICITO';
           solicita = [
-            'Que se me realice y entregue el informe anteriormente mencionado a la mayor brevedad posible para su presentación ante el INSS.'
+            'Que se me prepare y entregue este informe lo antes posible para poder presentarlo ante el INSS.'
           ];
-          closing = 'Sin otro particular y esperando sea atendida mi solicitud, reciban un cordial saludo.';
         } else if (model.id === 'info_sindical') {
           const calidad = val('calidad', 'Delegado/a de la Sección Sindical de ELA / Miembro del Comité de Empresa');
           const fundamento = val('fundamento', '');
@@ -2034,7 +2395,7 @@
           const petRaw = val('peticion', '[Información o petición concreta]');
 
           subject = val('asunto', 'Solicitud de información sindical');
-          introHtml = 'D./D.ª ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', actuando en calidad de ' + bold(calidad) + (fundamento ? ', al amparo de ' + escapeHtml(fundamento) : '') + ', mediante el presente escrito:';
+          introHtml = 'Yo, ' + bold(p.nombre) + ', con DNI/NIE ' + bold(p.dni) + ', en calidad de ' + bold(calidad) + (fundamento ? ', al amparo de ' + escapeHtml(fundamento) : '') + ', mediante este escrito:';
           summaryItems = [
             { k: 'Representación', v: calidad, full: true }
           ];
@@ -2043,17 +2404,17 @@
           expone = expRaw.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
           solicita = petRaw.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
           if (plazo) {
-            solicita.push('Que la documentación o respuesta solicitada sea facilitada en el plazo máximo de ' + plazo + '.');
+            solicita.push('Que la documentación o respuesta solicitada se entregue en un plazo máximo de ' + plazo + '.');
           }
           leftSigTitle = 'LA REPRESENTACIÓN SINDICAL';
           signerName = p.nombre;
           signerSub = calidad;
-          closing = 'Sin otro particular y quedando a la espera de su respuesta por escrito, reciban un cordial saludo.';
+          closing = 'Quedo a la espera de su respuesta por escrito. Un saludo.';
         }
 
         const exponePoints = expone.map(function (text, idx) {
           return {
-            lead: ordinals[idx] || ((idx + 1) + '.—'),
+            lead: ordinals[idx] || ((idx + 1) + '. '),
             text: text
           };
         });
@@ -2108,37 +2469,47 @@
         const editableClass = state.manualMode ? ' is-editable' : '';
 
         const html =
-          '<article class="a4-sheet' + editableClass + '" id="letterSheet"' + editableAttr + '>' +
-            logoHtml +
-            '<div class="doc-date-line">' + FIXED_CITY + ', a ' + escapeHtml(doc.profile.fechaLarga) + '</div>' +
-            '<div class="doc-recipient">' +
-              '<div class="doc-recipient-l1">' + escapeHtml(doc.recipientLines[0]) + '</div>' +
-              '<div class="doc-recipient-l2">' + escapeHtml(doc.recipientLines[1]) + '</div>' +
-              '<div class="doc-recipient-l3">' + escapeHtml(doc.recipientLines[2]) + '</div>' +
-            '</div>' +
-            '<div class="doc-subject"><span class="doc-subject-tag">ASUNTO:</span> ' + escapeHtml(doc.subject) + '</div>' +
-            '<div class="doc-body">' +
-              '<p class="doc-intro">' + doc.introHtml + '</p>' +
-              summaryHtml +
-              '<div class="doc-section-heading"><span>' + escapeHtml(doc.exponeLabel) + '</span></div>' +
-              '<div class="doc-points">' + exponeHtml + '</div>' +
-              '<div class="doc-section-heading"><span>' + escapeHtml(doc.solicitaLabel) + '</span></div>' +
-              '<div class="doc-solicita-box">' + solicitaHtml + '</div>' +
-              '<p class="doc-closing">' + escapeHtml(doc.closing) + '</p>' +
-            '</div>' +
-            '<div class="doc-signatures">' +
-              '<div class="sig-col">' +
-                '<div class="sig-col-title">' + escapeHtml(doc.leftSigTitle) + '</div>' +
-                '<div class="sig-col-space"></div>' +
-                '<div class="sig-col-line"><strong>' + escapeHtml(doc.signerName) + '</strong><br>' + escapeHtml(doc.signerSub) + '</div>' +
-              '</div>' +
-              '<div class="sig-col">' +
-                '<div class="sig-col-title">RECIBÍ LA EMPRESA</div>' +
-                '<div class="sig-col-space"></div>' +
-                '<div class="sig-col-line">Fecha, firma y sello de recepción<br>____ / ____ / 202__</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="doc-duplicate-note">Documento emitido por duplicado ejemplar (original para la empresa y copia sellada para la persona interesada).</div>' +
+          '<article class="a4-sheet' + editableClass + '" id="letterSheet">' +
+            '<table class="print-layout-table">' +
+              '<thead class="print-header-group"><tr><td class="print-spacer-top"><div class="print-top-bar"></div></td></tr></thead>' +
+              '<tbody class="print-body-group"><tr><td class="print-main-cell">' +
+                '<div id="letterEditableBody"' + editableAttr + '>' +
+                  logoHtml +
+                  '<div class="doc-date-line">' + FIXED_CITY + ', a ' + escapeHtml(doc.profile.fechaLarga) + '</div>' +
+                  '<div class="doc-recipient">' +
+                    '<div class="doc-recipient-l1">' + escapeHtml(doc.recipientLines[0]) + '</div>' +
+                    '<div class="doc-recipient-l2">' + escapeHtml(doc.recipientLines[1]) + '</div>' +
+                    '<div class="doc-recipient-l3">' + escapeHtml(doc.recipientLines[2]) + '</div>' +
+                  '</div>' +
+                  '<div class="doc-subject"><span class="doc-subject-tag">ASUNTO:</span> ' + escapeHtml(doc.subject) + '</div>' +
+                  '<div class="doc-body">' +
+                    '<p class="doc-intro">' + doc.introHtml + '</p>' +
+                    summaryHtml +
+                    '<div class="doc-section-heading"><span>' + escapeHtml(doc.exponeLabel) + '</span></div>' +
+                    '<div class="doc-points">' + exponeHtml + '</div>' +
+                    '<div class="doc-section-heading"><span>' + escapeHtml(doc.solicitaLabel) + '</span></div>' +
+                    '<div class="doc-solicita-box">' + solicitaHtml + '</div>' +
+                    '<p class="doc-closing">' + escapeHtml(doc.closing) + '</p>' +
+                  '</div>' +
+                  '<div class="doc-sign-block">' +
+                    '<div class="doc-signatures">' +
+                      '<div class="sig-col">' +
+                        '<div class="sig-col-title">' + escapeHtml(doc.leftSigTitle) + '</div>' +
+                        '<div class="sig-col-space"></div>' +
+                        '<div class="sig-col-line"><strong>' + escapeHtml(doc.signerName) + '</strong><br>' + escapeHtml(doc.signerSub) + '</div>' +
+                      '</div>' +
+                      '<div class="sig-col">' +
+                        '<div class="sig-col-title">RECIBÍ LA EMPRESA</div>' +
+                        '<div class="sig-col-space"></div>' +
+                        '<div class="sig-col-line">Fecha, firma y sello de recepción<br>____ / ____ / 202__</div>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="doc-duplicate-note">Se entrega copia sellada para la persona trabajadora.</div>' +
+                  '</div>' +
+                '</div>' +
+              '</td></tr></tbody>' +
+              '<tfoot class="print-footer-group"><tr><td class="print-spacer-bottom"></td></tr></tfoot>' +
+            '</table>' +
           '</article>';
 
         if ($('printDocument')) {
@@ -2277,7 +2648,7 @@
       }
 
       // ========================================================================
-      // RENDERIZADO DE CONTROLES Y CAMBIO DE MODELO
+      // RENDERIZADO DE CONTROLES Y CAMBIO DE MODELO (CERO <select> NATIVOS)
       // ========================================================================
       function renderModelsList() {
         const container = $('modelsContainer');
@@ -2305,11 +2676,13 @@
           const val = data[f.id] !== undefined ? data[f.id] : '';
           const spanClass = f.span === 2 ? ' span-2' : '';
           if (f.type === 'select') {
-            const opts = f.options.map(function (o) {
-              const sel = val === o ? ' selected' : '';
-              return '<option value="' + escapeHtml(o) + '"' + sel + '>' + escapeHtml(o) + '</option>';
-            }).join('');
-            return '<div class="field' + spanClass + '"><label for="sf_' + f.id + '">' + escapeHtml(f.label) + '</label><select id="sf_' + f.id + '" data-field="' + f.id + '">' + opts + '</select></div>';
+            return '<div class="field' + spanClass + '">' +
+              '<label for="sf_btn_' + f.id + '">' + escapeHtml(f.label) + '</label>' +
+              '<button type="button" id="sf_btn_' + f.id + '" class="app-select-trigger" data-select-field="' + f.id + '" aria-haspopup="dialog">' +
+                '<span class="app-select-val">' + escapeHtml(val) + '</span>' +
+                '<span class="app-select-arrow" aria-hidden="true">▾</span>' +
+              '</button>' +
+            '</div>';
           }
           if (f.type === 'textarea') {
             return '<div class="field' + spanClass + '"><label for="sf_' + f.id + '">' + escapeHtml(f.label) + '</label><textarea id="sf_' + f.id + '" data-field="' + f.id + '" placeholder="' + escapeHtml(f.placeholder || '') + '">' + escapeHtml(val) + '</textarea></div>';
@@ -2452,7 +2825,6 @@
         c.height = H;
         const ctx = c.getContext('2d');
 
-        // Fondo blanco
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, W, H);
         ctx.strokeStyle = '#000000';
@@ -2460,7 +2832,7 @@
         ctx.textBaseline = 'top';
 
         const L = 70;
-        const TW = W - 140; // 1100 px
+        const TW = W - 140;
 
         function box(x, y, w, h, fill) {
           if (fill) {
@@ -2482,7 +2854,6 @@
           });
         }
 
-        // Cabecera común
         box(L, 70, 300, 50);
         ctx.font = 'bold 18px Arial, sans-serif';
         ctx.fillText('Documento Nº: FI.SIG.PRL.007', L + 12, 86);
@@ -2502,7 +2873,6 @@
         ctx.textAlign = 'left';
 
         if (pageNum === 1) {
-          // Sección 1
           box(L, 170, TW, 38, '#e5e7eb');
           ctx.font = 'bold 16.5px Arial, sans-serif';
           ctx.fillText('A cumplimentar por el COMUNICANTE DEL RIESGO. Después, entregar al mando jerárquico inmediato.', L + 12, 181);
@@ -2527,7 +2897,6 @@
           ctx.fillText('Centro de Trabajo:', L + 12, 283);
           drawWrapped(p.centro, L + 12, 305, TW - 24, '19px Arial, sans-serif', 22, 1);
 
-          // Bloque condición + 4 cajas derechas
           box(L, 334, 550, 356);
           ctx.font = 'bold 15px Arial, sans-serif';
           ctx.fillText('Condición peligrosa o acto inseguro observada', L + 12, 344);
@@ -2563,7 +2932,6 @@
             ctx.drawImage(sigImg, L + 570, 624, sigImg.width * ratio, sigImg.height * ratio);
           }
 
-          // Sección 2
           box(L, 690, TW, 58, '#e5e7eb');
           drawWrapped('A cumplimentar por el MANDO JERÁRQUICO INMEDIATO. Después, entregar al Coordinador de Prevención. Si es el caso el Jefe de Turno hará llegar este documento, en el menor plazo posible, al Coordinador de Prevención de Riesgos Laborales.', L + 12, 700, TW - 24, 'bold 15.5px Arial, sans-serif', 20, 2);
 
@@ -2575,7 +2943,6 @@
           box(L + 870, 748, 230, 72);
           ctx.fillText('Fecha', L + 882, 758);
 
-          // Sección 3
           box(L, 820, TW, 54, '#e5e7eb');
           drawWrapped('A cumplimentar por el Coordinador de Prevención del Centro de Trabajo. Después, entregará copia al Responsable designado para la implantación de la acción correctiva.', L + 12, 829, TW - 24, 'bold 15.5px Arial, sans-serif', 20, 2);
 
@@ -2615,9 +2982,8 @@
           box(L + 550, 1238, 550, 74);
           ctx.fillText('Fecha límite implantación de la acción correctiva', L + 562, 1248);
 
-          // Sección 4
           box(L, 1312, TW, 58, '#e5e7eb');
-          drawWrapped('A cumplimentar por el Coordinador de Prevención de Riesgos Laborales. En caso de tener que reconsiderar la acción propuesta, se volverá al cuadro anterior. En caso satisfactorio y cierre, se entregará copia al COMUNICANTE DEL RIESGO.', L + 12, 1321, TW - 24, 'bold 15px Arial, sans-serif', 20, 2);
+          drawWrapped('A cumplimentar por el Coordinador de Prevención de Riesgos Laborales. En caso de tener que reconsiderar la acción propuesta, se volverá al cuadro anterior. En caso satisfactorio y cierre, se entregará copia al COMUNICANTE DEL RIESGO.', L + 12, 1321, TW - 24, 'bold 15.5px Arial, sans-serif', 20, 2);
 
           box(L, 1370, 550, 132);
           ctx.font = 'bold 15px Arial, sans-serif';
@@ -2639,10 +3005,8 @@
           ctx.fillText('Firma', L + 837, 1380);
           ctx.fillText('Fecha', L + 837, 1450);
 
-          // Pie legal DSC
           drawWrapped('Este documento contiene información secreta confidencial y de marca registrada de DSC, a la cuál usted tiene acceso como condición de empleado. La revelación de esta información está absolutamente prohibida sin la expresa autorización por escrito de DSC.', L, 1524, TW, '14px Arial, sans-serif', 19, 3);
         } else {
-          // Página 2: Dorso
           box(L, 170, TW, 38, '#e5e7eb');
           ctx.font = 'bold 16.5px Arial, sans-serif';
           ctx.fillText('DATOS IDENTIFICATIVOS DEL COMUNICADO (CONTINUACIÓN AL DORSO)', L + 12, 181);
@@ -2713,8 +3077,6 @@
         const offsets = [0];
         pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
 
-        // Obj 1: Catalog, Obj 2: Pages
-        // Por cada página i (0..n-1): Image = 3 + 3*i, Content = 4 + 3*i, Page = 5 + 3*i
         offsets.push(length);
         pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
 
@@ -2804,7 +3166,7 @@
       }
 
       function copyLetterText() {
-        const sheet = $('letterSheet');
+        const sheet = $('letterEditableBody') || $('letterSheet');
         const text = sheet ? sheet.innerText : '';
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -2837,7 +3199,7 @@
         }
 
         const exponeWord = doc.exponePoints.map(function (pt) {
-          return '<p style="margin:0 0 8px 0;padding-left:10px;border-left:2px solid #b2ebf2;text-align:justify;"><strong style="color:#006978;">' + escapeHtml(pt.lead) + '</strong> ' + escapeHtml(pt.text) + '</p>';
+          return '<p style="margin:0 0 8px 0;padding-left:10px;border-left:2px solid #b2ebf2;text-align:justify;"><strong style="color:#006978;">' + escapeHtml(pt.lead) + '</strong>' + escapeHtml(pt.text) + '</p>';
         }).join('');
 
         const solicitaWord = doc.solicita.map(function (s) {
@@ -2885,7 +3247,7 @@
                   '</td>' +
                 '</tr>' +
               '</table>' +
-              '<p style="margin-top:18px;padding-top:8px;border-top:1px solid #e5e7eb;font-size:8.2pt;color:#6b7280;text-align:center;font-style:italic;">Documento emitido por duplicado ejemplar (original para la empresa y copia sellada para la persona interesada).</p>' +
+              '<p style="margin-top:18px;padding-top:8px;border-top:1px solid #e5e7eb;font-size:8.2pt;color:#6b7280;text-align:center;font-style:italic;">Se entrega copia sellada para la persona trabajadora.</p>' +
             '</div>' +
           '</body></html>';
 
@@ -2899,6 +3261,73 @@
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
         showToast('Archivo .DOC descargado');
+      }
+
+      // ========================================================================
+      // EVENTOS DEL SELECTOR PROPIO TIPO APP
+      // ========================================================================
+      if ($('btnCloseAppSelect')) {
+        $('btnCloseAppSelect').addEventListener('click', closeAppSelect);
+      }
+
+      if ($('appSelectBackdrop')) {
+        $('appSelectBackdrop').addEventListener('click', function (e) {
+          if (e.target === $('appSelectBackdrop')) closeAppSelect();
+        });
+      }
+
+      if ($('appSelectList')) {
+        $('appSelectList').addEventListener('click', function (e) {
+          const btn = e.target.closest('.app-select-opt');
+          if (!btn) return;
+          const idx = parseInt(btn.dataset.optIdx, 10);
+          const opts = $('appSelectList')._options || [];
+          const picked = opts[idx];
+          const cb = state.activeSelectCallback;
+          closeAppSelect();
+          if (cb && picked !== undefined) cb(picked);
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeAppSelect();
+      });
+
+      // Triggers de "1. Mis datos"
+      if ($('btnDepto')) {
+        $('btnDepto').addEventListener('click', function () {
+          openAppSelect('Selecciona tu Área', AREA_OPTIONS, state.profileDepto, function (val) {
+            state.profileDepto = val;
+            syncProfileTriggers();
+            if (PRL_DEPTS.indexOf(val) !== -1) {
+              state.prl.depto = val;
+              if ($('valPrlDepto')) $('valPrlDepto').textContent = val;
+            }
+            saveProfileIfChecked();
+            if (!state.manualMode) renderPreview();
+          });
+        });
+      }
+
+      if ($('btnTurno')) {
+        $('btnTurno').addEventListener('click', function () {
+          openAppSelect('Selecciona tu Turno habitual', TURNO_OPTIONS, state.profileTurno, function (val) {
+            state.profileTurno = val;
+            syncProfileTriggers();
+            saveProfileIfChecked();
+            if (!state.manualMode) renderPreview();
+          });
+        });
+      }
+
+      if ($('btnPrlDepto')) {
+        $('btnPrlDepto').addEventListener('click', function () {
+          openAppSelect('Área del comunicado PRL', PRL_DEPTS, state.prl.depto, function (val) {
+            state.prl.depto = val;
+            if ($('valPrlDepto')) $('valPrlDepto').textContent = val;
+            renderPrlPreview();
+          });
+        });
       }
 
       // ========================================================================
@@ -2923,7 +3352,7 @@
       }
 
       // Listeners de "1. Mis datos"
-      ['fNombre', 'fDni', 'fCategoria', 'fDeptoOtro', 'fFecha'].forEach(function (id) {
+      ['fNombre', 'fDni', 'fDeptoOtro', 'fFecha'].forEach(function (id) {
         const el = $(id);
         if (!el) return;
         el.addEventListener('input', function () {
@@ -2936,29 +3365,9 @@
             state.prl.fecha = el.value;
             if ($('prlFecha')) $('prlFecha').value = state.prl.fecha;
           }
-          renderPreview();
+          if (!state.manualMode || getActiveModel().isPRL) renderPreview();
         });
       });
-
-      if ($('fDepto')) {
-        $('fDepto').addEventListener('change', function () {
-          const v = $('fDepto').value;
-          if ($('wDeptoOtro')) $('wDeptoOtro').classList.toggle('hidden', v !== 'Otro');
-          if (PRL_DEPTS.indexOf(v) !== -1) {
-            state.prl.depto = v;
-            if ($('prlDepto')) $('prlDepto').value = v;
-          }
-          saveProfileIfChecked();
-          renderPreview();
-        });
-      }
-
-      if ($('fTurno')) {
-        $('fTurno').addEventListener('change', function () {
-          saveProfileIfChecked();
-          renderPreview();
-        });
-      }
 
       if ($('chkRemember')) {
         $('chkRemember').addEventListener('change', function () {
@@ -3016,7 +3425,7 @@
         });
       }
 
-      // Listeners campos específicos de escritos
+      // Listeners campos específicos de escritos (inputs + triggers selector propio)
       if ($('specificFields')) {
         const onFieldChange = function (e) {
           const fid = e.target.dataset.field;
@@ -3026,6 +3435,23 @@
         };
         $('specificFields').addEventListener('input', onFieldChange);
         $('specificFields').addEventListener('change', onFieldChange);
+
+        $('specificFields').addEventListener('click', function (e) {
+          const trigger = e.target.closest('[data-select-field]');
+          if (!trigger) return;
+          const fid = trigger.dataset.selectField;
+          const model = getActiveModel();
+          const fieldDef = model.fields.find(function (f) { return f.id === fid; });
+          if (!fieldDef || !fieldDef.options) return;
+          const curVal = state.modelData[model.id][fid] || fieldDef.options[0];
+
+          openAppSelect(fieldDef.label, fieldDef.options, curVal, function (picked) {
+            state.modelData[model.id][fid] = picked;
+            const valSpan = trigger.querySelector('.app-select-val');
+            if (valSpan) valSpan.textContent = picked;
+            if (!state.manualMode) renderPreview();
+          });
+        });
       }
 
       // Ejemplos y limpieza de escritos
@@ -3065,8 +3491,9 @@
           state.manualMode = $('toggleManual').checked;
           if ($('manualBanner')) $('manualBanner').classList.toggle('hidden', !state.manualMode);
           renderLetterPreview();
-          if (state.manualMode && $('letterSheet')) {
-            $('letterSheet').focus();
+          const editTarget = $('letterEditableBody') || $('letterSheet');
+          if (state.manualMode && editTarget) {
+            editTarget.focus();
             showToast('Puedes editar cualquier texto directamente en la hoja A4');
           }
         });
@@ -3091,7 +3518,6 @@
         el.addEventListener('change', handler);
       }
       bindPrlField('prlNombre', 'nombre');
-      bindPrlField('prlDepto', 'depto');
       bindPrlField('prlFecha', 'fecha');
       bindPrlField('prlCentro', 'centro');
       bindPrlField('prlCondicion', 'condicion');
