@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#006978">
+  <title>Asistente de Permisos Retribuidos · ELA DHL Vitoria</title>
+  <style>
+    /* ==========================================================================
+       PALETA CORPORATIVA AZUL TURQUESA · ELA DHL SUPPLY CHAIN VITORIA
+       100 % OFFLINE · MOBILE-FIRST · MODO CLARO FORZADO · CERO <select> NATIVOS
+       ========================================================================== */
+    :root {
+      color-scheme: light;
+      --primary: #0097a7;
+      --primary-dark: #006978;
+      --primary-light: #e0f7fa;
+      --border-soft: #b2ebf2;
+      --bg-page: #f3f7f8;
+      --text-main: #172b30;
+      --text-muted: #4e656b;
+      --white: #ffffff;
+      --line-subtle: #dbe7ea;
+      --amber-bg: #fff8e1;
+      --amber-border: #ffe082;
+      --amber-accent: #d97706;
+      --amber-text: #7c4a03;
+      --wa-green: #128c7e;
+      --wa-green-dark: #0e6f64;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 2px 6px rgba(23, 43, 48, 0.05);
+      --shadow-md: 0 6px 18px rgba(0, 105, 120, 0.10);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: light;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       CABECERA COMPACTA NO FIJA (ESTÁTICA)
+       ========================================================================== */
+    .app-header {
+      position: static;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: var(--white);
+      padding: 14px 16px 18px;
+      box-shadow: 0 3px 12px rgba(0, 105, 120, 0.20);
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hdr-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .hdr-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .hdr-back:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .hdr-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      white-space: nowrap;
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.25px;
+    }
+
+    .app-header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      opacity: 0.92;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL Y PESTAÑAS
+       ========================================================================== */
+    main {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+      flex: 1;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--white);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(0, 151, 167, 0.25);
+    }
+
+    .tab-sync-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active .tab-sync-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: var(--white);
+    }
+
+    .pane {
+      display: none;
+    }
+
+    .pane.active {
+      display: block;
+    }
+
+    /* ==========================================================================
+       TARJETAS Y PASO 1 (6 MOTIVOS)
+       ========================================================================== */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.55px;
+      color: var(--primary-dark);
+    }
+
+    .motives-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    @media (min-width: 640px) {
+      .motives-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 11px;
+      }
+    }
+
+    .motive-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--line-subtle);
+      background: var(--white);
+      color: var(--text-main);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .motive-card:hover {
+      border-color: var(--primary);
+      background: #f7fdfe;
+    }
+
+    .motive-card.active {
+      border: 2px solid var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 3px 10px rgba(0, 151, 167, 0.15);
+    }
+
+    .mc-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mc-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .motive-card.active .mc-icon {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .mc-icon svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+
+    .mc-art {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .motive-card.active .mc-art {
+      background: var(--white);
+    }
+
+    .mc-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       PASO 2: PILLS Y BOTONES TÁCTILES DINÁMICOS
+       ========================================================================== */
+    .subq-block {
+      margin-bottom: 14px;
+    }
+
+    .subq-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .subq-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-list.pills-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .opt-list.pills-row {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--line-subtle);
+      background: var(--white);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--primary);
+      background: #f7fdfe;
+    }
+
+    .opt-btn.active {
+      border: 2px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .opt-check {
+      width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.active .opt-check {
+      display: inline-flex;
+    }
+
+    .subq-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-page);
+      border-left: 3px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    /* ==========================================================================
+       TARJETA DE RESULTADO EN PESTAÑA 1
+       ========================================================================== */
+    .result-card {
+      background: var(--white);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+    }
+
+    .res-hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: var(--white);
+      padding: 16px;
+    }
+
+    .res-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .res-art-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .res-extra-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.18);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .res-headline {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.3px;
+    }
+
+    .res-subtitle {
+      margin: 5px 0 0;
+      font-size: 13px;
+      opacity: 0.94;
+      font-weight: 500;
+    }
+
+    .res-body {
+      padding: 16px;
+    }
+
+    .res-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .res-mini-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .res-mini-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .res-mini-lbl {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary-dark);
+      margin-bottom: 3px;
+    }
+
+    .res-mini-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .res-sec-lbl {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--primary-dark);
+      margin-bottom: 7px;
+    }
+
+    .res-list {
+      margin: 0 0 14px;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .res-list li {
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .res-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .res-amber-box {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      border-left: 4px solid var(--amber-accent);
+      color: var(--amber-text);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* Desplegable automático de familiares cubiertos en Pestaña 1 */
+    .kin-quick-details {
+      background: #f7fcfd;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .kin-quick-details summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .kin-quick-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .kin-quick-details summary::after {
+      content: "▾";
+      font-size: 15px;
+      transition: transform 0.16s ease;
+    }
+
+    .kin-quick-details[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .kin-quick-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .kin-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .kin-qchip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      border: 1px solid var(--border-soft);
+      color: var(--primary-dark);
+    }
+
+    .kin-qchip.is-focus {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: var(--white);
+    }
+
+    .kin-qchip-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      opacity: 0.9;
+    }
+
+    .kin-quick-msg {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .btn-open-map {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--primary);
+      background: var(--white);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-open-map:hover {
+      background: var(--primary-light);
+    }
+
+    .res-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .btn-wa {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      background: var(--wa-green);
+      color: var(--white);
+      border: 1.5px solid var(--wa-green);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-wa:active {
+      transform: scale(0.985);
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-green-dark);
+      border-color: var(--wa-green-dark);
+    }
+
+    /* ==========================================================================
+       PESTAÑA 2: PARENTESCOS (ART. 20) AUTOMÁTICA Y SINCRONIZADA
+       ========================================================================== */
+    .sync-banner {
+      background: var(--primary-light);
+      border: 1.5px solid var(--border-soft);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .sync-banner-k {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+
+    .sync-banner-v {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .sync-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .sync-pill {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-subtle);
+      background: var(--white);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .sync-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .sync-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+
+    .kin-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 9px 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .kin-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .leg-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .leg-dot.inc {
+      background: var(--primary-light);
+      border: 2px solid var(--primary);
+    }
+
+    .leg-dot.info {
+      background: var(--amber-bg);
+      border: 1.5px dashed var(--amber-accent);
+    }
+
+    .leg-dot.exc {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .kin-personal-notice {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      border-left: 4px solid var(--amber-accent);
+      color: var(--amber-text);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .kin-branch-title {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1.5px solid var(--border-soft);
+      padding-bottom: 6px;
+    }
+
+    .kin-branch-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .grade-group {
+      margin-bottom: 12px;
+    }
+
+    .grade-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .grade-hdr {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .rel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .rel-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .rel-chip {
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      border: 1.5px solid var(--line-subtle);
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .rel-chip.is-included {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .rel-chip.is-selected {
+      background: #d2f4f8;
+      border: 2px solid var(--primary-dark);
+      box-shadow: 0 3px 10px rgba(0, 105, 120, 0.18);
+    }
+
+    /* Estilo diferenciado informativo (ej. Cónyuge en Matrimonio familiar -> Art. 1.5) */
+    .rel-chip.is-info {
+      background: var(--amber-bg);
+      border: 1.5px dashed var(--amber-accent);
+    }
+
+    .rel-chip.is-excluded {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      opacity: 0.58;
+    }
+
+    .rel-chip.is-neutral {
+      background: var(--white);
+      border-color: var(--border-soft);
+    }
+
+    .rel-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .rel-chip.is-excluded .rel-name {
+      color: var(--text-muted);
+    }
+
+    .rel-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--amber-text);
+      line-height: 1.2;
+    }
+
+    .rel-chip.is-included .rel-sub,
+    .rel-chip.is-selected .rel-sub {
+      color: var(--primary-dark);
+    }
+
+    .rel-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .rel-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      line-height: 1.25;
+    }
+
+    .rel-chip.is-included .rel-badge,
+    .rel-chip.is-selected .rel-badge {
+      background: var(--primary-dark);
+      color: var(--white);
+    }
+
+    .rel-chip.is-info .rel-badge {
+      background: var(--amber-accent);
+      color: var(--white);
+    }
+
+    .rel-chip.is-excluded .rel-badge {
+      background: #e2e8f0;
+      color: #64748b;
+    }
+
+    .rel-chip.is-neutral .rel-badge {
+      background: var(--bg-page);
+      color: var(--primary-dark);
+      border: 1px solid var(--border-soft);
+    }
+
+    .rel-star {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .kin-footnote {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Reglas generales Art. 1 */
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .rule-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .rule-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+
+    /* ==========================================================================
+       PIE DE PÁGINA Y TOAST
+       ========================================================================== */
+    footer {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 4px 16px 24px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--primary-dark);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 105, 120, 0.30);
+      opacity: 0;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      pointer-events: none;
+      z-index: 100;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA COMPACTA NO FIJA -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="hdr-top-row">
+        <a class="hdr-back" href="index.html">← Menú</a>
+        <div class="hdr-badge">ELA · DHL VITORIA</div>
+      </div>
+      <h1>Asistente de Permisos Retribuidos</h1>
+      <p>Convenio DHL Vitoria (Art. 1, 2 y 12.1) · 100 % privado en tu móvil</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2 PESTAÑAS PRINCIPALES -->
+    <nav class="tabs" role="tablist" aria-label="Navegación principal">
+      <button type="button" class="tab-btn active" id="tabWizard" role="tab" aria-selected="true">
+        <span>Asistente rápido</span>
+      </button>
+      <button type="button" class="tab-btn" id="tabKinship" role="tab" aria-selected="false">
+        <span>Parentescos (Art. 20)</span>
+        <span class="tab-sync-badge" id="tabSyncBadge">Hospitalización</span>
+      </button>
+    </nav>
+
+    <!-- ==================== PESTAÑA 1: ASISTENTE RÁPIDO ==================== -->
+    <section class="pane active" id="paneWizard">
+
+      <!-- PASO 1: 6 MOTIVOS -->
+      <div class="card">
+        <h2 class="card-title">1. Elige el motivo del permiso</h2>
+        <div class="motives-grid" id="motivesGrid" role="radiogroup" aria-label="Motivos de permiso"></div>
+      </div>
+
+      <!-- PASO 2: OPCIONES DINÁMICAS -->
+      <div class="card" id="step2Card">
+        <h2 class="card-title">2. Concreta tu caso</h2>
+        <div id="step2Content"></div>
+      </div>
+
+      <!-- TARJETA DE RESULTADO -->
+      <div id="resultContainer" aria-live="polite"></div>
+
+    </section>
+
+    <!-- ==================== PESTAÑA 2: PARENTESCOS (ART. 20) ==================== -->
+    <section class="pane" id="paneKinship">
+
+      <div class="card">
+        <div class="sync-banner">
+          <span class="sync-banner-k">Marcado automático según permiso</span>
+          <div class="sync-banner-v" id="kinSyncTitle">Hospitalización / Operación (Art. 1.10)</div>
+        </div>
+
+        <div class="sync-pills" id="kinQuickPills" role="group" aria-label="Cambiar permiso en mapa de parentescos"></div>
+
+        <div class="kin-legend">
+          <span class="kin-legend-item"><span class="leg-dot inc"></span>Incluido en este permiso</span>
+          <span class="kin-legend-item"><span class="leg-dot info"></span>Otro artículo / aviso</span>
+          <span class="kin-legend-item"><span class="leg-dot exc"></span>No incluido</span>
+        </div>
+
+        <div id="kinPersonalNotice" class="kin-personal-notice" style="display:none;"></div>
+
+        <!-- MAPA COMPLETO ART. 20 (CONSANGUINIDAD + AFINIDAD) -->
+        <div id="kinMapContainer"></div>
+      </div>
+
+      <!-- REGLAS GENERALES DEL ART. 1 -->
+      <div class="card">
+        <h2 class="card-title">Reglas generales del Art. 1</h2>
+        <div class="rules-list">
+          <div class="rule-item">
+            <strong>1. Inicio en festivo o día no laborable</strong>
+            Si el hecho causante ocurre en festivo, sábado o día activable no trabajado, el permiso empieza el primer día laborable. No aplica si coincide con vacaciones, baja IT (común o accidente), nacimiento, excedencia u otra licencia del Art. 2.
+          </div>
+          <div class="rule-item">
+            <strong>2. Parejas de hecho y convivencia</strong>
+            Mismos derechos que el matrimonio acreditando inscripción en el registro oficial de uniones de hecho o empadronamiento y convivencia real.
+          </div>
+          <div class="rule-item">
+            <strong>3. Adopción y acogida</strong>
+            Los hijos e hijas adoptivos y de acogida tienen exactamente el mismo tratamiento que los hijos/as naturales.
+          </div>
+          <div class="rule-item">
+            <strong>4. Mejoras legales automáticas</strong>
+            Cualquier mejora del Estatuto de los Trabajadores o de jurisprudencia consolidada se aplica de forma inmediata.
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    100 % privado y offline · ELA · DHL Supply Chain Vitoria
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ========================================================================
+      // 1. CATÁLOGO DE MOTIVOS (PASO 1)
+      // ========================================================================
+      var MOTIVES = [
+        {
+          id: 'hosp',
+          title: 'Hospitalización / Operación',
+          shortLabel: 'Hospitalización',
+          art: 'Art. 1.10',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>'
+        },
+        {
+          id: 'fall',
+          title: 'Fallecimiento',
+          shortLabel: 'Fallecimiento',
+          art: 'Art. 1.1–1.4',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+        },
+        {
+          id: 'med',
+          title: 'Consultas médicas',
+          shortLabel: 'Consultas médicas',
+          art: 'Art. 1.11 / 1.9',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>'
+        },
+        {
+          id: 'mat',
+          title: 'Matrimonio / Pareja',
+          shortLabel: 'Matrimonio',
+          art: 'Art. 1.5–1.6',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>'
+        },
+        {
+          id: 'ap',
+          title: 'Asuntos propios',
+          shortLabel: 'Asuntos propios',
+          art: 'Art. 12.1',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>'
+        },
+        {
+          id: 'otros',
+          title: 'Mudanza, DNI, Exámenes y Nacimiento',
+          shortLabel: 'Otros / Nacimiento',
+          art: 'Art. 1.7–3.5',
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
+        }
+      ];
+
+      // ========================================================================
+      // 2. TABLA EXACTA DE GRADOS DE PARENTESCO (ART. 20 CONVENIO DHL VITORIA)
+      // ========================================================================
+      var KINSHIP_DATA = [
+        {
+          branch: 'Consanguinidad',
+          sub: 'Familia propia',
+          grades: [
+            {
+              grade: 1,
+              label: '1.º Grado',
+              items: [
+                { id: 'padres', name: 'Padres' },
+                { id: 'hijos', name: 'Hijos' }
+              ]
+            },
+            {
+              grade: 2,
+              label: '2.º Grado',
+              items: [
+                { id: 'abuelos', name: 'Abuelos' },
+                { id: 'nietos', name: 'Nietos' },
+                { id: 'hermanos', name: 'Hermanos' }
+              ]
+            },
+            {
+              grade: 3,
+              label: '3.º Grado',
+              items: [
+                { id: 'bisabuelos', name: 'Bisabuelos' },
+                { id: 'biznietos', name: 'Biznietos' },
+                { id: 'tios', name: 'Tíos' },
+                { id: 'sobrinos', name: 'Sobrinos' }
+              ]
+            }
+          ]
+        },
+        {
+          branch: 'Afinidad',
+          sub: 'Familia política / cónyuge',
+          grades: [
+            {
+              grade: 1,
+              label: '1.º Grado',
+              items: [
+                { id: 'conyuge', name: 'Cónyuge' },
+                { id: 'yernos_nueras', name: 'Yernos y nueras' },
+                { id: 'padrastros', name: 'Padrastros' },
+                { id: 'hijastros', name: 'Hijastros' },
+                { id: 'suegros', name: 'Suegros' }
+              ]
+            },
+            {
+              grade: 2,
+              label: '2.º Grado',
+              items: [
+                { id: 'abuelos_conyuge', name: 'Abuelos del cónyuge' },
+                { id: 'conyuges_nietos', name: 'Cónyuges de los nietos' },
+                { id: 'cunados', name: 'Cuñados' },
+                { id: 'hermanastros', name: 'Hermanastros' },
+                { id: 'abuelastros', name: 'Abuelastros' },
+                { id: 'nietastros', name: 'Nietastros' }
+              ]
+            },
+            {
+              grade: 3,
+              label: '3.º Grado',
+              items: [
+                { id: 'bisabuelos_conyuge', name: 'Bisabuelos del cónyuge' },
+                { id: 'conyuges_bisnietos', name: 'Cónyuges de los bisnietos' },
+                { id: 'tios_conyuge', name: 'Tíos del cónyuge' },
+                { id: 'sobrinos_conyuge', name: 'Sobrinos del cónyuge' },
+                { id: 'conyuges_tios', name: 'Cónyuges de los tíos' },
+                { id: 'conyuges_sobrinos', name: 'Cónyuges de los sobrinos' }
+              ]
+            }
+          ]
+        }
+      ];
+
+      // Pills rápidas dentro de la Pestaña 2
+      var KIN_PILLS = [
+        { id: 'hosp', label: 'Hospitalización' },
+        { id: 'fall', label: 'Fallecimiento' },
+        { id: 'mat_fam', label: 'Matrimonio familiar' },
+        { id: 'mat_propio', label: 'Matrimonio propio' },
+        { id: 'med_acomp', label: 'Acompañamiento médico' },
+        { id: 'nac_hijos', label: 'Nacimiento / Hijos' },
+        { id: 'neutral', label: 'Solo tabla Art. 20' }
+      ];
+
+      // ========================================================================
+      // 3. ESTADO DE LA APLICACIÓN
+      // ========================================================================
+      var state = {
+        activeTab: 'wizard',
+        motive: 'hosp',
+        hospTipo: 'pernocta',
+        hospDesp: 'no',
+        fallFam: 'conyuge_hijo',
+        fallDesp: 'no',
+        medTipo: 'publica',
+        matTipo: 'propio',
+        otrosTipo: 'nacimiento',
+        kinOverride: null, // null = sincronizado con asistente; o 'neutral'
+        waText: ''
+      };
+
+      var toastTimer = null;
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function showToast(msg) {
+        var el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2300);
+      }
+
+      function copyToClipboard(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        showToast(ok ? 'Resumen copiado para WhatsApp' : 'No se pudo copiar automáticamente');
+      }
+
+      // ========================================================================
+      // 4. LÓGICA DE EVALUACIÓN DE PARENTESCOS (ART. 20) SEGÚN PERMISO ACTIVO
+      // ========================================================================
+      function getKinshipContext() {
+        if (state.kinOverride === 'neutral') {
+          return {
+            pillId: 'neutral',
+            title: 'Tabla completa de grados de parentesco (Art. 20)',
+            shortBadge: 'Tabla Art. 20',
+            isPersonal: false,
+            isNeutral: true,
+            footnote: 'Consulta neutra del Art. 20 del Convenio Colectivo de DHL Vitoria.'
+          };
+        }
+
+        if (state.motive === 'hosp') {
+          var extraH = state.hospDesp === 'limitrofe' ? 1 : (state.hospDesp === 'resto' ? 2 : 0);
+          var baseH = state.hospTipo === 'pernocta' ? 5 : 1;
+          var totalH = baseH + extraH;
+          return {
+            pillId: 'hosp',
+            title: 'Hospitalización / Operación (Art. 1.10 · ' + totalH + (totalH === 1 ? ' día lab.)' : ' días lab.)'),
+            shortBadge: 'Hospitalización',
+            isPersonal: false,
+            isNeutral: false,
+            totalDays: totalH,
+            footnote: 'Aplica a todos los familiares de 1.º y 2.º grado (Consanguinidad y Afinidad). El 3.º grado no está incluido.'
+          };
+        }
+
+        if (state.motive === 'fall') {
+          var extraF = state.fallDesp === 'si' ? 2 : 0;
+          return {
+            pillId: 'fall',
+            title: 'Fallecimiento (Art. 1.1–1.4' + (extraF > 0 ? ' · +2 d fuera de Álava)' : ' · en Álava)'),
+            shortBadge: 'Fallecimiento',
+            isPersonal: false,
+            isNeutral: false,
+            extraF: extraF,
+            selectedGroup: state.fallFam,
+            footnote: 'Nota: en 2.º grado de afinidad, cónyuges de los nietos, hermanastros, abuelastros y nietastros no figuran citados expresamente en los Arts. 1.1–1.4 (consultar con ELA).'
+          };
+        }
+
+        if (state.motive === 'mat' && state.matTipo === 'familiar') {
+          return {
+            pillId: 'mat_fam',
+            title: 'Boda de familiar hasta 2.º grado (Art. 1.6 · 1 día natural)',
+            shortBadge: 'Matrimonio fam.',
+            isPersonal: false,
+            isNeutral: false,
+            footnote: 'Cubre a parientes de 1.º y 2.º grado (Consanguinidad y Afinidad). El matrimonio con tu propio cónyuge se rige por el Art. 1.5 (20 días naturales), no por el Art. 1.6.'
+          };
+        }
+
+        if (state.motive === 'mat' && state.matTipo === 'propio') {
+          return {
+            pillId: 'mat_propio',
+            title: 'Matrimonio o pareja de hecho propia (Art. 1.5 · 20 días naturales)',
+            shortBadge: 'Matrimonio propio',
+            isPersonal: false,
+            isNeutral: false,
+            footnote: 'Aplica a matrimonio y a parejas de hecho legalmente inscritas en el registro oficial (Art. 1 y Art. 1.5).'
+          };
+        }
+
+        if (state.motive === 'med' && state.medTipo === 'privada_acomp') {
+          return {
+            pillId: 'med_acomp',
+            title: 'Acompañamiento a consultas médicas (Art. 1.11.b)',
+            shortBadge: 'Acompañamiento',
+            isPersonal: false,
+            isNeutral: false,
+            medSub: 'acomp',
+            footnote: 'Bolsa de 16 h/año (+6 h extra solo acompañamiento): hijos/as 0–18 años en cualquier consulta; cónyuge, hijos/as y padres en especialistas.'
+          };
+        }
+
+        if (state.motive === 'med' && state.medTipo === 'discapacidad') {
+          return {
+            pillId: 'med_acomp',
+            title: 'Hijo/a con discapacidad · consulta fuera de provincia (Art. 1.9)',
+            shortBadge: 'Hijo/a discap.',
+            isPersonal: false,
+            isNeutral: false,
+            medSub: 'disc',
+            footnote: '2 días laborables para asistir a consultas médicas fuera de la provincia de Álava.'
+          };
+        }
+
+        if (state.motive === 'otros' && (state.otrosTipo === 'nacimiento' || state.otrosTipo === 'lactancia_prem')) {
+          return {
+            pillId: 'nac_hijos',
+            title: state.otrosTipo === 'nacimiento'
+              ? 'Nacimiento / Paternidad / Maternidad (Art. 2.2)'
+              : 'Lactancia y Prematuros (Arts. 2.3 y 2.4)',
+            shortBadge: 'Nacimiento / Hijos',
+            isPersonal: false,
+            isNeutral: false,
+            footnote: 'Incluye hijos/as naturales, adoptivos y de acogida en igualdad de condiciones (Art. 1).'
+          };
+        }
+
+        // Permisos estrictamente personales
+        var personalName = 'Permiso personal';
+        if (state.motive === 'ap') personalName = 'Asuntos propios (Art. 12.1)';
+        else if (state.motive === 'med') personalName = 'Consulta propia · Sanidad pública (Art. 1.11.a)';
+        else if (state.otrosTipo === 'mudanza') personalName = 'Traslado de domicilio (Art. 1.8)';
+        else if (state.otrosTipo === 'dni') personalName = 'Renovación DNI / Carnet (Art. 1.7)';
+        else if (state.otrosTipo === 'examenes') personalName = 'Exámenes oficiales / Oposiciones (Art. 3.5)';
+
+        return {
+          pillId: 'neutral',
+          title: personalName,
+          shortBadge: 'Permiso personal',
+          isPersonal: true,
+          isNeutral: true,
+          footnote: 'Consulta neutra de todos los grados recogidos en el Art. 20 del Convenio Colectivo.'
+        };
+      }
+
+      function evaluateRelative(relId, grade, ctx) {
+        if (ctx.isNeutral) {
+          return { status: 'neutral', badge: grade + '.º grado', sub: '', selected: false };
+        }
+
+        if (ctx.pillId === 'hosp') {
+          if (grade <= 2) {
+            return { status: 'included', badge: ctx.totalDays + ' d lab', sub: '', selected: false };
+          }
+          return { status: 'excluded', badge: 'No incluido', sub: '', selected: false };
+        }
+
+        // CORRECCIÓN CRÍTICA: Matrimonio familiar (Art. 1.6) excluye Cónyuge y avisa Art. 1.5
+        if (ctx.pillId === 'mat_fam') {
+          if (relId === 'conyuge') {
+            return {
+              status: 'info',
+              badge: 'Propio: 20 d (Art. 1.5)',
+              sub: 'No aplica Art. 1.6',
+              selected: false
+            };
+          }
+          if (grade <= 2) {
+            return { status: 'included', badge: '1 d natural', sub: '', selected: false };
+          }
+          return { status: 'excluded', badge: 'No incluido', sub: '', selected: false };
+        }
+
+        // Matrimonio propio (Art. 1.5): solo Cónyuge
+        if (ctx.pillId === 'mat_propio') {
+          if (relId === 'conyuge') {
+            return {
+              status: 'included',
+              badge: '20 d naturales',
+              sub: 'También pareja de hecho inscrita',
+              selected: true
+            };
+          }
+          return { status: 'excluded', badge: 'No incluido', sub: '', selected: false };
+        }
+
+        if (ctx.pillId === 'fall') {
+          var g1 = ['conyuge', 'hijos', 'hijastros'];
+          var g2 = ['padres', 'padrastros', 'hermanos'];
+          var g3 = ['suegros', 'abuelos', 'abuelos_conyuge', 'nietos'];
+          var g4 = ['cunados', 'yernos_nueras'];
+          var gConsult = ['conyuges_nietos', 'hermanastros', 'abuelastros', 'nietastros'];
+
+          if (g1.indexOf(relId) !== -1) {
+            return {
+              status: 'included',
+              badge: (5 + ctx.extraF) + ' d lab · Art. 1.2',
+              sub: '',
+              selected: ctx.selectedGroup === 'conyuge_hijo'
+            };
+          }
+          if (g2.indexOf(relId) !== -1) {
+            return {
+              status: 'included',
+              badge: (3 + ctx.extraF) + ' d lab · Art. 1.1',
+              sub: '',
+              selected: ctx.selectedGroup === 'padres_herm'
+            };
+          }
+          if (g3.indexOf(relId) !== -1) {
+            return {
+              status: 'included',
+              badge: (3 + ctx.extraF) + ' d lab · Art. 1.4',
+              sub: '',
+              selected: ctx.selectedGroup === 'suegros_abu'
+            };
+          }
+          if (g4.indexOf(relId) !== -1) {
+            return {
+              status: 'included',
+              badge: (2 + ctx.extraF) + ' d lab · Art. 1.3',
+              sub: '',
+              selected: ctx.selectedGroup === 'cunados_yernos'
+            };
+          }
+          if (gConsult.indexOf(relId) !== -1) {
+            return {
+              status: 'excluded',
+              badge: 'Consultar ELA',
+              sub: '',
+              selected: false
+            };
+          }
+          return { status: 'excluded', badge: 'No incluido', sub: '', selected: false };
+        }
+
+        if (ctx.pillId === 'med_acomp') {
+          if (ctx.medSub === 'disc') {
+            if (relId === 'hijos') {
+              return { status: 'included', badge: '2 d lab', sub: 'Fuera de provincia', selected: true };
+            }
+            return { status: 'excluded', badge: 'No incluido', sub: '', selected: false };
+          }
+          if (relId === 'hijos') {
+            return { status: 'included', badge: '16h+6h · 0-18 y esp.', sub: '', selected: false };
+          }
+          if (relId === 'conyuge' || relId === 'padres') {
+            return { status: 'included', badge: '16h+6h · Especialista', sub: '', selected: false };
+          }
+          return { status: 'excluded', badge: 'No incluido', sub: '', selected: false };
+        }
+
+        if (ctx.pillId === 'nac_hijos') {
+          if (relId === 'hijos') {
+            return { status: 'included', badge: '20 sem + 7 d', sub: 'Naturales, adop. o acogida', selected: true };
+          }
+          if (relId === 'hijastros') {
+            return { status: 'included', badge: '20 sem + 7 d', sub: 'Adopción / acogimiento', selected: false };
+          }
+          return { status: 'excluded', badge: 'No incluido', sub: '', selected: false };
+        }
+
+        return { status: 'neutral', badge: grade + '.º grado', sub: '', selected: false };
+      }
+
+      // ========================================================================
+      // 5. RENDER PASO 1 Y PASO 2 (PESTAÑA 1)
+      // ========================================================================
+      function renderMotives() {
+        var grid = $('motivesGrid');
+        if (!grid) return;
+        grid.innerHTML = MOTIVES.map(function (m) {
+          var isAct = m.id === state.motive;
+          return '<button type="button" class="motive-card' + (isAct ? ' active' : '') + '" data-motive="' + m.id + '" role="radio" aria-checked="' + isAct + '">' +
+            '<div class="mc-top">' +
+              '<span class="mc-icon" aria-hidden="true">' + m.icon + '</span>' +
+              '<span class="mc-art">' + m.art + '</span>' +
+            '</div>' +
+            '<div class="mc-title">' + m.title + '</div>' +
+          '</button>';
+        }).join('');
+      }
+
+      function buildOptionsBlock(label, key, options, isPillsRow) {
+        var current = state[key];
+        var html = '<div class="subq-block">' +
+          '<span class="subq-label">' + label + '</span>' +
+          '<div class="opt-list' + (isPillsRow ? ' pills-row' : '') + '">';
+
+        for (var i = 0; i < options.length; i++) {
+          var o = options[i];
+          var act = current === o.val ? ' active' : '';
+          html += '<button type="button" class="opt-btn' + act + '" data-key="' + key + '" data-val="' + o.val + '">' +
+            '<span>' + o.label + '</span>' +
+            '<span class="opt-check" aria-hidden="true">✓</span>' +
+          '</button>';
+        }
+
+        html += '</div></div>';
+        return html;
+      }
+
+      function renderStep2() {
+        var card = $('step2Card');
+        var box = $('step2Content');
+        if (!box || !card) return;
+
+        // Asuntos propios va directo al resultado sin paso 2
+        if (state.motive === 'ap') {
+          card.style.display = 'none';
+          box.innerHTML = '';
+          return;
+        }
+        card.style.display = '';
+
+        if (state.motive === 'hosp') {
+          box.innerHTML =
+            buildOptionsBlock('Tipo de hospitalización', 'hospTipo', [
+              { val: 'pernocta', label: 'Hospitalización (con pernocta)' },
+              { val: 'dia', label: 'Hospitalización de día con intervención quirúrgica' }
+            ], false) +
+            buildOptionsBlock('Desplazamiento (referencia Álava)', 'hospDesp', [
+              { val: 'no', label: 'En Álava (sin desplazamiento)' },
+              { val: 'limitrofe', label: 'Provincia limítrofe (+1 d)' },
+              { val: 'resto', label: 'Resto de provincias (+2 d)' }
+            ], true) +
+            '<div class="subq-note">Aplica a familiares hasta 2.º grado de consanguinidad o afinidad (Art. 20).</div>';
+        } else if (state.motive === 'fall') {
+          box.innerHTML =
+            buildOptionsBlock('Familiar', 'fallFam', [
+              { val: 'conyuge_hijo', label: 'Cónyuge, hijo/a propio o del cónyuge' },
+              { val: 'padres_herm', label: 'Padres, cónyuge de padres o hermanos/as' },
+              { val: 'suegros_abu', label: 'Suegros, abuelos/as, abuelos/as del cónyuge o nietos/as' },
+              { val: 'cunados_yernos', label: 'Cuñados/as, yernos o nueras' }
+            ], false) +
+            buildOptionsBlock('Desplazamiento', 'fallDesp', [
+              { val: 'no', label: 'En Álava (+0 días)' },
+              { val: 'si', label: 'Fuera de la provincia (+2 días laborables)' }
+            ], true);
+        } else if (state.motive === 'med') {
+          box.innerHTML = buildOptionsBlock('Supuesto', 'medTipo', [
+            { val: 'publica', label: 'Consulta propia · Sanidad pública' },
+            { val: 'privada_acomp', label: 'Consulta privada o acompañamiento familiar' },
+            { val: 'discapacidad', label: 'Hijo/a con discapacidad (fuera de provincia)' }
+          ], false);
+        } else if (state.motive === 'mat') {
+          box.innerHTML = buildOptionsBlock('Supuesto', 'matTipo', [
+            { val: 'propio', label: 'Matrimonio o pareja de hecho propia' },
+            { val: 'familiar', label: 'Boda de familiar hasta 2.º grado' }
+          ], false);
+        } else if (state.motive === 'otros') {
+          box.innerHTML = buildOptionsBlock('Elige el permiso', 'otrosTipo', [
+            { val: 'mudanza', label: 'Traslado de domicilio (mudanza · Art. 1.8)' },
+            { val: 'dni', label: 'Renovación DNI o carnet de conducir (Art. 1.7)' },
+            { val: 'examenes', label: 'Exámenes oficiales / Oposiciones (Art. 3.5)' },
+            { val: 'nacimiento', label: 'Nacimiento / Paternidad / Maternidad (Art. 2.2)' },
+            { val: 'lactancia_prem', label: 'Lactancia y prematuros (Art. 2.4 y 2.3)' }
+          ], false);
+        }
+      }
+
+      // ========================================================================
+      // 6. CÁLCULO DEL RESULTADO SEGÚN CONVENIO DHL VITORIA
+      // ========================================================================
+      function computeResult() {
+        // 1. HOSPITALIZACIÓN / OPERACIÓN
+        if (state.motive === 'hosp') {
+          var extraH = state.hospDesp === 'limitrofe' ? 1 : (state.hospDesp === 'resto' ? 2 : 0);
+          var lugarTxt = state.hospDesp === 'limitrofe'
+            ? 'Provincia limítrofe (+1 día laborable)'
+            : (state.hospDesp === 'resto' ? 'Resto de provincias (+2 días laborables)' : 'En Álava (sin desplazamiento)');
+
+          if (state.hospTipo === 'pernocta') {
+            var totalH = 5 + extraH;
+            return {
+              headline: totalH + ' días laborables',
+              subtitle: 'Hospitalización con pernocta · ' + lugarTxt,
+              art: 'Art. 1.10 Convenio DHL',
+              extraPill: 'Ampliable +5 días no retribuidos',
+              computo: extraH > 0
+                ? '5 días laborables base + ' + extraH + ' por desplazamiento. Si ocurre en festivo, sábado o activable no trabajado, inicia el primer día laborable (no aplica en vacaciones, IT, nacimiento o excedencia).'
+                : 'Días laborables. Si el hecho causante ocurre en festivo, sábado o activable no trabajado, inicia el primer día laborable (no aplica en vacaciones, IT, nacimiento o excedencia).',
+              justificante: extraH > 0
+                ? 'Avisar con antelación (salvo urgencia) y presentar justificante de ingreso hospitalario y de desplazamiento.'
+                : 'Avisar con antelación (salvo urgencia) y presentar justificante de ingreso hospitalario.',
+              points: [
+                'Hasta 2.º grado de consanguinidad o afinidad (Art. 20).',
+                'En hospitalizaciones largas puede disfrutarse de forma continua o salteada si pernocta al menos 1 noche.',
+                'Puede utilizarse una segunda vez en el mismo proceso tras al menos 10 días laborables desde el primer disfrute.',
+                'Si el familiar sigue hospitalizado tras agotarlo: hasta 5 días laborables no retribuidos.',
+                'En recaídas del mismo familiar en el mismo año: hasta 2 permisos retribuidos (posteriores: no retribuidos pasados 30 días consecutivos).',
+                extraH === 0
+                  ? 'Puede distribuirse en medias jornadas mientras persista la hospitalización si no perjudica la organización.'
+                  : 'No puede distribuirse en medias jornadas cuando hay ampliación por desplazamiento fuera de la provincia.',
+                'Excluida cirugía estética salvo accidente o enfermedad.'
+              ],
+              amber: ''
+            };
+          }
+
+          var totalDia = 1 + extraH;
+          return {
+            headline: totalDia === 1 ? '1 día laborable' : totalDia + ' días laborables',
+            subtitle: 'Hospitalización de día con intervención quirúrgica · ' + lugarTxt,
+            art: 'Art. 1.10 Convenio DHL',
+            extraPill: '',
+            computo: extraH > 0
+              ? '1 día laborable (el de la intervención) + ' + extraH + ' por desplazamiento.'
+              : '1 día laborable, correspondiente al día de la intervención quirúrgica.',
+            justificante: extraH > 0
+              ? 'Justificante de hospitalización de día con intervención quirúrgica y de desplazamiento.'
+              : 'Justificante de hospitalización de día con intervención quirúrgica.',
+            points: [
+              'Hasta 2.º grado de consanguinidad o afinidad (Art. 20).',
+              'Se añade 1 día laborable en provincia limítrofe a Álava y 2 días laborables en el resto de provincias.',
+              'Excluida cirugía estética salvo accidente o enfermedad.'
+            ],
+            amber: ''
+          };
+        }
+
+        // 2. FALLECIMIENTO
+        if (state.motive === 'fall') {
+          var fallMap = {
+            conyuge_hijo: {
+              base: 5,
+              art: 'Art. 1.2 Convenio DHL',
+              label: 'Cónyuge, hijo/a propio o del cónyuge',
+              extraPill: '+5 días no retribuidos opcionales',
+              unpaid: 'Ampliable en hasta 5 días laborables más no retribuidos.'
+            },
+            padres_herm: {
+              base: 3,
+              art: 'Art. 1.1 Convenio DHL',
+              label: 'Padres, cónyuge de padres o hermanos/as',
+              extraPill: '+2 días no retribuidos opcionales',
+              unpaid: 'Ampliable en hasta 2 días laborables más no retribuidos.'
+            },
+            suegros_abu: {
+              base: 3,
+              art: 'Art. 1.4 Convenio DHL',
+              label: 'Suegros, abuelos/as, abuelos/as del cónyuge o nietos/as',
+              extraPill: '+2 días no retribuidos opcionales',
+              unpaid: 'Ampliable en hasta 2 días laborables más no retribuidos.'
+            },
+            cunados_yernos: {
+              base: 2,
+              art: 'Art. 1.3 Convenio DHL',
+              label: 'Cuñados/as, yernos o nueras',
+              extraPill: '',
+              unpaid: 'Este apartado no contempla días adicionales no retribuidos.'
+            }
+          };
+
+          var fm = fallMap[state.fallFam];
+          var extraF = state.fallDesp === 'si' ? 2 : 0;
+          var totalF = fm.base + extraF;
+
+          return {
+            headline: totalF + ' días laborables',
+            subtitle: fm.label + (extraF > 0 ? ' · Fuera de la provincia (+2 días)' : ' · En Álava'),
+            art: fm.art,
+            extraPill: fm.extraPill,
+            computo: extraF > 0
+              ? fm.base + ' días laborables base + 2 días laborables por desplazamiento fuera de Álava. Si cae en festivo, sábado o activable no trabajado, inicia el primer laborable.'
+              : 'Días laborables. Si cae en festivo, sábado o activable no trabajado, inicia el primer día laborable.',
+            justificante: extraF > 0
+              ? 'Avisar cuanto antes, presentar justificante de fallecimiento y acreditar que el desplazamiento se ha realizado.'
+              : 'Avisar cuanto antes y presentar justificante del fallecimiento.',
+            points: [
+              fm.unpaid,
+              'El desplazamiento fuera de la provincia de Álava suma 2 días laborables más (justificando el desplazamiento).',
+              'Aplica igual a parejas de hecho registradas o convivencia permanente acreditada mediante empadronamiento.'
+            ],
+            amber: ''
+          };
+        }
+
+        // 3. CONSULTAS MÉDICAS
+        if (state.motive === 'med') {
+          if (state.medTipo === 'publica') {
+            return {
+              headline: 'Tiempo necesario',
+              subtitle: 'Consulta propia · Sanidad pública',
+              art: 'Art. 1.11.a Convenio DHL',
+              extraPill: 'No consume bolsa de 16 h',
+              computo: 'Tiempo necesario retribuido cuando el horario de consulta coincida con tu jornada laboral.',
+              justificante: 'Presentar previamente el volante justificativo de la prescripción médica y justificante de asistencia.',
+              points: [
+                'Cubre consulta médica general y de especialistas de la sanidad pública prescritas por el facultativo.',
+                'No consume horas de la bolsa anual de 16 horas.'
+              ],
+              amber: ''
+            };
+          }
+          if (state.medTipo === 'privada_acomp') {
+            return {
+              headline: '16 h/año + 6 h extra',
+              subtitle: 'Consulta privada o acompañamiento familiar',
+              art: 'Art. 1.11.b Convenio DHL',
+              extraPill: '+6 h solo acompañamiento',
+              computo: '16 horas/año de gestión propia + 6 horas extra exclusivamente para acompañamiento una vez agotadas las 16 h.',
+              justificante: 'Avisar con antelación y presentar justificante de la consulta o del acompañamiento.',
+              points: [
+                'Acompañamiento a hijos/as de 0 a 18 años en cualquier consulta, y a cónyuge, hijos/as y padres en especialistas.',
+                'También cubre medicina privada propia dentro de la bolsa de 16 horas.',
+                'Si ambos trabajan en DHL, solo uno por consulta puede disfrutar el acompañamiento, pudiendo alternarse.'
+              ],
+              amber: ''
+            };
+          }
+          return {
+            headline: '2 días laborables',
+            subtitle: 'Hijo/a con discapacidad (fuera de provincia)',
+            art: 'Art. 1.9 Convenio DHL',
+            extraPill: '',
+            computo: '2 días laborables retribuidos para consultas médicas que impliquen desplazamiento fuera de la provincia.',
+            justificante: 'Avisar con antelación y presentar justificante de la consulta médica fuera de provincia.',
+            points: [
+              'Para trabajadores/as con hijos o hijas con discapacidad psicofísica.',
+              'Siempre que la consulta implique desplazamiento fuera de la provincia de Álava.'
+            ],
+            amber: ''
+          };
+        }
+
+        // 4. MATRIMONIO / PAREJA
+        if (state.motive === 'mat') {
+          if (state.matTipo === 'propio') {
+            return {
+              headline: '20 días naturales',
+              subtitle: 'Matrimonio o pareja de hecho propia',
+              art: 'Art. 1.5 Convenio DHL',
+              extraPill: 'Ampliable +10 días no retribuidos',
+              computo: '20 días naturales. No absorbible por vacaciones ni otras licencias. Si se produce en día no laborable, computa desde el primer día laborable.',
+              justificante: 'Avisar con antelación y aportar certificado de matrimonio o inscripción oficial en el registro de uniones de hecho.',
+              points: [
+                'Ampliable hasta 10 días más no retribuidos si las circunstancias productivas y organizativas lo permiten.',
+                'Si la empresa deniega esa ampliación, debe informar al comité o delegado sobre las causas de su negativa.'
+              ],
+              amber: ''
+            };
+          }
+          return {
+            headline: '1 día natural',
+            subtitle: 'Boda de familiar hasta 2.º grado',
+            art: 'Art. 1.6 Convenio DHL',
+            extraPill: '',
+            computo: '1 día natural correspondiente a la fecha del enlace.',
+            justificante: 'Avisar con antelación y presentar justificante del enlace.',
+            points: [
+              'Cubre a parientes de la persona trabajadora o de su cónyuge hasta 2.º grado (Art. 20).',
+              'Nota: el matrimonio con tu propio cónyuge son 20 días naturales (Art. 1.5).'
+            ],
+            amber: ''
+          };
+        }
+
+        // 5. ASUNTOS PROPIOS (RESULTADO DIRECTO)
+        if (state.motive === 'ap') {
+          return {
+            headline: '10 horas al año',
+            subtitle: 'Asuntos propios retribuidos',
+            art: 'Art. 12.1 Convenio DHL',
+            extraPill: 'Preaviso mínimo 24 h',
+            computo: '10 horas retribuidas/año. Las horas no disfrutadas en el año se abonan en la nómina de enero del año siguiente.',
+            justificante: 'Preaviso mínimo de 24 horas. No requiere justificar el motivo.',
+            points: [
+              'Reparto a tu elección en: 8h + 2h, 6h + 4h, o 4h + 4h + 2h.',
+              'Cupo: 2 personas por turno, ampliable hasta 7 personas en total por turno combinado con bolsa de disfrute (Art. 12.2) si hay vacantes.',
+              'Si se deniega cumpliendo requisitos de fechas y cupo, la empresa debe dar respuesta motivada y ofrecer alternativas.',
+              'Nota 9.ª hora (Art. 6.2 y 7.2): disfrutando 8, 6, 4 o 2 horas de asuntos propios no se trabaja la 9.ª hora.',
+              'Contratos temporales: disponibles desde el primer contrato (consolidadas a los 3 meses; si se extingue antes se descuenta la parte proporcional del exceso).'
+            ],
+            amber: ''
+          };
+        }
+
+        // 6. OTROS (MUDANZA, DNI, EXÁMENES, NACIMIENTO, LACTANCIA)
+        if (state.otrosTipo === 'mudanza') {
+          return {
+            headline: '1 día laborable',
+            subtitle: 'Traslado de domicilio (mudanza)',
+            art: 'Art. 1.8 Convenio DHL',
+            extraPill: '',
+            computo: '1 día laborable retribuido. Si cae en festivo o no laborable, pasa al primer día laborable.',
+            justificante: 'Avisar con antelación y aportar justificante del traslado (empadronamiento, contrato o factura).',
+            points: [
+              'Aplica la regla general de inicio en festivo salvo coincidencia con vacaciones, baja IT, nacimiento o excedencia.'
+            ],
+            amber: ''
+          };
+        }
+        if (state.otrosTipo === 'dni') {
+          return {
+            headline: 'Tiempo indispensable',
+            subtitle: 'Renovación DNI o carnet de conducir',
+            art: 'Art. 1.7 Convenio DHL',
+            extraPill: '',
+            computo: 'Tiempo indispensable retribuido cuando coincida con tu jornada laboral.',
+            justificante: 'Avisar con antelación y presentar justificante de cita o asistencia.',
+            points: [
+              'Cubre el tiempo necesario para renovar el DNI o el carnet de conducir.'
+            ],
+            amber: ''
+          };
+        }
+        if (state.otrosTipo === 'examenes') {
+          return {
+            headline: 'Hasta 10 días al año',
+            subtitle: 'Exámenes oficiales / Oposiciones',
+            art: 'Art. 3.5 Convenio DHL',
+            extraPill: 'Preferencia de turno',
+            computo: 'Permisos retribuidos necesarios para concurrir a exámenes, hasta un máximo de 10 días al año.',
+            justificante: 'Avisar con antelación y presentar matrícula oficial y justificante de asistencia al examen.',
+            points: [
+              'Para centros oficiales reconocidos para título académico y oposiciones de acceso a la función pública.',
+              'En régimen de turnos, preferencia para elegir el turno que mejor convenga al horario de cursos.'
+            ],
+            amber: ''
+          };
+        }
+        if (state.otrosTipo === 'nacimiento') {
+          return {
+            headline: '20 semanas + 7 días naturales',
+            subtitle: 'Nacimiento / Paternidad / Maternidad',
+            art: 'Art. 2.2 Convenio + Art. 1',
+            extraPill: '+1 semana opcional no retribuida cotizada',
+            computo: '20 semanas retribuidas por ley (17 en el primer año + 3 flexibles hasta los 8 años; 34 en monoparentales) + 7 días naturales retribuidos de mejora DHL.',
+            justificante: 'Comunicar a RR. HH. y entregar certificado del Registro Civil o resolución de adopción/acogimiento.',
+            points: [
+              'Opción de 1 semana adicional no retribuida pero cotizada por la empresa.',
+              'Las vacaciones anuales coincidentes con este permiso pueden disfrutarse de forma acumulada sin perder días.'
+            ],
+            amber: 'Actualizado a diciembre de 2026 · Por el Art. 1, cualquier nueva mejora legal del BOE se aplica de inmediato; consulta con ELA si hay cambios posteriores.'
+          };
+        }
+        return {
+          headline: '2 semanas · 2 h/día',
+          subtitle: 'Lactancia y prematuros',
+          art: 'Art. 2.4 y 2.3 Convenio DHL',
+          extraPill: '',
+          computo: 'Lactancia: acumulación en jornadas completas por un total de 2 semanas (Art. 2.4). Prematuros u hospitalización tras el nacimiento: 2 horas diarias retribuidas mientras dure (Art. 2.3).',
+          justificante: 'Solicitar por escrito a RR. HH. (lactancia) o aportar justificante hospitalario del recién nacido (prematuros).',
+          points: [
+            'Lactancia (Art. 2.4): derecho a acumular todo el periodo en jornadas completas por un total de 2 semanas.',
+            'Prematuros u hospitalización tras el nacimiento (Art. 2.3): 2 horas diarias retribuidas mientras dure la hospitalización, consensuado con la empresa y disfrutable por uno de los progenitores si ambos trabajan en DHL, pudiendo alternarse.'
+          ],
+          amber: ''
+        };
+      }
+
+      // ========================================================================
+      // 7. RENDER TARJETA DE RESULTADO (CON DESPLEGABLE AUTOMÁTICO ART. 20)
+      // ========================================================================
+      function buildQuickKinshipDetailsHtml() {
+        var prevOverride = state.kinOverride;
+        state.kinOverride = null;
+        var ctx = getKinshipContext();
+        state.kinOverride = prevOverride;
+
+        var bodyHtml = '';
+        if (ctx.isPersonal) {
+          bodyHtml = '<p class="kin-quick-msg">Este permiso es personal de la persona trabajadora y no depende del grado de parentesco.</p>';
+        } else {
+          var chips = [];
+          KINSHIP_DATA.forEach(function (branch) {
+            branch.grades.forEach(function (g) {
+              g.items.forEach(function (item) {
+                var ev = evaluateRelative(item.id, g.grade, ctx);
+                if (ev.status === 'included') {
+                  chips.push(
+                    '<span class="kin-qchip' + (ev.selected ? ' is-focus' : '') + '">' +
+                      item.name + ' <span class="kin-qchip-tag">(' + ev.badge + ')</span>' +
+                    '</span>'
+                  );
+                }
+              });
+            });
+          });
+          bodyHtml = '<div class="kin-quick-chips">' + chips.join('') + '</div>';
+        }
+
+        return '<details class="kin-quick-details">' +
+          '<summary>👥 Ver familiares cubiertos en este permiso (Art. 20)</summary>' +
+          '<div class="kin-quick-body">' +
+            bodyHtml +
+            '<button type="button" class="btn-open-map" id="btnOpenKinMap">Abrir mapa completo Art. 20 →</button>' +
+          '</div>' +
+        '</details>';
+      }
+
+      function renderResult() {
+        var container = $('resultContainer');
+        if (!container) return;
+        var r = computeResult();
+
+        var waLines = [
+          '📌 *' + r.headline + '*',
+          r.subtitle + ' (' + r.art + ')',
+          '',
+          '⏱ *Regla de inicio / Cómputo:* ' + r.computo,
+          '📎 *Justificante necesario:* ' + r.justificante,
+          '',
+          '• ' + r.points.join('\n• ')
+        ];
+        if (r.amber) {
+          waLines.push('', '⚠️ ' + r.amber);
+        }
+        waLines.push('', '— Sección Sindical ELA · DHL Vitoria');
+        state.waText = waLines.join('\n');
+
+        var html =
+          '<article class="result-card">' +
+            '<div class="res-hero">' +
+              '<div class="res-top-meta">' +
+                '<span class="res-art-pill">' + r.art + '</span>' +
+                (r.extraPill ? '<span class="res-extra-pill">' + r.extraPill + '</span>' : '') +
+              '</div>' +
+              '<h3 class="res-headline">' + r.headline + '</h3>' +
+              '<p class="res-subtitle">' + r.subtitle + '</p>' +
+            '</div>' +
+            '<div class="res-body">' +
+              '<div class="res-mini-grid">' +
+                '<div class="res-mini-box">' +
+                  '<span class="res-mini-lbl">Regla de festivos / inicio (Art. 1)</span>' +
+                  '<div class="res-mini-val">' + r.computo + '</div>' +
+                '</div>' +
+                '<div class="res-mini-box">' +
+                  '<span class="res-mini-lbl">Justificante necesario</span>' +
+                  '<div class="res-mini-val">' + r.justificante + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="res-sec-lbl">Condiciones y detalles</span>' +
+              '<ul class="res-list">' +
+                r.points.map(function (pt) { return '<li>' + pt + '</li>'; }).join('') +
+              '</ul>' +
+              (r.amber ? '<div class="res-amber-box">⚠️ ' + r.amber + '</div>' : '') +
+              buildQuickKinshipDetailsHtml() +
+              '<div class="res-actions">' +
+                '<button type="button" class="btn-wa" id="btnCopyWA">📋 Copiar resumen para WhatsApp</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+
+        container.innerHTML = html;
+
+        var copyBtn = $('btnCopyWA');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            copyToClipboard(state.waText);
+          });
+        }
+
+        var openMapBtn = $('btnOpenKinMap');
+        if (openMapBtn) {
+          openMapBtn.addEventListener('click', function () {
+            state.kinOverride = null;
+            renderKinshipTab();
+            switchTab('kinship');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+      }
+
+      // ========================================================================
+      // 8. RENDER PESTAÑA 2: PARENTESCOS (ART. 20) AUTOMÁTICA
+      // ========================================================================
+      function renderKinshipTab() {
+        var ctx = getKinshipContext();
+
+        if ($('tabSyncBadge')) {
+          $('tabSyncBadge').textContent = ctx.shortBadge;
+        }
+        if ($('kinSyncTitle')) {
+          $('kinSyncTitle').textContent = ctx.title;
+        }
+
+        // Pills rápidas de cambio de permiso dentro de Pestaña 2
+        var pillsWrap = $('kinQuickPills');
+        if (pillsWrap) {
+          pillsWrap.innerHTML = KIN_PILLS.map(function (p) {
+            var isAct = ctx.pillId === p.id;
+            return '<button type="button" class="sync-pill' + (isAct ? ' active' : '') + '" data-kin-pill="' + p.id + '">' + p.label + '</button>';
+          }).join('');
+        }
+
+        // Aviso si es permiso personal
+        var personalBox = $('kinPersonalNotice');
+        if (personalBox) {
+          if (ctx.isPersonal) {
+            personalBox.style.display = 'block';
+            personalBox.textContent = 'Este permiso es personal de la persona trabajadora y no depende del grado de parentesco. Aquí puedes consultar la tabla completa del Art. 20.';
+          } else {
+            personalBox.style.display = 'none';
+          }
+        }
+
+        // Render de Consanguinidad y Afinidad con 1.º, 2.º y 3.º Grado
+        var mapEl = $('kinMapContainer');
+        if (!mapEl) return;
+
+        var html = KINSHIP_DATA.map(function (branch) {
+          var gradesHtml = branch.grades.map(function (g) {
+            var itemsHtml = g.items.map(function (item) {
+              var ev = evaluateRelative(item.id, g.grade, ctx);
+              var cls = 'rel-chip';
+              if (ev.status === 'included') cls += ev.selected ? ' is-selected' : ' is-included';
+              else if (ev.status === 'info') cls += ' is-info';
+              else if (ev.status === 'excluded') cls += ' is-excluded';
+              else cls += ' is-neutral';
+
+              var starHtml = ev.selected ? '<span class="rel-star">★ Tu selección</span>' : '';
+              var subHtml = ev.sub ? '<div class="rel-sub">' + ev.sub + '</div>' : '';
+
+              return '<div class="' + cls + '">' +
+                '<div class="rel-name">' + item.name + '</div>' +
+                subHtml +
+                '<div class="rel-meta">' +
+                  '<span class="rel-badge">' + ev.badge + '</span>' +
+                  starHtml +
+                '</div>' +
+              '</div>';
+            }).join('');
+
+            return '<div class="grade-group">' +
+              '<div class="grade-hdr">' + g.label + '</div>' +
+              '<div class="rel-grid">' + itemsHtml + '</div>' +
+            '</div>';
+          }).join('');
+
+          return '<div style="margin-bottom:18px;">' +
+            '<h3 class="kin-branch-title"><span>' + branch.branch + '</span><span class="kin-branch-sub">' + branch.sub + '</span></h3>' +
+            gradesHtml +
+          '</div>';
+        }).join('');
+
+        html += '<div class="kin-footnote">' + ctx.footnote + '</div>';
+        mapEl.innerHTML = html;
+      }
+
+      // ========================================================================
+      // 9. NAVEGACIÓN DE PESTAÑAS Y RENDER GLOBAL
+      // ========================================================================
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        var isWizard = tabName === 'wizard';
+
+        if ($('tabWizard')) {
+          $('tabWizard').classList.toggle('active', isWizard);
+          $('tabWizard').setAttribute('aria-selected', String(isWizard));
+        }
+        if ($('tabKinship')) {
+          $('tabKinship').classList.toggle('active', !isWizard);
+          $('tabKinship').setAttribute('aria-selected', String(!isWizard));
+        }
+        if ($('paneWizard')) $('paneWizard').classList.toggle('active', isWizard);
+        if ($('paneKinship')) $('paneKinship').classList.toggle('active', !isWizard);
+      }
+
+      function renderAll() {
+        renderMotives();
+        renderStep2();
+        renderResult();
+        renderKinshipTab();
+      }
+
+      // ========================================================================
+      // 10. EVENTOS E INICIALIZACIÓN
+      // ========================================================================
+      document.addEventListener('DOMContentLoaded', function () {
+        if ($('tabWizard')) {
+          $('tabWizard').addEventListener('click', function () { switchTab('wizard'); });
+        }
+        if ($('tabKinship')) {
+          $('tabKinship').addEventListener('click', function () { switchTab('kinship'); });
+        }
+
+        document.addEventListener('click', function (e) {
+          // Paso 1: selección de motivo
+          var mBtn = e.target.closest('[data-motive]');
+          if (mBtn) {
+            state.motive = mBtn.dataset.motive;
+            state.kinOverride = null;
+            renderAll();
+            return;
+          }
+
+          // Paso 2: selección de sub-opción
+          var optBtn = e.target.closest('[data-key][data-val]');
+          if (optBtn) {
+            state[optBtn.dataset.key] = optBtn.dataset.val;
+            state.kinOverride = null;
+            renderStep2();
+            renderResult();
+            renderKinshipTab();
+            return;
+          }
+
+          // Pills rápidas dentro de la Pestaña 2 (sincronizan también el asistente)
+          var kPill = e.target.closest('[data-kin-pill]');
+          if (kPill) {
+            var pid = kPill.dataset.kinPill;
+            if (pid === 'neutral') {
+              state.kinOverride = 'neutral';
+              renderKinshipTab();
+            } else {
+              state.kinOverride = null;
+              if (pid === 'hosp') {
+                state.motive = 'hosp';
+              } else if (pid === 'fall') {
+                state.motive = 'fall';
+              } else if (pid === 'mat_fam') {
+                state.motive = 'mat';
+                state.matTipo = 'familiar';
+              } else if (pid === 'mat_propio') {
+                state.motive = 'mat';
+                state.matTipo = 'propio';
+              } else if (pid === 'med_acomp') {
+                state.motive = 'med';
+                state.medTipo = 'privada_acomp';
+              } else if (pid === 'nac_hijos') {
+                state.motive = 'otros';
+                state.otrosTipo = 'nacimiento';
+              }
+              renderAll();
+            }
+          }
+        });
+
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
