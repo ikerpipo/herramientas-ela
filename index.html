@@ -614,9 +614,38 @@
             </svg>
           </div>
           <div class="card-body">
-            <span class="card-tag">Art. 1, 2, 12.1 y 20</span>
+            <span class="card-tag">Art. 1, 2 y 12.1</span>
             <h3 class="card-title">Asistente de Permisos Retribuidos</h3>
-            <p class="card-desc">Comprueba en 2 toques cuántos días u horas te corresponden (hospitalización, fallecimiento, consultas, matrimonio, asuntos propios y nacimiento) con mapa interactivo de parentescos.</p>
+            <p class="card-desc">Consulta al instante los días u horas que te corresponden (hospitalización, fallecimiento, consultas, matrimonio, asuntos propios, nacimiento) y el mapa de parentescos del Art. 20.</p>
+          </div>
+          <div class="card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 3. BLOQUE: DOCUMENTACIÓN DE REFERENCIA -->
+    <section class="section-block" aria-labelledby="secDocs">
+      <h2 class="section-title" id="secDocs">Documentación de referencia</h2>
+
+      <div class="cards-grid">
+
+        <!-- Tarjeta 6: Convenio Colectivo DHL Vitoria (HTML interactivo) -->
+        <a class="tool-card" href="convenio.html">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Índice y buscador</span>
+            <h3 class="card-title">Convenio Colectivo DHL Vitoria</h3>
+            <p class="card-desc">Consulta el texto íntegro del convenio 2021–2026 con índice rápido, buscador en tiempo real y copia para WhatsApp.</p>
           </div>
           <div class="card-arrow" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -714,7 +743,7 @@
       if (btnShareWA) {
         btnShareWA.addEventListener('click', function () {
           var url = window.location.href;
-          var text = 'Caja de Herramientas · ELA DHL Vitoria (Escritos, PRL, Preavisos Art. 5, Permisos, Nóminas, Calendario 2027 y Convenio): ' + url;
+          var text = 'Caja de Herramientas · ELA DHL Vitoria (Escritos, PRL, Preavisos Art. 5, Nóminas, Calendario 2027, Permisos y Convenio): ' + url;
           window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
         });
       }
